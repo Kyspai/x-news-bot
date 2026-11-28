@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 28.11.2026 19:39 TR | ✅ Yayınlandı | [gundem] Bakan Bayraktar: Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız | [Tweet](https://x.com/i/web/status/2126717665654018218) |
 | 28.11.2026 17:39 TR | ✅ Yayınlandı | [ekonomi] O anlar kamerada... 1 dakika 14 saniyede 4 kilo altın hırsızlığı | [Tweet](https://x.com/i/web/status/2126687467017293884) |
 | 28.11.2026 15:47 TR | ✅ Yayınlandı | [teknoloji] Google-SpaceX işbirliği derinleşiyor | [Tweet](https://x.com/i/web/status/2126659261199737178) |
 | 28.11.2026 13:44 TR | ✅ Yayınlandı | [gundem] Sarıgül soruşturmasında Özgür Özel'e fezleke | [Tweet](https://x.com/i/web/status/2126628225375731961) |
