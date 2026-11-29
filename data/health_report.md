@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 29.11.2026 13:47 TR | ✅ Yayınlandı | [gundem] İstanbul'u sağanak ve fırtına vurdu. Dere taştı, mahsur kalanlar var | [Tweet](https://x.com/i/web/status/2126991373589246242) |
 | 29.11.2026 11:44 TR | ✅ Yayınlandı | [ekonomi] TSE yeşil dönüşüm farkındalığını artıracak | [Tweet](https://x.com/i/web/status/2126960401657286695) |
 | 29.11.2026 09:54 TR | ✅ Yayınlandı | [spor] Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak | [Tweet](https://x.com/i/web/status/2126932886058414450) |
 | 28.11.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2126777927308394945) |
@@ -31,4 +32,3 @@
 | 25.11.2026 23:47 TR | ✅ Yayınlandı | [gundem] İstanbul'a ne zaman kar yağacak? AKOM en kuvvetli ihtimali paylaştı | [Tweet](https://x.com/i/web/status/2125692840340832463) |
 | 25.11.2026 21:43 TR | ✅ Yayınlandı | [spor] Shakhtar Donetsk Fenerbahçe maçı TRT 1'de | [Tweet](https://x.com/i/web/status/2125661758941540727) |
 | 25.11.2026 19:57 TR | ✅ Yayınlandı | [gundem] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti | [Tweet](https://x.com/i/web/status/2125635095541264556) |
-| 25.11.2026 17:55 TR | ✅ Yayınlandı | [ekonomi] Altın fiyatlarında son durum | [Tweet](https://x.com/i/web/status/2125604218719391999) |
