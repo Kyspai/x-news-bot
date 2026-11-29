@@ -66,7 +66,8 @@
     "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-galatasarayi-agirlayacak/4141767",
     "https://www.trthaber.com/haber/ekonomi/tse-yesil-donusum-farkindaligini-artiracak-964782.html",
     "https://www.ntv.com.tr/turkiye/galeri-istanbulu-saganak-ve-firtina-vurdu-dere-tasti-mahsur-kalanlar-var-1753137",
-    "https://www.ntv.com.tr/turkiye/video-catalcada-dere-tasti-araclar-su-altinda-kaldi-1753134"
+    "https://www.ntv.com.tr/turkiye/video-catalcada-dere-tasti-araclar-su-altinda-kaldi-1753134",
+    "https://www.trthaber.com/haber/bilim-teknoloji/yapay-zeka-destekli-yerli-insansiz-market-kuruldu-964809.html"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -136,10 +137,10 @@
     "Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak",
     "TSE yeşil dönüşüm farkındalığını artıracak",
     "İstanbul'u sağanak ve fırtına vurdu. Dere taştı, mahsur kalanlar var",
-    "Çatalca'da dere taştı, araçlar su altında kaldı"
+    "Çatalca'da dere taştı, araçlar su altında kaldı",
+    "Yapay zeka destekli yerli insansız market kuruldu"
   ],
   "last_categories": [
-    "spor",
     "gundem",
     "teknoloji",
     "ekonomi",
@@ -148,6 +149,7 @@
     "spor",
     "ekonomi",
     "gundem",
-    "ekonomi"
+    "ekonomi",
+    "teknoloji"
   ]
 }
