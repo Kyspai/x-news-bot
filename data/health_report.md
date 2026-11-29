@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 29.11.2026 23:41 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127140805978599735) |
 | 29.11.2026 21:39 TR | ✅ Yayınlandı | [spor] Fenerbahçe 3 puanı 3 golle aldı | [Tweet](https://x.com/i/web/status/2127110173575590368) |
 | 29.11.2026 19:38 TR | ✅ Yayınlandı | [ekonomi] Vergi borçları için faiz indirimi | [Tweet](https://x.com/i/web/status/2127079751688855970) |
 | 29.11.2026 17:40 TR | ✅ Yayınlandı | [teknoloji] Yapay zeka destekli yerli insansız market kuruldu | [Tweet](https://x.com/i/web/status/2127049996537131011) |
@@ -31,4 +32,3 @@
 | 26.11.2026 17:52 TR | ✅ Yayınlandı | [ekonomi] Altın günü düşüşle kapattı | [Tweet](https://x.com/i/web/status/2125965805724856743) |
 | 26.11.2026 16:02 TR | ✅ Yayınlandı | [gundem] Merkez Bankası rezervleri 142 milyar dolar oldu | [Tweet](https://x.com/i/web/status/2125938312766734677) |
 | 26.11.2026 13:52 TR | ✅ Yayınlandı | [ekonomi] Altın düşüşünü sürdürüyor: İşte fiyatlar... | [Tweet](https://x.com/i/web/status/2125905535031521660) |
-| 26.11.2026 11:55 TR | ✅ Yayınlandı | [gundem] Türkiye'nin güneş enerjisi kurulu gücünün yüzde 10'u Konya'da | [Tweet](https://x.com/i/web/status/2125876114891457021) |
