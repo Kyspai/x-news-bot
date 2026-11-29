@@ -63,7 +63,8 @@
     "https://www.haberturk.com/gundem/son-dakika-haber-o-anlar-kamerada-1-dakika-14-saniyede-4-kilo-altin-hirsizligi-3930800",
     "https://www.trthaber.com/haber/ekonomi/bakan-bayraktar-osman-gazi-yuzer-uretim-platformunu-birkac-gun-icerisinde-devreye-alacagiz-964753.html",
     "https://www.ntv.com.tr/teknoloji/openaidan-applea-karsi-dava-1752917",
-    "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-galatasarayi-agirlayacak/4141767"
+    "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-galatasarayi-agirlayacak/4141767",
+    "https://www.trthaber.com/haber/ekonomi/tse-yesil-donusum-farkindaligini-artiracak-964782.html"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -130,10 +131,10 @@
     "O anlar kamerada... 1 dakika 14 saniyede 4 kilo altın hırsızlığı",
     "Bakan Bayraktar: Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız",
     "OpenAI'dan Apple'a karşı dava",
-    "Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak"
+    "Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak",
+    "TSE yeşil dönüşüm farkındalığını artıracak"
   ],
   "last_categories": [
-    "ekonomi",
     "spor",
     "ekonomi",
     "spor",
@@ -142,6 +143,7 @@
     "ekonomi",
     "gundem",
     "teknoloji",
-    "spor"
+    "spor",
+    "ekonomi"
   ]
 }
