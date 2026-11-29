@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 29.11.2026 09:54 TR | ✅ Yayınlandı | [spor] Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak | [Tweet](https://x.com/i/web/status/2126932886058414450) |
 | 28.11.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2126777927308394945) |
 | 28.11.2026 21:38 TR | ✅ Yayınlandı | [teknoloji] OpenAI'dan Apple'a karşı dava | [Tweet](https://x.com/i/web/status/2126747564095701116) |
 | 28.11.2026 19:39 TR | ✅ Yayınlandı | [gundem] Bakan Bayraktar: Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız | [Tweet](https://x.com/i/web/status/2126717665654018218) |
@@ -31,4 +32,3 @@
 | 25.11.2026 19:57 TR | ✅ Yayınlandı | [gundem] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti | [Tweet](https://x.com/i/web/status/2125635095541264556) |
 | 25.11.2026 17:55 TR | ✅ Yayınlandı | [ekonomi] Altın fiyatlarında son durum | [Tweet](https://x.com/i/web/status/2125604218719391999) |
 | 25.11.2026 16:03 TR | ✅ Yayınlandı | [gundem] Şile Belediyesi davası - Haluk Levent: Yeliz Kaya yerine benim tutuklanmam gerekiyor | [Tweet](https://x.com/i/web/status/2125576226085679303) |
-| 25.11.2026 13:51 TR | ✅ Yayınlandı | [ekonomi] DAP'tan 15 ile 18,6 milyar liralık yatırım desteği | [Tweet](https://x.com/i/web/status/2125542909311410182) |
