@@ -65,7 +65,8 @@
     "https://www.ntv.com.tr/teknoloji/openaidan-applea-karsi-dava-1752917",
     "https://www.aa.com.tr/tr/spor/besiktas-super-ligde-yarin-galatasarayi-agirlayacak/4141767",
     "https://www.trthaber.com/haber/ekonomi/tse-yesil-donusum-farkindaligini-artiracak-964782.html",
-    "https://www.ntv.com.tr/turkiye/galeri-istanbulu-saganak-ve-firtina-vurdu-dere-tasti-mahsur-kalanlar-var-1753137"
+    "https://www.ntv.com.tr/turkiye/galeri-istanbulu-saganak-ve-firtina-vurdu-dere-tasti-mahsur-kalanlar-var-1753137",
+    "https://www.ntv.com.tr/turkiye/video-catalcada-dere-tasti-araclar-su-altinda-kaldi-1753134"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -134,10 +135,10 @@
     "OpenAI'dan Apple'a karşı dava",
     "Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak",
     "TSE yeşil dönüşüm farkındalığını artıracak",
-    "İstanbul'u sağanak ve fırtına vurdu. Dere taştı, mahsur kalanlar var"
+    "İstanbul'u sağanak ve fırtına vurdu. Dere taştı, mahsur kalanlar var",
+    "Çatalca'da dere taştı, araçlar su altında kaldı"
   ],
   "last_categories": [
-    "ekonomi",
     "spor",
     "gundem",
     "teknoloji",
@@ -146,6 +147,7 @@
     "teknoloji",
     "spor",
     "ekonomi",
-    "gundem"
+    "gundem",
+    "ekonomi"
   ]
 }
