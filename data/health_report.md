@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 30.11.2026 19:55 TR | ✅ Yayınlandı | [teknoloji] Anthropic CEO'su Amodei, yapay zeka mevzuatına yönelik 5 ilke önerdi | [Tweet](https://x.com/i/web/status/2127446323959910520) |
 | 30.11.2026 17:56 TR | ✅ Yayınlandı | [gundem] Bugün Ne Oldu? 30 Kasım 2026 haberleri | [Tweet](https://x.com/i/web/status/2127416433025929721) |
 | 30.11.2026 15:59 TR | ✅ Yayınlandı | [ekonomi] Dervişoğlu'ndan asgari ücret açıklaması | [Tweet](https://x.com/i/web/status/2127386925526905103) |
 | 30.11.2026 14:02 TR | ✅ Yayınlandı | [gundem] Masaj salonlarına fuhuş operasyonu: 21 gözaltı | [Tweet](https://x.com/i/web/status/2127357654808838157) |
@@ -31,4 +32,3 @@
 | 27.11.2026 13:48 TR | ✅ Yayınlandı | [ekonomi] Emlak Katılım, Katılımevim, Birevim ve İktisat Katılım Bankasını bünyesine dahil etti | [Tweet](https://x.com/i/web/status/2126266918994690523) |
 | 27.11.2026 11:55 TR | ✅ Yayınlandı | [spor] Süper Lig ve 1. Lig yayın ihalesi pazartesi günü yapılacak | [Tweet](https://x.com/i/web/status/2126238406388654586) |
 | 27.11.2026 10:01 TR | ✅ Yayınlandı | [ekonomi] Gram altın güne artışla başladı | [Tweet](https://x.com/i/web/status/2126209804444250576) |
-| 26.11.2026 23:46 TR | ✅ Yayınlandı | [gundem] TCMB'den Türk lirası likidite yönetimi ve zorunlu karşılıklara ilişkin yeni adımlar | [Tweet](https://x.com/i/web/status/2126054986182283418) |
