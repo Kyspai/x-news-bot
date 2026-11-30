@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 30.11.2026 12:22 TR | ✅ Yayınlandı | [ekonomi] Halk TV soruşturmasında gözaltına alınan dokuz kişi adliyeye sevk edildi | [Tweet](https://x.com/i/web/status/2127332554877632906) |
 | 30.11.2026 10:15 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2127300538161111287) |
 | 29.11.2026 23:41 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127140805978599735) |
 | 29.11.2026 21:39 TR | ✅ Yayınlandı | [spor] Fenerbahçe 3 puanı 3 golle aldı | [Tweet](https://x.com/i/web/status/2127110173575590368) |
@@ -31,4 +32,3 @@
 | 26.11.2026 21:47 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan'dan Kurra Hafız Ali Kemal Hut için taziye mesajı | [Tweet](https://x.com/i/web/status/2126025093075583087) |
 | 26.11.2026 19:58 TR | ✅ Yayınlandı | [gundem] Borsa günü yükselişle tamamladı | [Tweet](https://x.com/i/web/status/2125997513304072221) |
 | 26.11.2026 17:52 TR | ✅ Yayınlandı | [ekonomi] Altın günü düşüşle kapattı | [Tweet](https://x.com/i/web/status/2125965805724856743) |
-| 26.11.2026 16:02 TR | ✅ Yayınlandı | [gundem] Merkez Bankası rezervleri 142 milyar dolar oldu | [Tweet](https://x.com/i/web/status/2125938312766734677) |
