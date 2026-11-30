@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 30.11.2026 15:59 TR | ✅ Yayınlandı | [ekonomi] Dervişoğlu'ndan asgari ücret açıklaması | [Tweet](https://x.com/i/web/status/2127386925526905103) |
 | 30.11.2026 14:02 TR | ✅ Yayınlandı | [gundem] Masaj salonlarına fuhuş operasyonu: 21 gözaltı | [Tweet](https://x.com/i/web/status/2127357654808838157) |
 | 30.11.2026 12:22 TR | ✅ Yayınlandı | [ekonomi] Halk TV soruşturmasında gözaltına alınan dokuz kişi adliyeye sevk edildi | [Tweet](https://x.com/i/web/status/2127332554877632906) |
 | 30.11.2026 10:15 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2127300538161111287) |
@@ -31,4 +32,3 @@
 | 27.11.2026 10:01 TR | ✅ Yayınlandı | [ekonomi] Gram altın güne artışla başladı | [Tweet](https://x.com/i/web/status/2126209804444250576) |
 | 26.11.2026 23:46 TR | ✅ Yayınlandı | [gundem] TCMB'den Türk lirası likidite yönetimi ve zorunlu karşılıklara ilişkin yeni adımlar | [Tweet](https://x.com/i/web/status/2126054986182283418) |
 | 26.11.2026 21:47 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan'dan Kurra Hafız Ali Kemal Hut için taziye mesajı | [Tweet](https://x.com/i/web/status/2126025093075583087) |
-| 26.11.2026 19:58 TR | ✅ Yayınlandı | [gundem] Borsa günü yükselişle tamamladı | [Tweet](https://x.com/i/web/status/2125997513304072221) |
