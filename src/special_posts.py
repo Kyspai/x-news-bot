@@ -26,6 +26,7 @@ from config import (
     TMP_MEDIA_DIR,
     USER_AGENT,
 )
+from src.html_renderer import render_hybrid_digest_card, render_hybrid_market_card
 from src.media_handler import PreparedMedia, _load_font
 
 logger = logging.getLogger(__name__)
@@ -128,6 +129,9 @@ def _fetch_market_rates() -> dict[str, str]:
 def _generate_market_card(rates: dict[str, str], date_label: str) -> Path:
     """1200x800 modern koyu zümrüt temalı HABER.EXE Piyasa Açılışı kartı üretir."""
     TMP_MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    html_out = render_hybrid_market_card(rates, date_label, TMP_MEDIA_DIR)
+    if html_out and html_out.exists():
+        return html_out
     width, height = 1200, 800
     img = Image.new("RGB", (width, height), (10, 18, 28))
     draw = ImageDraw.Draw(img)
@@ -276,10 +280,12 @@ def _collect_todays_headlines(fallback_titles: list[str]) -> list[str]:
 def _generate_digest_card(headlines: list[str], date_label: str) -> Path:
     """
     1200x800 modern dergi / Bento split tasarımlı HABER.EXE Günün Özeti kartı:
-    - Sol sütun: Koyu antrasit zemin + yumuşak stüdyo parıltısı + dev tipografik tarih & GÜNÜN ÖZETİ başlığı
-    - Sağ sütun: 5 adet ayrı yuvarlatılmış koyu cam (glass) haber kartı + renkli 01..05 rozetleri
+    Önce HTML/CSS + Playwright motorunu kullanır; yoksa Pillow yedeğine düşer.
     """
     TMP_MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    html_out = render_hybrid_digest_card(headlines, date_label, TMP_MEDIA_DIR)
+    if html_out and html_out.exists():
+        return html_out
     width, height = 1200, 800
     img = Image.new("RGBA", (width, height), (8, 12, 20, 255))
     draw = ImageDraw.Draw(img)
