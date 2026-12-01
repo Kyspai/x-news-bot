@@ -154,8 +154,10 @@ def _apply_news_overlay(img: Image.Image, item: NewsItem) -> Image.Image:
     draw.ellipse([(56, 51), (70, 65)], fill=(255, 255, 255, 255))
     draw.text((82, 44), brand_text[:11], font=badge_font, fill=(255, 255, 255, 255))
 
-    # Yanında kategoriye özel renk kodlu rozet
-    cat_box_w = max(148, len(cat_text) * 16 + 44)
+    # Yanında kategoriye özel renk kodlu rozet (metin genişliğine göre tam simetrik boşluk)
+    bbox = draw.textbbox((0, 0), cat_text, font=cat_font)
+    text_w = bbox[2] - bbox[0]
+    cat_box_w = text_w + 40
     draw.rounded_rectangle([(254, 34), (254 + cat_box_w, 82)], radius=8, fill=cat_color)
     draw.text((274, 46), cat_text, font=cat_font, fill=(255, 255, 255, 255))
 
@@ -295,7 +297,8 @@ def generate_news_card(item: NewsItem, output_dir: Path) -> Path:
     draw.ellipse([(84, 75), (98, 89)], fill=(255, 255, 255, 255))
     draw.text((110, 68), BRAND_NAME.upper()[:11], font=badge_font, fill=(255, 255, 255, 255))
 
-    cat_box_w = max(148, len(cat_text) * 16 + 44)
+    bbox = draw.textbbox((0, 0), cat_text, font=cat_font)
+    cat_box_w = (bbox[2] - bbox[0]) + 40
     draw.rounded_rectangle([(284, 58), (284 + cat_box_w, 106)], radius=8, fill=cat_color)
     draw.text((304, 70), cat_text, font=cat_font, fill=(255, 255, 255, 255))
 
