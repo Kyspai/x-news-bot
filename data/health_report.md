@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 02.12.2026 00:51 TR | ✅ Yayınlandı | [ekonomi] SPK, 26 fonu yeniden alım ve satım işlemlerine açtı | [Tweet](https://x.com/i/web/status/2127883432130752937) |
 | 01.12.2026 22:48 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127852292720476347) |
 | 01.12.2026 20:46 TR | ✅ Yayınlandı | [gundem] Michael Caine 93 yaşında hayatını kaybetti | [Tweet](https://x.com/i/web/status/2127821684770066541) |
 | 01.12.2026 17:06 TR | ✅ Yayınlandı | [ekonomi] "Asgari ücretimiz belli, emekçiye en az 50" | [Tweet](https://x.com/i/web/status/2127766168559894642) |
@@ -31,4 +32,3 @@
 | 28.11.2026 13:44 TR | ✅ Yayınlandı | [gundem] Sarıgül soruşturmasında Özgür Özel'e fezleke | [Tweet](https://x.com/i/web/status/2126628225375731961) |
 | 28.11.2026 11:44 TR | ✅ Yayınlandı | [spor] A Milli Erkek Basketbol Takımı, İzlanda karşısında | [Tweet](https://x.com/i/web/status/2126597990043263406) |
 | 28.11.2026 09:56 TR | ✅ Yayınlandı | [ekonomi] Konaklama vergisinde yüzde 1 uygulaması uzatıldı | [Tweet](https://x.com/i/web/status/2126570840305320432) |
-| 27.11.2026 23:46 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2126417325306028526) |
