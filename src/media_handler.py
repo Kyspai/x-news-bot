@@ -18,6 +18,7 @@ from config import (
     TMP_MEDIA_DIR,
     USER_AGENT,
 )
+from src.html_renderer import render_hybrid_news_card
 from src.news_fetcher import NewsItem
 
 logger = logging.getLogger(__name__)
@@ -251,15 +252,42 @@ def _download_best_image(urls: list[str], output_dir: Path, item: NewsItem) -> O
     elif best_img.mode != "RGB":
         best_img = best_img.convert("RGB")
 
+    raw_photo = output_dir / f"raw_{uuid.uuid4().hex[:8]}.jpg"
+    best_img.save(raw_photo, format="JPEG", quality=95, subsampling=0)
+
+    # Önce HABER.EXE v2.0 HTML/CSS + Playwright motorunu dene (gerçek buzlu cam + Google Fonts)
+    html_out = render_hybrid_news_card(
+        title=item.title,
+        source=item.source,
+        category=item.category,
+        output_dir=output_dir,
+        photo_path=raw_photo,
+        brand_name=BRAND_NAME,
+    )
+    raw_photo.unlink(missing_ok=True)
+    if html_out and html_out.exists():
+        return html_out
+
+    # Yedek: Pillow motoru
     branded = _apply_news_overlay(best_img, item)
     target = output_dir / f"image_{uuid.uuid4().hex[:8]}.jpg"
-    # subsampling=0 (4:4:4) kırmızı rozet ve beyaz metin çevresindeki JPEG piksellenmesini engeller
     branded.save(target, format="JPEG", quality=95, subsampling=0, optimize=True)
     return target
 
 
 def generate_news_card(item: NewsItem, output_dir: Path) -> Path:
-    """HD fotoğrafı olmayan haberler için kategori renk kodlu 1200x800 modern haber kartı üretir."""
+    """HD fotoğrafı olmayan haberler için HABER.EXE v2.0 modern stüdyo haber kartı üretir."""
+    html_out = render_hybrid_news_card(
+        title=item.title,
+        source=item.source,
+        category=item.category,
+        output_dir=output_dir,
+        photo_path=None,
+        brand_name=BRAND_NAME,
+    )
+    if html_out and html_out.exists():
+        return html_out
+
     width, height = 1200, 800
     img = Image.new("RGBA", (width, height), (8, 12, 22, 255))
     draw = ImageDraw.Draw(img)
