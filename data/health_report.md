@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 01.12.2026 22:48 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127852292720476347) |
 | 01.12.2026 20:46 TR | ✅ Yayınlandı | [gundem] Michael Caine 93 yaşında hayatını kaybetti | [Tweet](https://x.com/i/web/status/2127821684770066541) |
 | 01.12.2026 17:06 TR | ✅ Yayınlandı | [ekonomi] "Asgari ücretimiz belli, emekçiye en az 50" | [Tweet](https://x.com/i/web/status/2127766168559894642) |
 | 01.12.2026 15:00 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan konuşuyor | [Tweet](https://x.com/i/web/status/2127734581021564976) |
@@ -31,4 +32,3 @@
 | 28.11.2026 11:44 TR | ✅ Yayınlandı | [spor] A Milli Erkek Basketbol Takımı, İzlanda karşısında | [Tweet](https://x.com/i/web/status/2126597990043263406) |
 | 28.11.2026 09:56 TR | ✅ Yayınlandı | [ekonomi] Konaklama vergisinde yüzde 1 uygulaması uzatıldı | [Tweet](https://x.com/i/web/status/2126570840305320432) |
 | 27.11.2026 23:46 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2126417325306028526) |
-| 27.11.2026 21:46 TR | ✅ Yayınlandı | [spor] PFDK'den 4 Süper Lig kulübüne para cezası | [Tweet](https://x.com/i/web/status/2126387090774511970) |
