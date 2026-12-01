@@ -74,6 +74,7 @@ RSS_FEEDS = [
 BLOCKED_TITLE_PATTERNS = {
     "deprem mi oldu", "az önce deprem", "son depremler", "nerede oldu",
     "ne zaman, hangi ayda", "ne zaman başlıyor", "kaç gün kaldı",
+    "bugün ne oldu", "günün öne çıkan haberleri", "günün haberleri",
     "advertorial", "sponsorlu", "ilan:", "dap yapı", "kendi kendini ödeyen",
     "sayısal loto", "şans topu", "süper loto", "on numara", "burç yorumları",
     "fragman", "son bölüm izle",
