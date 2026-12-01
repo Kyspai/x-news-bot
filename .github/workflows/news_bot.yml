@@ -56,6 +56,9 @@ jobs:
       - name: Python bağımlılıklarını kur
         run: pip install -r requirements.txt
 
+      - name: Headless Chromium (HABER.EXE v2.0 görsel motoru) kur
+        run: python -m playwright install chromium
+
       - name: Haber botunu çalıştır
         env:
           X_API_KEY: ${{ secrets.X_API_KEY }}
