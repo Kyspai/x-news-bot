@@ -2,9 +2,9 @@ name: X Gündem Haber Botu
 
 on:
   schedule:
-    # Günde 8 en yüksek puanlı haber (TR saatiyle 09:00, 11:00, 13:00, 15:00, 17:00, 19:00, 21:00, 23:00)
-    # Kredi koruma modu: ~$0.12/gün (~$3.60/ay) -> mevcut bakiye ~80 gün yeter
-    - cron: "0 6,8,10,12,14,16,18,20 * * *"
+    # 15 dakikalık akıllı son dakika taraması (TR 08:00 - 00:45 arası her 15 dakikada bir tarar)
+    # Public repo = sınırsız ücretsiz GitHub Actions; sadece taze son dakika düştüğünde tweet atar ($0 boşa harcama)
+    - cron: "*/15 5-21 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -70,6 +70,9 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           POST_MODE: ${{ github.event.inputs.post_mode || 'auto' }}
           MAX_POSTS_PER_RUN: "1"
+          MAX_POSTS_PER_DAY: "8"
+          MIN_GAP_MINUTES: "75"
+          BREAKING_MIN_SCORE: "16.0"
           INCLUDE_SOURCE_LINK: "false"
           INCLUDE_MEDIA: "true"
           BRAND_NAME: "HABER EXE"
