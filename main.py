@@ -7,7 +7,16 @@ from pathlib import Path
 
 import tweepy
 
-from config import DATA_DIR, DRY_RUN, INCLUDE_MEDIA, MAX_POSTS_PER_RUN, TMP_MEDIA_DIR
+from config import (
+    BREAKING_MIN_SCORE,
+    DATA_DIR,
+    DRY_RUN,
+    INCLUDE_MEDIA,
+    MAX_POSTS_PER_DAY,
+    MAX_POSTS_PER_RUN,
+    MIN_GAP_MINUTES,
+    TMP_MEDIA_DIR,
+)
 from src.ai_writer import compose_tweet
 from src.media_handler import prepare_media
 from src.news_fetcher import enrich_news_item, fetch_trending_news
@@ -74,12 +83,44 @@ def _already_posted_special_today(mode: str) -> bool:
     return False
 
 
+def _today_post_stats() -> tuple[int, float | None]:
+    """Bugün (TR) kaç başarılı paylaşım yapıldığını ve son paylaşımdan beri geçen dakikayı döndürür."""
+    if not HEALTH_REPORT_FILE.exists():
+        return 0, None
+
+    tr_now = datetime.now(timezone.utc) + timedelta(hours=3)
+    today_prefix = tr_now.strftime("%d.%m.%Y")
+    today_count = 0
+    minutes_since_last: float | None = None
+
+    for line in HEALTH_REPORT_FILE.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("| ") or "Yayınlandı" not in line:
+            continue
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) < 3:
+            continue
+        ts_str = parts[1].replace(" TR", "").strip()
+        if ts_str.startswith(today_prefix):
+            today_count += 1
+        if minutes_since_last is None:
+            try:
+                last_dt = datetime.strptime(ts_str, "%d.%m.%Y %H:%M")
+                diff = (tr_now.replace(tzinfo=None) - last_dt).total_seconds() / 60.0
+                if diff >= 0:
+                    minutes_since_last = diff
+            except ValueError:
+                pass
+
+    return today_count, minutes_since_last
+
+
 def _resolve_post_mode() -> str:
     """
     POST_MODE='auto' iken TR saatine göre otomatik mod seçer:
-    - Hafta içi 08:30 - 10:30 TR -> 'market' (Sabah Piyasa Açılışı, günde max 1 kez)
-    - Her gün 22:30 - 00:30 TR -> 'digest' (Akşam Günün Özeti, günde max 1 kez)
-    - Diğer tüm saatler -> 'news' (Normal yüksek etkileşimli haber)
+    - Gece 00:30 - 08:30 TR -> 'sleep' (sessiz saatler, paylaşım yapma)
+    - Hafta içi 08:45 - 11:30 TR -> 'market' (Sabah Piyasa Açılışı, günde max 1 kez)
+    - Her gün 22:45 - 00:30 TR -> 'digest' (Akşam Günün Özeti, günde max 1 kez)
+    - Diğer tüm saatler -> 'news' (15 dk akıllı son dakika taraması)
     """
     explicit = os.getenv("POST_MODE", "auto").strip().lower()
     if explicit in {"news", "market", "digest"}:
@@ -89,21 +130,47 @@ def _resolve_post_mode() -> str:
     minutes_of_day = tr_now.hour * 60 + tr_now.minute
     is_weekday = tr_now.weekday() < 5
 
-    if is_weekday and (8 * 60 + 30) <= minutes_of_day <= (11 * 60 + 30):
-        return "news" if _already_posted_special_today("market") else "market"
-    if minutes_of_day >= (22 * 60 + 30) or minutes_of_day <= 30:
-        return "news" if _already_posted_special_today("digest") else "digest"
+    if 30 < minutes_of_day < (8 * 60 + 30):
+        return "sleep"
+    if is_weekday and (8 * 60 + 45) <= minutes_of_day <= (11 * 60 + 30):
+        if not _already_posted_special_today("market"):
+            return "market"
+    if minutes_of_day >= (22 * 60 + 45) or minutes_of_day <= 30:
+        if not _already_posted_special_today("digest"):
+            return "digest"
+        return "sleep"
     return "news"
 
 
 def run() -> int:
+    explicit_mode = os.getenv("POST_MODE", "auto").strip().lower()
     mode = _resolve_post_mode()
+    today_count, mins_since_last = _today_post_stats()
+
     logger.info(
-        "Bot başlatıldı (MODE=%s, DRY_RUN=%s, MAX_POSTS_PER_RUN=%d)",
+        "Bot başlatıldı (MODE=%s, DRY_RUN=%s, bugün=%d/%d, son_paylaşım=%s dk)",
         mode,
         DRY_RUN,
-        MAX_POSTS_PER_RUN,
+        today_count,
+        MAX_POSTS_PER_DAY,
+        f"{mins_since_last:.0f}" if mins_since_last is not None else "yok",
     )
+
+    if mode == "sleep":
+        logger.info("Sessiz saatler veya günün özeti tamamlandı, paylaşım atlanıyor.")
+        return 0
+
+    # Otomatik normal haber modunda günlük tavan kontrolü (1 slot Akşam Özeti için ayrılır)
+    is_auto_news = (explicit_mode == "auto" and mode == "news" and not DRY_RUN)
+    if is_auto_news:
+        news_cap = max(1, MAX_POSTS_PER_DAY - 1)
+        if today_count >= news_cap:
+            logger.info(
+                "Günlük haber tavanına (%d/%d, 1 slot Günün Özeti için ayrıldı) ulaşıldı.",
+                today_count,
+                MAX_POSTS_PER_DAY,
+            )
+            return 0
 
     store = PostedNewsStore()
     publisher = XPublisher(dry_run=DRY_RUN)
@@ -151,6 +218,32 @@ def run() -> int:
     if not fresh_items:
         logger.info("Paylaşılacak yeni haber yok, çıkılıyor.")
         return 0
+
+    # 15 dakikalık akıllı son dakika filtresi:
+    # - Son paylaşımdan beri MIN_GAP_MINUTES geçmediyse sadece olağanüstü son dakika (>=30 puan) paylaş
+    # - 75..135 dk arasındaysa sadece taze (<=90 dk) ve yüksek puanlı (>=BREAKING_MIN_SCORE) haber paylaş
+    # - 135 dk'dan fazla geçtiyse akış durmasın diye en yüksek puanlı haberi paylaş
+    if is_auto_news and mins_since_last is not None:
+        top = fresh_items[0]
+        age_mins = max(0.0, (datetime.now(timezone.utc) - top.published_at).total_seconds() / 60.0)
+        if mins_since_last < MIN_GAP_MINUTES:
+            if not (top.engagement_score >= 30.0 and age_mins <= 30.0):
+                logger.info(
+                    "Bekleme süresi dolmadı (%.0f/%d dk, en iyi puan=%.1f), bir sonraki 15dk turu bekleniyor.",
+                    mins_since_last,
+                    MIN_GAP_MINUTES,
+                    top.engagement_score,
+                )
+                return 0
+            logger.info("🔥 Olağanüstü son dakika yakalandı (puan=%.1f, %.0f dk önce)! Bekleme aşılıyor.", top.engagement_score, age_mins)
+        elif mins_since_last < 135:
+            if top.engagement_score < BREAKING_MIN_SCORE or age_mins > 90.0:
+                logger.info(
+                    "Acil son dakika yok (en iyi puan=%.1f, yaş=%.0f dk), bir sonraki 15dk turu bekleniyor.",
+                    top.engagement_score,
+                    age_mins,
+                )
+                return 0
 
     posted_count = 0
     for item in fresh_items:
