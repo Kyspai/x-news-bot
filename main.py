@@ -89,7 +89,7 @@ def _resolve_post_mode() -> str:
     minutes_of_day = tr_now.hour * 60 + tr_now.minute
     is_weekday = tr_now.weekday() < 5
 
-    if is_weekday and (8 * 60 + 30) <= minutes_of_day <= (10 * 60 + 30):
+    if is_weekday and (8 * 60 + 30) <= minutes_of_day <= (11 * 60 + 30):
         return "news" if _already_posted_special_today("market") else "market"
     if minutes_of_day >= (22 * 60 + 30) or minutes_of_day <= 30:
         return "news" if _already_posted_special_today("digest") else "digest"
