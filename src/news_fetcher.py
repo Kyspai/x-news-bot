@@ -114,20 +114,28 @@ def _tr_lower(text: str) -> str:
 
 _CATEGORY_SIGNALS = {
     "ekonomi": (
-        "tcmb", "merkez bankası", "borsa", "bist", "altın", "dolar", "euro",
-        "faiz", "enflasyon", "zorunlu karşılık", "rezerv", "kredi", "vergi",
-        "asgari ücret", "emekli maaş", "bitcoin", "kripto", "piyasa", "cari açık",
+        "tcmb", "merkez bankası", "borsa", "bist", "gram altın", "ons altın",
+        "çeyrek altın", "altın fiyat", "altın günü", "altında düşüş", "altında yükseliş",
+        "dolar", "euro", "faiz", "enflasyon", "zorunlu karşılık", "rezerv",
+        "kredi", "vergi", "asgari ücret", "emekli maaş", "bitcoin", "kripto",
+        "piyasa", "cari açık",
     ),
     "spor": (
         "fenerbahçe", "galatasaray", "beşiktaş", "trabzonspor", "süper lig",
         "şampiyonlar ligi", "uefa", "milli takım", "derbi", "transfer",
-        "basketbol", "voleybol", "maçı", "maçta",
+        "basketbol", "voleybol", "maçı", "maçta", "pfdk",
     ),
     "teknoloji": (
-        "yapay zeka", "openai", "apple", "iphone", "google", "tesla",
+        "yapay zeka", "openai", "anthropic", "apple", "iphone", "google", "tesla",
         "instagram", "whatsapp", "tiktok", "gta", "hacker", "siber", "uzay", "nasa",
     ),
 }
+
+
+def _has_word_match(text: str, keyword: str) -> bool:
+    """Kelime sınırına dikkat ederek eşleşme yapar ('gözaltına' / 'su altında' -> 'altın' hatasını önler)."""
+    pattern = rf"(?<![a-zçğıöşü]){re.escape(keyword)}"
+    return re.search(pattern, text) is not None
 
 
 def _infer_category(title: str, default_category: str) -> str:
@@ -136,7 +144,7 @@ def _infer_category(title: str, default_category: str) -> str:
         return default_category
     lower = _tr_lower(title)
     for cat, keywords in _CATEGORY_SIGNALS.items():
-        if any(kw in lower for kw in keywords):
+        if any(_has_word_match(lower, kw) for kw in keywords):
             return cat
     return default_category
 
