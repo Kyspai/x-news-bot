@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 02.12.2026 17:00 TR | ✅ Yayınlandı | [gundem] Beyaz eşya ve elektrikli ev aletleri sektöründeki iki teşebbüse rekabet soruşturması | [Tweet](https://x.com/i/web/status/2128127278005829786) |
 | 02.12.2026 14:58 TR | ✅ Yayınlandı | [ekonomi] Ekonomik büyümede en güçlü katkılardn biri bilgi ve iletişimden geldi | [Tweet](https://x.com/i/web/status/2128096470037319992) |
 | 02.12.2026 12:43 TR | ✅ Yayınlandı | [gundem] Ekrem İmamoğlu'nun Belçika'dan aldığı diploma için iki bakandan açıklama: "Geçerliliği yok" | [Tweet](https://x.com/i/web/status/2128062509164740819) |
 | 02.12.2026 10:05 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128022830440645081) |
@@ -31,4 +32,3 @@
 | 28.11.2026 21:38 TR | ✅ Yayınlandı | [teknoloji] OpenAI'dan Apple'a karşı dava | [Tweet](https://x.com/i/web/status/2126747564095701116) |
 | 28.11.2026 19:39 TR | ✅ Yayınlandı | [gundem] Bakan Bayraktar: Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız | [Tweet](https://x.com/i/web/status/2126717665654018218) |
 | 28.11.2026 17:39 TR | ✅ Yayınlandı | [ekonomi] O anlar kamerada... 1 dakika 14 saniyede 4 kilo altın hırsızlığı | [Tweet](https://x.com/i/web/status/2126687467017293884) |
-| 28.11.2026 15:47 TR | ✅ Yayınlandı | [teknoloji] Google-SpaceX işbirliği derinleşiyor | [Tweet](https://x.com/i/web/status/2126659261199737178) |
