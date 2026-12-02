@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 02.12.2026 21:24 TR | ✅ Yayınlandı | [gundem] Ece Üner maaş ve telif tartışmalarına sözleşmesiyle yanıt verdi | [Tweet](https://x.com/i/web/status/2128193569059975543) |
 | 02.12.2026 19:18 TR | ✅ Yayınlandı | [ekonomi] Deprem konutlarında peşin ödeme indiriminin ayrıntıları belli oldu | [Tweet](https://x.com/i/web/status/2128161985305231541) |
 | 02.12.2026 17:00 TR | ✅ Yayınlandı | [gundem] Beyaz eşya ve elektrikli ev aletleri sektöründeki iki teşebbüse rekabet soruşturması | [Tweet](https://x.com/i/web/status/2128127278005829786) |
 | 02.12.2026 14:58 TR | ✅ Yayınlandı | [ekonomi] Ekonomik büyümede en güçlü katkılardn biri bilgi ve iletişimden geldi | [Tweet](https://x.com/i/web/status/2128096470037319992) |
@@ -31,4 +32,3 @@
 | 29.11.2026 09:54 TR | ✅ Yayınlandı | [spor] Beşiktaş, Süper Lig'de yarın Galatasaray'ı ağırlayacak | [Tweet](https://x.com/i/web/status/2126932886058414450) |
 | 28.11.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2126777927308394945) |
 | 28.11.2026 21:38 TR | ✅ Yayınlandı | [teknoloji] OpenAI'dan Apple'a karşı dava | [Tweet](https://x.com/i/web/status/2126747564095701116) |
-| 28.11.2026 19:39 TR | ✅ Yayınlandı | [gundem] Bakan Bayraktar: Osman Gazi Yüzer Üretim Platformu'nu birkaç gün içerisinde devreye alacağız | [Tweet](https://x.com/i/web/status/2126717665654018218) |
