@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 03.12.2026 15:29 TR | ✅ Yayınlandı | [gundem] SON DAKİKA: Çorum İskilip'te 5,5 büyüklüğünde deprem - Ankara ve çevre illerden de hissedildi | [Tweet](https://x.com/i/web/status/2128466598877180394) |
 | 03.12.2026 13:09 TR | ✅ Yayınlandı | [ekonomi] Memur ve memur emeklisinin 5 aylık zam oranı belli oldu | [Tweet](https://x.com/i/web/status/2128431403117261177) |
 | 03.12.2026 10:17 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128388255272083727) |
 | 02.12.2026 23:33 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128226025222054064) |
@@ -31,4 +32,3 @@
 | 29.11.2026 17:40 TR | ✅ Yayınlandı | [teknoloji] Yapay zeka destekli yerli insansız market kuruldu | [Tweet](https://x.com/i/web/status/2127049996537131011) |
 | 29.11.2026 15:48 TR | ✅ Yayınlandı | [ekonomi] Çatalca'da dere taştı, araçlar su altında kaldı | [Tweet](https://x.com/i/web/status/2127021958906954010) |
 | 29.11.2026 13:47 TR | ✅ Yayınlandı | [gundem] İstanbul'u sağanak ve fırtına vurdu. Dere taştı, mahsur kalanlar var | [Tweet](https://x.com/i/web/status/2126991373589246242) |
-| 29.11.2026 11:44 TR | ✅ Yayınlandı | [ekonomi] TSE yeşil dönüşüm farkındalığını artıracak | [Tweet](https://x.com/i/web/status/2126960401657286695) |
