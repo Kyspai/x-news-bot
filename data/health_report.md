@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 04.12.2026 21:38 TR | ✅ Yayınlandı | [ekonomi] Tarımsal destek ödemesi bugün yapılacak | [Tweet](https://x.com/i/web/status/2128921973635838022) |
 | 04.12.2026 19:39 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan, AYM Başkanı Özkaya ile Cezayir Anayasa Mahkemesi Başkanı Aslaoui'yi kabul etti | [Tweet](https://x.com/i/web/status/2128891969887772935) |
 | 04.12.2026 17:29 TR | ✅ Yayınlandı | [ekonomi] Altının kilogram fiyatı 6 milyon 72 bin liraya düştü | [Tweet](https://x.com/i/web/status/2128859248767463858) |
 | 04.12.2026 14:55 TR | ✅ Yayınlandı | [gundem] Danıştay, İBB'nin ulaşım ücretlerine ilişkin istinaf kararını bozdu | [Tweet](https://x.com/i/web/status/2128820445202030690) |
@@ -31,4 +32,3 @@
 | 30.11.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127502884694847606) |
 | 30.11.2026 21:56 TR | ✅ Yayınlandı | [gundem] CHP kurultay davasında gerekçeli karar açıklandı | [Tweet](https://x.com/i/web/status/2127476768512848216) |
 | 30.11.2026 19:55 TR | ✅ Yayınlandı | [teknoloji] Anthropic CEO'su Amodei, yapay zeka mevzuatına yönelik 5 ilke önerdi | [Tweet](https://x.com/i/web/status/2127446323959910520) |
-| 30.11.2026 17:56 TR | ✅ Yayınlandı | [gundem] Bugün Ne Oldu? 30 Kasım 2026 haberleri | [Tweet](https://x.com/i/web/status/2127416433025929721) |
