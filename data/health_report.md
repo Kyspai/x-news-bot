@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 04.12.2026 22:50 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128940046036472045) |
 | 04.12.2026 21:38 TR | ✅ Yayınlandı | [ekonomi] Tarımsal destek ödemesi bugün yapılacak | [Tweet](https://x.com/i/web/status/2128921973635838022) |
 | 04.12.2026 19:39 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan, AYM Başkanı Özkaya ile Cezayir Anayasa Mahkemesi Başkanı Aslaoui'yi kabul etti | [Tweet](https://x.com/i/web/status/2128891969887772935) |
 | 04.12.2026 17:29 TR | ✅ Yayınlandı | [ekonomi] Altının kilogram fiyatı 6 milyon 72 bin liraya düştü | [Tweet](https://x.com/i/web/status/2128859248767463858) |
@@ -31,4 +32,3 @@
 | 01.12.2026 11:11 TR | ✅ Yayınlandı | [ekonomi] Altın fiyatlarında düşüş serisi üçüncü aya taşındı | [Tweet](https://x.com/i/web/status/2127677030481178857) |
 | 30.11.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127502884694847606) |
 | 30.11.2026 21:56 TR | ✅ Yayınlandı | [gundem] CHP kurultay davasında gerekçeli karar açıklandı | [Tweet](https://x.com/i/web/status/2127476768512848216) |
-| 30.11.2026 19:55 TR | ✅ Yayınlandı | [teknoloji] Anthropic CEO'su Amodei, yapay zeka mevzuatına yönelik 5 ilke önerdi | [Tweet](https://x.com/i/web/status/2127446323959910520) |
