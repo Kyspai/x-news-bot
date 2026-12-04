@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 04.12.2026 14:55 TR | ✅ Yayınlandı | [gundem] Danıştay, İBB'nin ulaşım ücretlerine ilişkin istinaf kararını bozdu | [Tweet](https://x.com/i/web/status/2128820445202030690) |
 | 04.12.2026 12:51 TR | ✅ Yayınlandı | [ekonomi] Türkiye komşularına 11 ayda 26 milyar dolarlık ihracat yaptı | [Tweet](https://x.com/i/web/status/2128789158759923796) |
 | 04.12.2026 11:33 TR | ✅ Yayınlandı | [gundem] Hatay'da 4 büyüklüğünde deprem | [Tweet](https://x.com/i/web/status/2128769608618234204) |
 | 04.12.2026 08:53 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128729334303412443) |
@@ -31,4 +32,3 @@
 | 30.11.2026 17:56 TR | ✅ Yayınlandı | [gundem] Bugün Ne Oldu? 30 Kasım 2026 haberleri | [Tweet](https://x.com/i/web/status/2127416433025929721) |
 | 30.11.2026 15:59 TR | ✅ Yayınlandı | [ekonomi] Dervişoğlu'ndan asgari ücret açıklaması | [Tweet](https://x.com/i/web/status/2127386925526905103) |
 | 30.11.2026 14:02 TR | ✅ Yayınlandı | [gundem] Masaj salonlarına fuhuş operasyonu: 21 gözaltı | [Tweet](https://x.com/i/web/status/2127357654808838157) |
-| 30.11.2026 12:22 TR | ✅ Yayınlandı | [ekonomi] Halk TV soruşturmasında gözaltına alınan dokuz kişi adliyeye sevk edildi | [Tweet](https://x.com/i/web/status/2127332554877632906) |
