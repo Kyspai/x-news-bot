@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 04.12.2026 17:29 TR | ✅ Yayınlandı | [ekonomi] Altının kilogram fiyatı 6 milyon 72 bin liraya düştü | [Tweet](https://x.com/i/web/status/2128859248767463858) |
 | 04.12.2026 14:55 TR | ✅ Yayınlandı | [gundem] Danıştay, İBB'nin ulaşım ücretlerine ilişkin istinaf kararını bozdu | [Tweet](https://x.com/i/web/status/2128820445202030690) |
 | 04.12.2026 12:51 TR | ✅ Yayınlandı | [ekonomi] Türkiye komşularına 11 ayda 26 milyar dolarlık ihracat yaptı | [Tweet](https://x.com/i/web/status/2128789158759923796) |
 | 04.12.2026 11:33 TR | ✅ Yayınlandı | [gundem] Hatay'da 4 büyüklüğünde deprem | [Tweet](https://x.com/i/web/status/2128769608618234204) |
@@ -31,4 +32,3 @@
 | 30.11.2026 19:55 TR | ✅ Yayınlandı | [teknoloji] Anthropic CEO'su Amodei, yapay zeka mevzuatına yönelik 5 ilke önerdi | [Tweet](https://x.com/i/web/status/2127446323959910520) |
 | 30.11.2026 17:56 TR | ✅ Yayınlandı | [gundem] Bugün Ne Oldu? 30 Kasım 2026 haberleri | [Tweet](https://x.com/i/web/status/2127416433025929721) |
 | 30.11.2026 15:59 TR | ✅ Yayınlandı | [ekonomi] Dervişoğlu'ndan asgari ücret açıklaması | [Tweet](https://x.com/i/web/status/2127386925526905103) |
-| 30.11.2026 14:02 TR | ✅ Yayınlandı | [gundem] Masaj salonlarına fuhuş operasyonu: 21 gözaltı | [Tweet](https://x.com/i/web/status/2127357654808838157) |
