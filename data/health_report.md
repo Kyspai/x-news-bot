@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 04.12.2026 11:33 TR | ✅ Yayınlandı | [gundem] Hatay'da 4 büyüklüğünde deprem | [Tweet](https://x.com/i/web/status/2128769608618234204) |
 | 04.12.2026 08:53 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128729334303412443) |
 | 03.12.2026 23:57 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128594516777000989) |
 | 03.12.2026 21:50 TR | ✅ Yayınlandı | [ekonomi] Togg hisselerinin TVF'ye devir süreci tamamlandı | [Tweet](https://x.com/i/web/status/2128562640406340090) |
@@ -31,4 +32,3 @@
 | 30.11.2026 14:02 TR | ✅ Yayınlandı | [gundem] Masaj salonlarına fuhuş operasyonu: 21 gözaltı | [Tweet](https://x.com/i/web/status/2127357654808838157) |
 | 30.11.2026 12:22 TR | ✅ Yayınlandı | [ekonomi] Halk TV soruşturmasında gözaltına alınan dokuz kişi adliyeye sevk edildi | [Tweet](https://x.com/i/web/status/2127332554877632906) |
 | 30.11.2026 10:15 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2127300538161111287) |
-| 29.11.2026 23:41 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127140805978599735) |

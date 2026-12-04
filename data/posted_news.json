@@ -90,7 +90,8 @@
     "https://www.ntv.com.tr/turkiye/son-dakika-corum-iskilipte-55-buyuklugunde-deprem-ankara-ve-cevre-illerden-de-hissedildi-1753804",
     "https://www.aa.com.tr/tr/spor/trabzonspor-taraftari-kadikoy-deplasmaninda-takimini-yalniz-birakmayacak/4146945",
     "https://www.aa.com.tr/tr/ekonomi/cinden-borca-dayali-yapay-zeka-yatirimlarinin-kuresel-finansal-risk-olusturabilecegi-uyarisi/4147107",
-    "https://www.trthaber.com/haber/ekonomi/togg-hisselerinin-tvfye-devir-sureci-tamamlandi-965373.html"
+    "https://www.trthaber.com/haber/ekonomi/togg-hisselerinin-tvfye-devir-sureci-tamamlandi-965373.html",
+    "https://www.ntv.com.tr/turkiye/hatayda-4-buyuklugunde-deprem-1753862"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -184,10 +185,10 @@
     "SON DAKİKA: Çorum İskilip'te 5,5 büyüklüğünde deprem | Ankara ve çevre illerden de hissedildi",
     "Trabzonspor taraftarı Kadıköy deplasmanında takımını yalnız bırakmayacak",
     "Çin'den \"borca dayalı yapay zeka yatırımlarının küresel finansal risk oluşturabileceği\" uyarısı",
-    "Togg hisselerinin TVF'ye devir süreci tamamlandı"
+    "Togg hisselerinin TVF'ye devir süreci tamamlandı",
+    "Hatay'da 4 büyüklüğünde deprem"
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "ekonomi",
@@ -196,6 +197,7 @@
     "gundem",
     "spor",
     "teknoloji",
-    "ekonomi"
+    "ekonomi",
+    "gundem"
   ]
 }
