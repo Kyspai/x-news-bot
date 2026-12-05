@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 05.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129305466497093689) |
 | 05.12.2026 22:03 TR | ✅ Yayınlandı | [ekonomi] Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi | [Tweet](https://x.com/i/web/status/2129290647429390617) |
 | 05.12.2026 20:22 TR | ✅ Yayınlandı | [gundem] Balat'taki yangın faciasında büyük şüphe: Benzin döküp kaçtılar mı? | [Tweet](https://x.com/i/web/status/2129265119741747249) |
 | 05.12.2026 17:54 TR | ✅ Yayınlandı | [teknoloji] Yapay zekada rekabet kızışıyor. Amazon'dan Greenlight ve Ergo adımı | [Tweet](https://x.com/i/web/status/2129228031948468458) |
@@ -31,4 +32,3 @@
 | 02.12.2026 14:58 TR | ✅ Yayınlandı | [ekonomi] Ekonomik büyümede en güçlü katkılardn biri bilgi ve iletişimden geldi | [Tweet](https://x.com/i/web/status/2128096470037319992) |
 | 02.12.2026 12:43 TR | ✅ Yayınlandı | [gundem] Ekrem İmamoğlu'nun Belçika'dan aldığı diploma için iki bakandan açıklama: "Geçerliliği yok" | [Tweet](https://x.com/i/web/status/2128062509164740819) |
 | 02.12.2026 10:05 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128022830440645081) |
-| 02.12.2026 00:51 TR | ✅ Yayınlandı | [ekonomi] SPK, 26 fonu yeniden alım ve satım işlemlerine açtı | [Tweet](https://x.com/i/web/status/2127883432130752937) |
