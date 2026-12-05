@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 05.12.2026 20:22 TR | ✅ Yayınlandı | [gundem] Balat'taki yangın faciasında büyük şüphe: Benzin döküp kaçtılar mı? | [Tweet](https://x.com/i/web/status/2129265119741747249) |
 | 05.12.2026 17:54 TR | ✅ Yayınlandı | [teknoloji] Yapay zekada rekabet kızışıyor. Amazon'dan Greenlight ve Ergo adımı | [Tweet](https://x.com/i/web/status/2129228031948468458) |
 | 05.12.2026 15:58 TR | ✅ Yayınlandı | [ekonomi] Yılın son faiz kararı perşembe günü açıklanacak | [Tweet](https://x.com/i/web/status/2129198760161128922) |
 | 05.12.2026 13:03 TR | ✅ Yayınlandı | [gundem] Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması | [Tweet](https://x.com/i/web/status/2129154612347171066) |
@@ -31,4 +32,3 @@
 | 02.12.2026 10:05 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128022830440645081) |
 | 02.12.2026 00:51 TR | ✅ Yayınlandı | [ekonomi] SPK, 26 fonu yeniden alım ve satım işlemlerine açtı | [Tweet](https://x.com/i/web/status/2127883432130752937) |
 | 01.12.2026 22:48 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127852292720476347) |
-| 01.12.2026 20:46 TR | ✅ Yayınlandı | [gundem] Michael Caine 93 yaşında hayatını kaybetti | [Tweet](https://x.com/i/web/status/2127821684770066541) |
