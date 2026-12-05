@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 05.12.2026 08:52 TR | ✅ Yayınlandı | [gundem] Bir adam eşini ve iki oğlunu benzin dökerek ateşe verdi. Gözaltına alındı | [Tweet](https://x.com/i/web/status/2129091589561565373) |
 | 04.12.2026 22:50 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128940046036472045) |
 | 04.12.2026 21:38 TR | ✅ Yayınlandı | [ekonomi] Tarımsal destek ödemesi bugün yapılacak | [Tweet](https://x.com/i/web/status/2128921973635838022) |
 | 04.12.2026 19:39 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan, AYM Başkanı Özkaya ile Cezayir Anayasa Mahkemesi Başkanı Aslaoui'yi kabul etti | [Tweet](https://x.com/i/web/status/2128891969887772935) |
@@ -31,4 +32,3 @@
 | 01.12.2026 15:00 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan konuşuyor | [Tweet](https://x.com/i/web/status/2127734581021564976) |
 | 01.12.2026 11:11 TR | ✅ Yayınlandı | [ekonomi] Altın fiyatlarında düşüş serisi üçüncü aya taşındı | [Tweet](https://x.com/i/web/status/2127677030481178857) |
 | 30.11.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2127502884694847606) |
-| 30.11.2026 21:56 TR | ✅ Yayınlandı | [gundem] CHP kurultay davasında gerekçeli karar açıklandı | [Tweet](https://x.com/i/web/status/2127476768512848216) |
