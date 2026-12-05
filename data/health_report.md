@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 05.12.2026 13:03 TR | ✅ Yayınlandı | [gundem] Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması | [Tweet](https://x.com/i/web/status/2129154612347171066) |
 | 05.12.2026 11:14 TR | ✅ Yayınlandı | [ekonomi] Dış ticaret denetimlerinde 18,6 milyar lira ek tahakkuk ve ceza uygulandı | [Tweet](https://x.com/i/web/status/2129127310649438447) |
 | 05.12.2026 08:52 TR | ✅ Yayınlandı | [gundem] Bir adam eşini ve iki oğlunu benzin dökerek ateşe verdi. Gözaltına alındı | [Tweet](https://x.com/i/web/status/2129091589561565373) |
 | 04.12.2026 22:50 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128940046036472045) |
@@ -31,4 +32,3 @@
 | 01.12.2026 20:46 TR | ✅ Yayınlandı | [gundem] Michael Caine 93 yaşında hayatını kaybetti | [Tweet](https://x.com/i/web/status/2127821684770066541) |
 | 01.12.2026 17:06 TR | ✅ Yayınlandı | [ekonomi] "Asgari ücretimiz belli, emekçiye en az 50" | [Tweet](https://x.com/i/web/status/2127766168559894642) |
 | 01.12.2026 15:00 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan konuşuyor | [Tweet](https://x.com/i/web/status/2127734581021564976) |
-| 01.12.2026 11:11 TR | ✅ Yayınlandı | [ekonomi] Altın fiyatlarında düşüş serisi üçüncü aya taşındı | [Tweet](https://x.com/i/web/status/2127677030481178857) |
