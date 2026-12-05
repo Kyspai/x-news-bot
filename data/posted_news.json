@@ -102,7 +102,8 @@
     "https://www.ntv.com.tr/turkiye/galeri-istanbulda-okullar-tatil-olacak-mi-vali-gulden-kar-tatili-aciklamasi-1754033",
     "https://www.trthaber.com/haber/ekonomi/yilin-son-faiz-karari-persembe-gunu-aciklanacak-965529.html",
     "https://www.ntv.com.tr/teknoloji/yapay-zekada-rekabet-kizisiyor-amazondan-greenlight-ve-ergo-adimi-1754099",
-    "https://www.ntv.com.tr/turkiye/galeri-balattaki-yangin-faciasinda-buyuk-suphe-benzin-dokup-kactilar-mi-1754067"
+    "https://www.ntv.com.tr/turkiye/galeri-balattaki-yangin-faciasinda-buyuk-suphe-benzin-dokup-kactilar-mi-1754067",
+    "https://www.aa.com.tr/tr/bilim-teknoloji/anthropic-ve-openai-internetin-kriptografik-guvenliginde-zayifliklar-tespit-ettiklerini-bildirdi/4149124"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -208,10 +209,10 @@
     "Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
     "Yılın son faiz kararı perşembe günü açıklanacak",
     "Yapay zekada rekabet kızışıyor. Amazon'dan Greenlight ve Ergo adımı",
-    "Balat'taki yangın faciasında büyük şüphe: Benzin döküp kaçtılar mı?"
+    "Balat'taki yangın faciasında büyük şüphe: Benzin döküp kaçtılar mı?",
+    "Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi"
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "ekonomi",
@@ -220,6 +221,7 @@
     "gundem",
     "ekonomi",
     "teknoloji",
-    "gundem"
+    "gundem",
+    "ekonomi"
   ]
 }
