@@ -71,11 +71,15 @@ def _highlight_headline_html(title: str, accent_hex: str) -> str:
         if 3 <= len(left) <= 24:
             return f'<span class="hl" style="color:{accent_hex};">{left}:</span>{right}'
 
-    # 3) Aksi halde son 2 kelimeyi ince kategori rengiyle vurgula
+    # 3) Aksi halde son 2 kelimeyi (kısa başlıklarda son 1-2 kelimeyi) kategori rengiyle vurgula
     words = escaped.split()
     if len(words) >= 5:
         head = " ".join(words[:-2])
         tail = " ".join(words[-2:])
+        return f'{head} <span class="hl" style="color:{accent_hex};">{tail}</span>'
+    if len(words) >= 3:
+        head = " ".join(words[:-1])
+        tail = words[-1]
         return f'{head} <span class="hl" style="color:{accent_hex};">{tail}</span>'
 
     return escaped
