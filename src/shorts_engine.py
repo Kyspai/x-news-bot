@@ -13,6 +13,7 @@ import base64
 import io
 import json
 import logging
+import os
 import random
 import re
 import subprocess
@@ -29,6 +30,8 @@ from google import genai
 from PIL import Image, ImageDraw
 
 from config import GEMINI_API_KEY, GEMINI_MODEL, USER_AGENT
+
+PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +69,7 @@ JSON Şeması:
     {
       "sentence": "Türkçe konuşma cümlesi",
       "card_title": "KISA BAŞLIK",
+      "stock_query": "2-3 word English stock video/photo query (e.g. gold bars finance, istanbul snow, stock market chart)",
       "visual_prompt": "2D flat vector editorial infographic illustration of ..., vertical 9:16 composition, no text, no letters, no watermark"
     }
   ]
@@ -79,7 +83,8 @@ class SceneAsset:
     card_title: str
     visual_prompt: str
     audio_path: Path
-    image_path: Path
+    media_path: Path
+    is_video: bool
     duration_sec: float
 
 
@@ -322,40 +327,216 @@ def _generate_vector_infographic_fallback(scene_idx: int, out_img: Path) -> Path
 
 
 _image_quota_exhausted = False
+_last_pollinations_ts = 0.0
+
+
+def _fetch_openverse_photo(query: str, out_img: Path, used_urls: set[str]) -> Optional[Path]:
+    """Openverse API (sıfır API key, ücretsiz CC) üzerinden gerçek HD editoryal fotoğraf çeker."""
+    if not query:
+        return None
+    try:
+        resp = requests.get(
+            "https://api.openverse.org/v1/images/",
+            headers={"User-Agent": "HaberExeBot/1.0 (https://github.com/Kyspai/x-news-bot)"},
+            params={"q": query, "page_size": 8},
+            timeout=12,
+        )
+        if resp.status_code != 200:
+            return None
+        for item in resp.json().get("results", []):
+            img_url = item.get("url") or ""
+            if not img_url or img_url in used_urls:
+                continue
+            w = int(item.get("width") or 0)
+            h = int(item.get("height") or 0)
+            if w and h and (w < 600 or h < 400):
+                continue
+            try:
+                dl = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=12)
+                if dl.status_code == 200 and len(dl.content) > 30_000:
+                    im = Image.open(io.BytesIO(dl.content))
+                    if im.size[0] >= 600 and im.size[1] >= 400:
+                        im.convert("RGB").save(out_img, format="PNG")
+                        used_urls.add(img_url)
+                        return out_img
+            except Exception:
+                continue
+    except Exception as exc:
+        logger.debug("Openverse fotoğrafı alınamadı (%s): %s", query, exc)
+    return None
+
+
+def _fetch_pexels_vertical_video(query: str, out_mp4: Path, used_ids: set[int]) -> Optional[Path]:
+    """Pexels API (ücretsiz) üzerinden 9:16 dikey HD B-roll hareketli video indirir."""
+    if not PEXELS_API_KEY or not query:
+        return None
+    try:
+        resp = requests.get(
+            "https://api.pexels.com/videos/search",
+            headers={"Authorization": PEXELS_API_KEY, "User-Agent": USER_AGENT},
+            params={"query": query, "orientation": "portrait", "per_page": 6, "size": "medium"},
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            return None
+        for vid in resp.json().get("videos", []):
+            vid_id = int(vid.get("id") or 0)
+            if vid_id in used_ids:
+                continue
+            files = sorted(
+                vid.get("video_files", []),
+                key=lambda f: int(f.get("height") or 0),
+                reverse=True,
+            )
+            chosen = next(
+                (f for f in files if f.get("file_type") == "video/mp4" and 720 <= int(f.get("height") or 0) <= 1920),
+                None,
+            ) or next((f for f in files if f.get("file_type") == "video/mp4"), None)
+            if not chosen or not chosen.get("link"):
+                continue
+            dl = requests.get(chosen["link"], headers={"User-Agent": USER_AGENT}, timeout=30)
+            if dl.status_code == 200 and len(dl.content) > 80_000:
+                out_mp4.write_bytes(dl.content)
+                used_ids.add(vid_id)
+                return out_mp4
+    except Exception as exc:
+        logger.debug("Pexels B-roll alınamadı (%s): %s", query, exc)
+    return None
+
+
+def _fetch_wikimedia_photo(query: str, out_img: Path, used_urls: set[str]) -> Optional[Path]:
+    """Wikimedia Commons (sıfır API key, ücretsiz) üzerinden gerçek HD editoryal fotoğraf çeker."""
+    if not query:
+        return None
+    try:
+        resp = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            headers={"User-Agent": "HaberExeBot/1.0 (https://github.com/Kyspai/x-news-bot)"},
+            params={
+                "action": "query",
+                "generator": "search",
+                "gsrnamespace": 6,
+                "gsrsearch": f"{query} filetype:bitmap",
+                "gsrlimit": 6,
+                "prop": "imageinfo",
+                "iiprop": "url|size|mime",
+                "iiurlwidth": 1200,
+                "format": "json",
+            },
+            timeout=12,
+        )
+        if resp.status_code != 200:
+            return None
+        pages = resp.json().get("query", {}).get("pages", {})
+        for page in pages.values():
+            infos = page.get("imageinfo") or []
+            if not infos:
+                continue
+            info = infos[0]
+            mime = (info.get("mime") or "").lower()
+            if mime not in ("image/jpeg", "image/png"):
+                continue
+            img_url = info.get("thumburl") or info.get("url")
+            if not img_url or img_url in used_urls:
+                continue
+            dl = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=15)
+            if dl.status_code == 200 and len(dl.content) > 30_000:
+                im = Image.open(io.BytesIO(dl.content))
+                if im.size[0] >= 600 and im.size[1] >= 400:
+                    im.convert("RGB").save(out_img, format="PNG")
+                    used_urls.add(img_url)
+                    return out_img
+    except Exception as exc:
+        logger.debug("Wikimedia fotoğrafı alınamadı (%s): %s", query, exc)
+    return None
 
 
 def _fetch_pollinations_flux(prompt: str, out_img: Path, seed: int) -> Optional[Path]:
     """
     Pollinations.ai ücretsiz FLUX motoru ile 9:16 (768x1344) yüksek kaliteli
     2D editoryal belgesel / infografik illüstrasyon üretir ($0, billing gerektirmez).
+    Ardışık isteklerde 429 hız limitine takılmamak için 6 saniyelik akıllı bekleme uygular.
     """
+    global _last_pollinations_ts
     encoded = urllib.parse.quote(prompt[:420], safe="")
     endpoints = [
         f"https://image.pollinations.ai/prompt/{encoded}?model=flux&width=768&height=1344&seed={seed}&nologo=true&enhance=true",
-        f"https://gen.pollinations.ai/image/{encoded}?model=flux&width=768&height=1344&seed={seed}&nologo=true",
+        f"https://image.pollinations.ai/prompt/{encoded}?model=turbo&width=768&height=1344&seed={seed}&nologo=true",
     ]
     headers = {"User-Agent": USER_AGENT}
-    for url in endpoints:
+    for attempt in range(2):
+        elapsed = time.time() - _last_pollinations_ts
+        if _last_pollinations_ts > 0 and elapsed < 6.0:
+            time.sleep(6.0 - elapsed)
+        url = endpoints[min(attempt, len(endpoints) - 1)]
         try:
+            _last_pollinations_ts = time.time()
             resp = requests.get(url, headers=headers, timeout=45)
             if resp.status_code == 200 and len(resp.content) > 25_000:
                 img = Image.open(io.BytesIO(resp.content))
                 if img.size[0] >= 512 and img.size[1] >= 768:
                     img.convert("RGB").save(out_img, format="PNG")
                     return out_img
+            logger.info("Pollinations HTTP %d (deneme %d), tekrar deneniyor...", resp.status_code, attempt + 1)
+            time.sleep(5.0)
         except Exception as exc:
-            logger.warning("Pollinations FLUX denemesi başarısız (%s): %s", url[:45], exc)
+            logger.warning("Pollinations FLUX denemesi başarısız (deneme %d): %s", attempt + 1, exc)
+            time.sleep(4.0)
     return None
 
 
-def generate_scene_image(visual_prompt: str, character_lock: str, scene_idx: int, out_img: Path) -> Path:
+def generate_scene_media(
+    visual_prompt: str,
+    stock_query: str,
+    character_lock: str,
+    scene_idx: int,
+    work_dir: Path,
+    used_pexels: set[int],
+    used_wiki: set[str],
+    hero_photo_url: Optional[str] = None,
+) -> tuple[Path, bool]:
     """
-    Her cümleye özel 9:16 yüksek kaliteli 2D editoryal belgesel illüstrasyonu üretir:
-    1. Pollinations.ai FLUX (ücretsiz, yüksek kalite, 429 kotası yok)
-    2. Gemini Nano Banana 2.1 (yedek)
-    3. Son çare: 2D vektör infografik
+    Çoklu Görsel Yönetmen (Multi-Engine Visual Director):
+    1. Sahne 1 Hook: Varsa haberin kendi gerçek HD fotoğrafı
+    2. Tekil/ara sahneler (1, 3, 5, 7): Pexels 9:16 dikey hareketli HD B-roll (PEXELS_API_KEY varsa),
+       yoksa Openverse / Wikimedia Commons gerçek HD editoryal fotoğraf ($0, anahtarsız)
+    3. Ana sahneler (0, 2, 4, 6, 8) + yedek: Pollinations.ai FLUX 2D editoryal belgesel illüstrasyonu ($0)
+    4. Yedek: Wikimedia Commons / Openverse gerçek fotoğraf -> Gemini Nano Banana 2.1 -> 2D vektör infografik
     """
     global _image_quota_exhausted
+    out_img = work_dir / f"scene_{scene_idx:02d}.png"
+    out_vid = work_dir / f"scene_{scene_idx:02d}.mp4"
+
+    # 1) Sahne 1 (Hook): Haberin gerçek HD fotoğrafı varsa ilk karede anında güven/dikkat yaratır
+    if scene_idx == 0 and hero_photo_url:
+        try:
+            r = requests.get(hero_photo_url, headers={"User-Agent": USER_AGENT}, timeout=12)
+            if r.status_code == 200 and len(r.content) > 30_000:
+                im = Image.open(io.BytesIO(r.content))
+                if im.size[0] >= 720 and im.size[1] >= 400:
+                    im.convert("RGB").save(out_img, format="PNG")
+                    logger.info("Sahne 1/9: Haberin gerçek HD fotoğrafı kullanıldı (%dx%d).", im.size[0], im.size[1])
+                    return out_img, False
+        except Exception:
+            pass
+
+    # 2) Çeşitlilik ritmi: Sahne 2, 4, 6, 8 (index 1, 3, 5, 7) için önce hareketli B-roll veya gerçek HD fotoğraf
+    if stock_query and scene_idx in (1, 3, 5, 7):
+        if PEXELS_API_KEY:
+            vid_path = _fetch_pexels_vertical_video(stock_query, out_vid, used_pexels)
+            if vid_path:
+                logger.info("Sahne %d/9: Pexels 9:16 HD hareketli B-roll indirildi (%s).", scene_idx + 1, stock_query)
+                return vid_path, True
+        ov_path = _fetch_openverse_photo(stock_query, out_img, used_wiki)
+        if ov_path:
+            logger.info("Sahne %d/9: Openverse HD editoryal fotoğrafı kullanıldı (%s).", scene_idx + 1, stock_query)
+            return ov_path, False
+        wiki_path = _fetch_wikimedia_photo(stock_query, out_img, used_wiki)
+        if wiki_path:
+            logger.info("Sahne %d/9: Wikimedia Commons HD fotoğrafı kullanıldı (%s).", scene_idx + 1, stock_query)
+            return wiki_path, False
+
+    # 3) Pollinations FLUX ($0, yüksek kaliteli 2D editoryal belgesel illüstrasyonu)
     char_clause = (
         f" Consistent character: {character_lock}."
         if character_lock and character_lock.lower() != "none"
@@ -367,15 +548,24 @@ def generate_scene_image(visual_prompt: str, character_lock: str, scene_idx: int
         "rich navy blue, crimson red and warm gold accents, detailed modern flat illustration, vertical 9:16 poster composition, "
         "no text, no letters, no numbers, no watermark"
     )
-
-    # 1) Birincil: Pollinations FLUX ($0, yüksek görsel kalite)
     seed = random.randint(1000, 999999) + scene_idx * 37
     flux_path = _fetch_pollinations_flux(full_prompt, out_img, seed=seed)
     if flux_path:
-        logger.info("Sahne %d/9 Pollinations FLUX ile üretildi!", scene_idx + 1)
-        return flux_path
+        logger.info("Sahne %d/9: Pollinations FLUX illüstrasyonu üretildi!", scene_idx + 1)
+        return flux_path, False
 
-    # 2) Yedek: Gemini Nano Banana 2.1
+    # 4) Yedek: Openverse / Wikimedia Commons gerçek editoryal fotoğraf ($0, API key gerekmez)
+    if stock_query:
+        ov_path = _fetch_openverse_photo(stock_query, out_img, used_wiki)
+        if ov_path:
+            logger.info("Sahne %d/9: Openverse HD fotoğrafı kullanıldı (%s).", scene_idx + 1, stock_query)
+            return ov_path, False
+        wiki_path = _fetch_wikimedia_photo(stock_query, out_img, used_wiki)
+        if wiki_path:
+            logger.info("Sahne %d/9: Wikimedia Commons HD fotoğrafı kullanıldı (%s).", scene_idx + 1, stock_query)
+            return wiki_path, False
+
+    # 5) Yedek: Gemini Nano Banana 2.1
     if not _image_quota_exhausted:
         client = genai.Client(api_key=GEMINI_API_KEY)
         for model_name in (IMAGE_MODEL_PRIMARY, IMAGE_MODEL_BACKUP):
@@ -396,13 +586,13 @@ def generate_scene_image(visual_prompt: str, character_lock: str, scene_idx: int
                 )
                 if interaction and interaction.output_image and interaction.output_image.data:
                     out_img.write_bytes(base64.b64decode(interaction.output_image.data))
-                    return out_img
+                    return out_img, False
             except Exception as exc:
                 logger.warning("Gemini görsel hatası (%s): %s", model_name, exc)
         _image_quota_exhausted = True
 
     logger.info("Yedek 2D vektör infografik çiziliyor (sahne %d).", scene_idx + 1)
-    return _generate_vector_infographic_fallback(scene_idx, out_img)
+    return _generate_vector_infographic_fallback(scene_idx, out_img), False
 
 
 def _ass_time(seconds: float) -> str:
@@ -485,22 +675,39 @@ def render_short_video(scenes: list[SceneAsset], full_audio_wav: Path, work_dir:
     for sc in scenes:
         seg_out = work_dir / f"seg_{sc.index:02d}.mp4"
         frames = max(30, int(round(sc.duration_sec * 30)))
-        vf = (
-            "scale=1240:2204:force_original_aspect_ratio=increase,"
-            "crop=1240:2204,"
-            f"zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,"
-            "drawbox=x=0:y=0:w=1080:h=340:color=black@0.48:t=fill,"
-            "drawbox=x=0:y=1420:w=1080:h=500:color=black@0.58:t=fill"
-        )
-        cmd = [
-            "ffmpeg", "-y", "-loglevel", "error",
-            "-loop", "1", "-i", str(sc.image_path),
-            "-vf", vf,
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-t", f"{sc.duration_sec:.3f}",
-            "-an",
-            str(seg_out),
-        ]
+        if sc.is_video:
+            vf = (
+                "scale=1080:1920:force_original_aspect_ratio=increase,"
+                "crop=1080:1920,fps=30,"
+                "drawbox=x=0:y=0:w=1080:h=340:color=black@0.48:t=fill,"
+                "drawbox=x=0:y=1420:w=1080:h=500:color=black@0.58:t=fill"
+            )
+            cmd = [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-stream_loop", "-1", "-i", str(sc.media_path),
+                "-vf", vf,
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-t", f"{sc.duration_sec:.3f}",
+                "-an",
+                str(seg_out),
+            ]
+        else:
+            vf = (
+                "scale=1240:2204:force_original_aspect_ratio=increase,"
+                "crop=1240:2204,"
+                f"zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,"
+                "drawbox=x=0:y=0:w=1080:h=340:color=black@0.48:t=fill,"
+                "drawbox=x=0:y=1420:w=1080:h=500:color=black@0.58:t=fill"
+            )
+            cmd = [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-loop", "1", "-i", str(sc.media_path),
+                "-vf", vf,
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-t", f"{sc.duration_sec:.3f}",
+                "-an",
+                str(seg_out),
+            ]
         subprocess.run(cmd, check=True)
         segment_paths.append(seg_out)
 
@@ -542,8 +749,14 @@ def render_short_video(scenes: list[SceneAsset], full_audio_wav: Path, work_dir:
     return sum(s.duration_sec for s in scenes)
 
 
-def build_news_short(source_context: str, mode: str, work_dir: Path, out_mp4: Path) -> ShortPackage:
-    """Baştan sona 9 cümlelik (9 görsel + tek Sadaltager TTS + karaoke MP4) Shorts üretir."""
+def build_news_short(
+    source_context: str,
+    mode: str,
+    work_dir: Path,
+    out_mp4: Path,
+    hero_photo_url: Optional[str] = None,
+) -> ShortPackage:
+    """Baştan sona 9 cümlelik (çoklu görsel/video motoru + tek Sadaltager TTS + karaoke MP4) Shorts üretir."""
     work_dir.mkdir(parents=True, exist_ok=True)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
@@ -559,12 +772,22 @@ def build_news_short(source_context: str, mode: str, work_dir: Path, out_mp4: Pa
     weights = [max(10, len(sc["sentence"].strip()) + 6) for sc in raw_scenes]
     total_w = float(sum(weights))
 
+    used_pexels: set[int] = set()
+    used_wiki: set[str] = set()
     assets: list[SceneAsset] = []
     for i, sc in enumerate(raw_scenes):
-        img_path = work_dir / f"scene_{i:02d}.png"
         dur = total_audio_dur * (weights[i] / total_w)
-        generate_scene_image(sc["visual_prompt"], character_lock, i, img_path)
-        logger.info("Sahne %d/9 hazır (%.2fs): %s", i + 1, dur, sc["card_title"])
+        media_path, is_video = generate_scene_media(
+            visual_prompt=sc["visual_prompt"],
+            stock_query=str(sc.get("stock_query") or ""),
+            character_lock=character_lock,
+            scene_idx=i,
+            work_dir=work_dir,
+            used_pexels=used_pexels,
+            used_wiki=used_wiki,
+            hero_photo_url=hero_photo_url if i == 0 else None,
+        )
+        logger.info("Sahne %d/9 hazır (%.2fs | %s): %s", i + 1, dur, "video" if is_video else "görsel", sc["card_title"])
         assets.append(
             SceneAsset(
                 index=i,
@@ -572,7 +795,8 @@ def build_news_short(source_context: str, mode: str, work_dir: Path, out_mp4: Pa
                 card_title=sc["card_title"],
                 visual_prompt=sc["visual_prompt"],
                 audio_path=full_wav,
-                image_path=img_path,
+                media_path=media_path,
+                is_video=is_video,
                 duration_sec=dur,
             )
         )
