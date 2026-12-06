@@ -10,21 +10,25 @@ Standartlar:
 """
 
 import base64
+import io
 import json
 import logging
+import random
 import re
 import subprocess
 import threading
 import time
+import urllib.parse
 import wave
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+import requests
 from google import genai
 from PIL import Image, ImageDraw
 
-from config import GEMINI_API_KEY, GEMINI_MODEL
+from config import GEMINI_API_KEY, GEMINI_MODEL, USER_AGENT
 
 logger = logging.getLogger(__name__)
 
@@ -320,49 +324,84 @@ def _generate_vector_infographic_fallback(scene_idx: int, out_img: Path) -> Path
 _image_quota_exhausted = False
 
 
-def generate_scene_image(visual_prompt: str, character_lock: str, scene_idx: int, out_img: Path) -> Path:
-    """Nano Banana 2.1 ile her cümleye özel 9:16 2D vektör & infografik sahne üretir (429'da yedek vektör)."""
-    global _image_quota_exhausted
-    if _image_quota_exhausted:
-        return _generate_vector_infographic_fallback(scene_idx, out_img)
+def _fetch_pollinations_flux(prompt: str, out_img: Path, seed: int) -> Optional[Path]:
+    """
+    Pollinations.ai ücretsiz FLUX motoru ile 9:16 (768x1344) yüksek kaliteli
+    2D editoryal belgesel / infografik illüstrasyon üretir ($0, billing gerektirmez).
+    """
+    encoded = urllib.parse.quote(prompt[:420], safe="")
+    endpoints = [
+        f"https://image.pollinations.ai/prompt/{encoded}?model=flux&width=768&height=1344&seed={seed}&nologo=true&enhance=true",
+        f"https://gen.pollinations.ai/image/{encoded}?model=flux&width=768&height=1344&seed={seed}&nologo=true",
+    ]
+    headers = {"User-Agent": USER_AGENT}
+    for url in endpoints:
+        try:
+            resp = requests.get(url, headers=headers, timeout=45)
+            if resp.status_code == 200 and len(resp.content) > 25_000:
+                img = Image.open(io.BytesIO(resp.content))
+                if img.size[0] >= 512 and img.size[1] >= 768:
+                    img.convert("RGB").save(out_img, format="PNG")
+                    return out_img
+        except Exception as exc:
+            logger.warning("Pollinations FLUX denemesi başarısız (%s): %s", url[:45], exc)
+    return None
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
+
+def generate_scene_image(visual_prompt: str, character_lock: str, scene_idx: int, out_img: Path) -> Path:
+    """
+    Her cümleye özel 9:16 yüksek kaliteli 2D editoryal belgesel illüstrasyonu üretir:
+    1. Pollinations.ai FLUX (ücretsiz, yüksek kalite, 429 kotası yok)
+    2. Gemini Nano Banana 2.1 (yedek)
+    3. Son çare: 2D vektör infografik
+    """
+    global _image_quota_exhausted
     char_clause = (
-        f" Consistent recurring character design: {character_lock}."
+        f" Consistent character: {character_lock}."
         if character_lock and character_lock.lower() != "none"
         else ""
     )
     full_prompt = (
         f"{visual_prompt.strip()}.{char_clause} "
-        "Style: crisp 2D editorial vector & infographic documentary art, rich dark-navy and warm parchment accents, "
-        "bold clean silhouettes, cinematic studio lighting, vertical 9:16 framing with breathing room at top and bottom. "
-        "STRICTLY NO TEXT, NO LETTERS, NO NUMBERS, NO WATERMARKS anywhere in the image."
+        "Vox and Kurzgesagt style 2D editorial vector documentary illustration, dramatic cinematic lighting, "
+        "rich navy blue, crimson red and warm gold accents, detailed modern flat illustration, vertical 9:16 poster composition, "
+        "no text, no letters, no numbers, no watermark"
     )
 
-    for model_name in (IMAGE_MODEL_PRIMARY, IMAGE_MODEL_BACKUP):
-        try:
-            interaction = _run_with_timeout(
-                lambda m_name=model_name: client.interactions.create(
-                    model=m_name,
-                    input=full_prompt,
-                    response_format={
-                        "type": "image",
-                        "aspect_ratio": "9:16",
-                        "image_size": "1K",
-                    },
-                    store=False,
-                    timeout=18.0,
-                ),
-                timeout_sec=22.0,
-            )
-            if interaction and interaction.output_image and interaction.output_image.data:
-                out_img.write_bytes(base64.b64decode(interaction.output_image.data))
-                return out_img
-        except Exception as exc:
-            logger.warning("Görsel üretim hatası (%s): %s", model_name, exc)
+    # 1) Birincil: Pollinations FLUX ($0, yüksek görsel kalite)
+    seed = random.randint(1000, 999999) + scene_idx * 37
+    flux_path = _fetch_pollinations_flux(full_prompt, out_img, seed=seed)
+    if flux_path:
+        logger.info("Sahne %d/9 Pollinations FLUX ile üretildi!", scene_idx + 1)
+        return flux_path
 
-    _image_quota_exhausted = True
-    logger.info("AI görsel kotası dolu, kalan sahneler için benzersiz 2D vektör infografikler çiziliyor.")
+    # 2) Yedek: Gemini Nano Banana 2.1
+    if not _image_quota_exhausted:
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        for model_name in (IMAGE_MODEL_PRIMARY, IMAGE_MODEL_BACKUP):
+            try:
+                interaction = _run_with_timeout(
+                    lambda m_name=model_name: client.interactions.create(
+                        model=m_name,
+                        input=full_prompt,
+                        response_format={
+                            "type": "image",
+                            "aspect_ratio": "9:16",
+                            "image_size": "1K",
+                        },
+                        store=False,
+                        timeout=18.0,
+                    ),
+                    timeout_sec=22.0,
+                )
+                if interaction and interaction.output_image and interaction.output_image.data:
+                    out_img.write_bytes(base64.b64decode(interaction.output_image.data))
+                    return out_img
+            except Exception as exc:
+                logger.warning("Gemini görsel hatası (%s): %s", model_name, exc)
+        _image_quota_exhausted = True
+
+    logger.info("Yedek 2D vektör infografik çiziliyor (sahne %d).", scene_idx + 1)
     return _generate_vector_infographic_fallback(scene_idx, out_img)
 
 
