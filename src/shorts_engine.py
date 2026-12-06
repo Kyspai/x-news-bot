@@ -60,7 +60,8 @@ ZORUNLU HOOK KÜTÜPHANESİ & SENARYO KURALLARI:
    - Maksimum 55 karakter + " #Shorts" (ana kelime ve hüküm en başta olsun, mobil ekranda kesilmesin).
    - 7 viral aileden birini kullan: Gizli Gerçek ("...asıl nedeni"), Uyarı/Bedel ("...gizli maliyeti"), Kıyasla ("A mı B mi"), Büyük Kırılma ("...yeni dönem").
    - Kapak/sahne başlıkları (`card_title`) 2-4 kelimelik büyük harfli kısa başlık olsun ve YouTube başlığını birebir tekrar etmesin.
-6. Her sahne için `stock_query` (2-3 kelimelik somut İngilizce fotoğraf/video arama terimi) ve `visual_prompt` (İngilizce) yaz:
+6. Her sahne için `stock_query` (2-3 kelimelik SOMUT İngilizce gerçek fotoğraf arama terimi) ve `visual_prompt` (İngilizce) yaz:
+   - KRİTİK GÖRSEL ALAKA KURALI: Her sahnenin `stock_query` değeri MUTLAKA o anki aktif haberin gerçek konusuyla birebir alakalı somut bir nesne/mekan/kişi olmalı (ör. "Borsa Istanbul stock market", "gold bullion bars", "US dollar banknotes", "Istanbul snow traffic", "football stadium crowd"). ASLA soyut/alakasız terimler ("thoughtful person", "icon", "concept", "question mark", "social media button") YAZMA!
    - 9 sahnenin TAMAMI birbirinden görsel olarak FARKLI kompozisyonlarda olmalı (aynı sahne tekrarlanamaz).
    - Harita gerekiyorsa gerçekçi kartografik kıyı şeritleri, izohips çizgileri ve pusula gülü belirt.
    - Görselin içine HİÇBİR YAZI/METİN KOYMA ("no text, no letters, no numbers, no watermark").
@@ -353,38 +354,44 @@ _last_pollinations_ts = 0.0
 
 
 def _fetch_openverse_photo(query: str, out_img: Path, used_urls: set[str]) -> Optional[Path]:
-    """Openverse API (sıfır API key, ücretsiz CC) üzerinden gerçek HD editoryal fotoğraf çeker."""
+    """Openverse API (sıfır API key, ücretsiz CC) üzerinden YALNIZCA gerçek HD fotoğraf çeker (ikon/clipart hariç)."""
     if not query:
         return None
-    try:
-        resp = requests.get(
-            "https://api.openverse.org/v1/images/",
-            headers={"User-Agent": "HaberExeBot/1.0 (https://github.com/Kyspai/x-news-bot)"},
-            params={"q": query, "page_size": 8},
-            timeout=12,
-        )
-        if resp.status_code != 200:
-            return None
-        for item in resp.json().get("results", []):
-            img_url = item.get("url") or ""
-            if not img_url or img_url in used_urls:
+    # Önce tam sorgu, bulamazsa ilk 2 anahtar kelimeyle sadece gerçek fotoğraf ara
+    queries = [query]
+    parts = query.split()
+    if len(parts) > 2:
+        queries.append(" ".join(parts[:2]))
+    for q in queries:
+        try:
+            resp = requests.get(
+                "https://api.openverse.org/v1/images/",
+                headers={"User-Agent": "HaberExeBot/1.0 (https://github.com/Kyspai/x-news-bot)"},
+                params={"q": q, "category": "photograph", "extension": "jpg", "page_size": 10},
+                timeout=12,
+            )
+            if resp.status_code != 200:
                 continue
-            w = int(item.get("width") or 0)
-            h = int(item.get("height") or 0)
-            if w and h and (w < 600 or h < 400):
-                continue
-            try:
-                dl = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=12)
-                if dl.status_code == 200 and len(dl.content) > 30_000:
-                    im = Image.open(io.BytesIO(dl.content))
-                    if im.size[0] >= 600 and im.size[1] >= 400:
-                        im.convert("RGB").save(out_img, format="PNG")
-                        used_urls.add(img_url)
-                        return out_img
-            except Exception:
-                continue
-    except Exception as exc:
-        logger.debug("Openverse fotoğrafı alınamadı (%s): %s", query, exc)
+            for item in resp.json().get("results", []):
+                img_url = item.get("url") or ""
+                if not img_url or img_url in used_urls:
+                    continue
+                w = int(item.get("width") or 0)
+                h = int(item.get("height") or 0)
+                if w and h and (w < 640 or h < 400):
+                    continue
+                try:
+                    dl = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=12)
+                    if dl.status_code == 200 and len(dl.content) > 35_000:
+                        im = Image.open(io.BytesIO(dl.content))
+                        if im.size[0] >= 640 and im.size[1] >= 400:
+                            im.convert("RGB").save(out_img, format="PNG")
+                            used_urls.add(img_url)
+                            return out_img
+                except Exception:
+                    continue
+        except Exception as exc:
+            logger.debug("Openverse fotoğrafı alınamadı (%s): %s", q, exc)
     return None
 
 
@@ -528,6 +535,15 @@ def generate_scene_media(
     global _image_quota_exhausted
     out_img = work_dir / f"scene_{scene_idx:02d}.png"
     out_vid = work_dir / f"scene_{scene_idx:02d}.mp4"
+
+    # 0) Sahne 9 (Kapanış CTA): Her zaman gerçek @HaberExe X profil sayfası ekran görüntüsü!
+    if scene_idx == 8:
+        profile_ss = Path(__file__).resolve().parent.parent / "assets" / "haber_exe_profile_ss.png"
+        if profile_ss.exists():
+            im = Image.open(profile_ss).convert("RGB")
+            im.save(out_img, format="PNG")
+            logger.info("Sahne 9/9: Gerçek @HaberExe X profil ekran görüntüsü kullanıldı (%dx%d).", im.size[0], im.size[1])
+            return out_img, False
 
     # 1) Sahne 1 (Hook): Haberin gerçek HD fotoğrafı varsa ilk karede anında güven/dikkat yaratır
     if scene_idx == 0 and hero_photo_url:
