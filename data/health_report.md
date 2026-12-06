@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 06.12.2026 11:11 TR | ✅ Yayınlandı | [teknoloji] Beş ayda hazırladılar, yapay zeka beş saatte aştı | [Tweet](https://x.com/i/web/status/2129488810379563202) |
 | 06.12.2026 08:51 TR | ✅ Yayınlandı | [gundem] Kar ve fırtına geliyor! | [Tweet](https://x.com/i/web/status/2129453748376252871) |
 | 05.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129305466497093689) |
 | 05.12.2026 22:03 TR | ✅ Yayınlandı | [ekonomi] Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi | [Tweet](https://x.com/i/web/status/2129290647429390617) |
@@ -31,4 +32,3 @@
 | 02.12.2026 19:18 TR | ✅ Yayınlandı | [ekonomi] Deprem konutlarında peşin ödeme indiriminin ayrıntıları belli oldu | [Tweet](https://x.com/i/web/status/2128161985305231541) |
 | 02.12.2026 17:00 TR | ✅ Yayınlandı | [gundem] Beyaz eşya ve elektrikli ev aletleri sektöründeki iki teşebbüse rekabet soruşturması | [Tweet](https://x.com/i/web/status/2128127278005829786) |
 | 02.12.2026 14:58 TR | ✅ Yayınlandı | [ekonomi] Ekonomik büyümede en güçlü katkılardn biri bilgi ve iletişimden geldi | [Tweet](https://x.com/i/web/status/2128096470037319992) |
-| 02.12.2026 12:43 TR | ✅ Yayınlandı | [gundem] Ekrem İmamoğlu'nun Belçika'dan aldığı diploma için iki bakandan açıklama: "Geçerliliği yok" | [Tweet](https://x.com/i/web/status/2128062509164740819) |

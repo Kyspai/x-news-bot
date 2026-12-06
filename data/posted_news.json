@@ -104,7 +104,8 @@
     "https://www.ntv.com.tr/teknoloji/yapay-zekada-rekabet-kizisiyor-amazondan-greenlight-ve-ergo-adimi-1754099",
     "https://www.ntv.com.tr/turkiye/galeri-balattaki-yangin-faciasinda-buyuk-suphe-benzin-dokup-kactilar-mi-1754067",
     "https://www.aa.com.tr/tr/bilim-teknoloji/anthropic-ve-openai-internetin-kriptografik-guvenliginde-zayifliklar-tespit-ettiklerini-bildirdi/4149124",
-    "https://www.haberturk.com/gundem/son-dakika-haberler-bugun-hava-nasil-olacak-sicakliklar-mevsim-normallerinin-altinda-seyrederken-bircok-il-beyaza-burunecek-kar-ve-firtina-geliyor-6-kasim-pazar-3932676"
+    "https://www.haberturk.com/gundem/son-dakika-haberler-bugun-hava-nasil-olacak-sicakliklar-mevsim-normallerinin-altinda-seyrederken-bircok-il-beyaza-burunecek-kar-ve-firtina-geliyor-6-kasim-pazar-3932676",
+    "https://www.ntv.com.tr/teknoloji/bes-ayda-hazirladilar-yapay-zeka-bes-saatte-asti-1753513"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -212,10 +213,10 @@
     "Yapay zekada rekabet kızışıyor. Amazon'dan Greenlight ve Ergo adımı",
     "Balat'taki yangın faciasında büyük şüphe: Benzin döküp kaçtılar mı?",
     "Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi",
-    "Kar ve fırtına geliyor!"
+    "Kar ve fırtına geliyor!",
+    "Beş ayda hazırladılar, yapay zeka beş saatte aştı"
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "ekonomi",
@@ -224,6 +225,7 @@
     "teknoloji",
     "gundem",
     "ekonomi",
-    "gundem"
+    "gundem",
+    "teknoloji"
   ]
 }
