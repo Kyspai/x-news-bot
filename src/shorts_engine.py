@@ -14,13 +14,15 @@ import json
 import logging
 import re
 import subprocess
+import threading
+import time
 import wave
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import Any, Callable, Optional
 
 from google import genai
+from PIL import Image, ImageDraw
 
 from config import GEMINI_API_KEY, GEMINI_MODEL
 
@@ -98,6 +100,26 @@ def _extract_json(raw: str) -> dict:
     return json.loads(cleaned)
 
 
+def _run_with_timeout(fn: Callable[[], Any], timeout_sec: float) -> Any:
+    """SDK'nın 429/503 sonsuz retry döngüsüne girmesini daemon thread ile kesin olarak engeller."""
+    box: dict[str, Any] = {}
+
+    def _worker() -> None:
+        try:
+            box["res"] = fn()
+        except Exception as exc:
+            box["err"] = exc
+
+    t = threading.Thread(target=_worker, daemon=True)
+    t.start()
+    t.join(timeout=timeout_sec)
+    if t.is_alive():
+        raise TimeoutError(f"Zaman aşımı (>{timeout_sec:.0f}sn)")
+    if "err" in box:
+        raise box["err"]
+    return box.get("res")
+
+
 def generate_short_script(source_context: str, mode: str) -> dict:
     """Gemini ile 9 cümlelik (35-40 sn) Shorts senaryosu + 9 ayrı 2D vektör görsel promptu üretir."""
     client = genai.Client(api_key=GEMINI_API_KEY)
@@ -108,18 +130,21 @@ def generate_short_script(source_context: str, mode: str) -> dict:
     )
     prompt = f"Format: {mode_hint}\n\nHaber Kaynağı:\n{source_context}\n\nYukarıdaki kurallara birebir uyarak JSON çıktısını üret."
 
-    models = list(dict.fromkeys(["gemini-4-hydrogen", GEMINI_MODEL, "gemini-3.5-flash-lite"]))
+    models = list(dict.fromkeys([GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-4-hydrogen"]))
     last_err: Optional[Exception] = None
     for m in models:
         try:
-            interaction = client.interactions.create(
-                model=m,
-                system_instruction=SCRIPT_SYSTEM_INSTRUCTION,
-                input=prompt,
-                store=False,
-                timeout=35.0,
+            interaction = _run_with_timeout(
+                lambda m_name=m: client.interactions.create(
+                    model=m_name,
+                    system_instruction=SCRIPT_SYSTEM_INSTRUCTION,
+                    input=prompt,
+                    store=False,
+                    timeout=20.0,
+                ),
+                timeout_sec=25.0,
             )
-            if interaction.output_text:
+            if interaction and interaction.output_text:
                 data = _extract_json(interaction.output_text)
                 scenes = data.get("scenes", [])
                 if isinstance(scenes, list) and len(scenes) == 9:
@@ -141,39 +166,152 @@ def _wav_duration(path: Path) -> float:
 def synthesize_sentence_tts(sentence: str, out_wav: Path) -> float:
     """Google Gemini TTS (Sadaltager) ile tek ses garantili WAV seslendirme üretir."""
     client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
-    interaction = client.interactions.create(
-        model=TTS_MODEL,
-        input=[
-            {
-                "type": "user_input",
-                "content": [
-                    {
-                        "type": "text",
-                        "text": sentence.strip(),
-                        "annotations": [
-                            {
-                                "type": "speech_metadata",
-                                "style": "authoritative, crisp, energetic Turkish documentary news anchor",
-                            }
-                        ],
-                    }
-                ],
-            }
-        ],
-        response_format={"type": "audio"},
-        generation_config={"speech_config": [{"voice": TTS_VOICE}]},
-        store=False,
-        timeout=45.0,
+    interaction = _run_with_timeout(
+        lambda: client.interactions.create(
+            model=TTS_MODEL,
+            input=[
+                {
+                    "type": "user_input",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": sentence.strip(),
+                            "annotations": [
+                                {
+                                    "type": "speech_metadata",
+                                    "style": "authoritative, crisp, energetic Turkish documentary news anchor",
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+            response_format={"type": "audio"},
+            generation_config={"speech_config": [{"voice": TTS_VOICE}]},
+            store=False,
+            timeout=25.0,
+        ),
+        timeout_sec=30.0,
     )
-    if not interaction.output_audio or not interaction.output_audio.data:
+    if not interaction or not interaction.output_audio or not interaction.output_audio.data:
         raise RuntimeError(f"TTS ses verisi boş döndü: {sentence[:40]}")
 
     out_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
     return _wav_duration(out_wav)
 
 
-def generate_scene_image(visual_prompt: str, character_lock: str, out_img: Path) -> Path:
-    """Nano Banana 2.1 ile her cümleye özel 9:16 2D vektör & infografik sahne üretir."""
+def _generate_vector_infographic_fallback(scene_idx: int, out_img: Path) -> Path:
+    """
+    AI görsel kotası (429) doluysa her sahne (0..8) için birbirinden TAMAMEN FARKLI
+    2D vektör & infografik belgesel sahnesi (1080x1920) çizer — hiçbir sahne tekrarlanmaz.
+    """
+    w, h = 1080, 1920
+    palettes = [
+        ((12, 18, 34), (230, 57, 70), (245, 158, 11)),   # 0: Hook Crimson
+        ((10, 24, 34), (16, 185, 129), (56, 189, 248)),  # 1: Market Emerald
+        ((18, 16, 36), (139, 92, 246), (236, 72, 153)),  # 2: Deep Indigo
+        ((24, 18, 14), (245, 158, 11), (239, 68, 68)),   # 3: Warm Parchment Amber
+        ((10, 22, 36), (59, 130, 246), (34, 211, 238)),  # 4: Tech Cyan
+        ((20, 14, 24), (249, 115, 22), (250, 204, 21)),  # 5: Impact Orange
+        ((12, 26, 28), (20, 184, 166), (163, 230, 53)),  # 6: Data Teal
+        ((24, 14, 20), (244, 63, 94), (251, 146, 60)),   # 7: Debate Rose
+        ((8, 14, 26), (230, 57, 70), (248, 250, 252)),   # 8: CTA Brand
+    ]
+    bg, acc1, acc2 = palettes[scene_idx % len(palettes)]
+    img = Image.new("RGB", (w, h), bg)
+    draw = ImageDraw.Draw(img)
+
+    # Arka plan gradyan + infografik grid
+    for y in range(0, h, 4):
+        t = y / float(h)
+        c = (
+            min(255, int(bg[0] + 18 * t)),
+            min(255, int(bg[1] + 22 * t)),
+            min(255, int(bg[2] + 32 * t)),
+        )
+        draw.rectangle([(0, y), (w, y + 4)], fill=c)
+
+    for gx in range(60, w, 60):
+        draw.line([(gx, 320), (gx, 1480)], fill=(bg[0] + 22, bg[1] + 28, bg[2] + 42), width=1)
+    for gy in range(360, 1480, 60):
+        draw.line([(60, gy), (w - 60, gy)], fill=(bg[0] + 22, bg[1] + 28, bg[2] + 42), width=1)
+
+    # Her sahneye özel farklı 2D vektör infografik diyagram (9 ayrı kompozisyon)
+    cx, cy = w // 2, 920
+    kind = scene_idx % 9
+    if kind == 0:
+        # Radar / Son Dakika dalga halkaları
+        for r in range(380, 60, -65):
+            draw.ellipse([(cx - r, cy - r), (cx + r, cy + r)], outline=acc1, width=6)
+        draw.ellipse([(cx - 48, cy - 48), (cx + 48, cy + 48)], fill=acc1)
+    elif kind == 1:
+        # Yükselen bar grafiği + trend oku
+        bars = [180, 260, 220, 340, 440, 520]
+        for i, bh in enumerate(bars):
+            x0 = 150 + i * 135
+            draw.rounded_rectangle([(x0, 1220 - bh), (x0 + 88, 1220)], radius=12, fill=acc1 if i < 4 else acc2)
+        draw.line([(170, 980), (420, 880), (680, 760), (900, 620)], fill=(255, 255, 255), width=8)
+    elif kind == 2:
+        # Dairesel pasta / halka infografik
+        draw.pieslice([(cx - 300, cy - 300), (cx + 300, cy + 300)], 0, 210, fill=acc1)
+        draw.pieslice([(cx - 300, cy - 300), (cx + 300, cy + 300)], 210, 315, fill=acc2)
+        draw.pieslice([(cx - 300, cy - 300), (cx + 300, cy + 300)], 315, 360, fill=(248, 250, 252))
+        draw.ellipse([(cx - 145, cy - 145), (cx + 145, cy + 145)], fill=bg)
+    elif kind == 3:
+        # İki sütunlu karşılaştırma piktogramı
+        draw.rounded_rectangle([(120, 640), (490, 1180)], radius=24, fill=(bg[0] + 24, bg[1] + 30, bg[2] + 44), outline=acc1, width=5)
+        draw.rounded_rectangle([(590, 640), (960, 1180)], radius=24, fill=(bg[0] + 24, bg[1] + 30, bg[2] + 44), outline=acc2, width=5)
+        for row in range(4):
+            draw.rounded_rectangle([(170, 720 + row * 100), (440, 775 + row * 100)], radius=10, fill=acc1)
+            draw.rounded_rectangle([(640, 720 + row * 100), (910, 775 + row * 100)], radius=10, fill=acc2)
+    elif kind == 4:
+        # Ağ / düğüm bağlantı diyagramı (teknoloji / veri)
+        pts = [(cx, 620), (240, 860), (840, 860), (300, 1180), (780, 1180), (cx, 920)]
+        for p1 in pts:
+            for p2 in pts:
+                if p1 != p2:
+                    draw.line([p1, p2], fill=(acc1[0] // 2, acc1[1] // 2, acc1[2] // 2), width=3)
+        for idx, (px, py) in enumerate(pts):
+            r = 56 if idx == 5 else 38
+            draw.ellipse([(px - r, py - r), (px + r, py + r)], fill=acc2 if idx == 5 else acc1, outline=(255, 255, 255), width=4)
+    elif kind == 5:
+        # Yatay ilerleme / etki çubukları
+        widths = [760, 620, 840, 510]
+        for i, bw in enumerate(widths):
+            yy = 660 + i * 140
+            draw.rounded_rectangle([(120, yy), (960, yy + 68)], radius=16, fill=(bg[0] + 20, bg[1] + 26, bg[2] + 38))
+            draw.rounded_rectangle([(120, yy), (120 + bw, yy + 68)], radius=16, fill=acc1 if i % 2 == 0 else acc2)
+    elif kind == 6:
+        # Kartografik izohips halkaları + pusula gülü
+        for r in range(360, 60, -50):
+            draw.ellipse([(cx - r, cy - r * 0.72), (cx + r, cy + r * 0.72)], outline=acc1, width=3)
+        draw.polygon([(cx, cy - 170), (cx + 42, cy), (cx, cy + 170), (cx - 42, cy)], fill=acc2)
+        draw.polygon([(cx - 170, cy), (cx, cy - 42), (cx + 170, cy), (cx, cy + 42)], fill=acc1)
+    elif kind == 7:
+        # İkilem / terazi karar metaforu
+        draw.line([(200, 860), (880, 860)], fill=(248, 250, 252), width=10)
+        draw.line([(cx, 660), (cx, 1220)], fill=(248, 250, 252), width=10)
+        draw.ellipse([(150, 890), (350, 1090)], fill=acc1)
+        draw.ellipse([(730, 890), (930, 1090)], fill=acc2)
+    else:
+        # Kapanış marka / X takip çağrı çerçevesi
+        draw.rounded_rectangle([(140, 660), (940, 1180)], radius=36, fill=(14, 22, 38), outline=acc1, width=8)
+        draw.ellipse([(cx - 110, cy - 110), (cx + 110, cy + 110)], fill=acc1)
+        draw.polygon([(cx - 35, cy - 55), (cx + 60, cy), (cx - 35, cy + 55)], fill=(255, 255, 255))
+
+    img.save(out_img, format="PNG")
+    return out_img
+
+
+_image_quota_exhausted = False
+
+
+def generate_scene_image(visual_prompt: str, character_lock: str, scene_idx: int, out_img: Path) -> Path:
+    """Nano Banana 2.1 ile her cümleye özel 9:16 2D vektör & infografik sahne üretir (429'da yedek vektör)."""
+    global _image_quota_exhausted
+    if _image_quota_exhausted:
+        return _generate_vector_infographic_fallback(scene_idx, out_img)
+
     client = genai.Client(api_key=GEMINI_API_KEY)
     char_clause = (
         f" Consistent recurring character design: {character_lock}."
@@ -189,24 +327,29 @@ def generate_scene_image(visual_prompt: str, character_lock: str, out_img: Path)
 
     for model_name in (IMAGE_MODEL_PRIMARY, IMAGE_MODEL_BACKUP):
         try:
-            interaction = client.interactions.create(
-                model=model_name,
-                input=full_prompt,
-                response_format={
-                    "type": "image",
-                    "aspect_ratio": "9:16",
-                    "image_size": "1K",
-                },
-                store=False,
-                timeout=60.0,
+            interaction = _run_with_timeout(
+                lambda m_name=model_name: client.interactions.create(
+                    model=m_name,
+                    input=full_prompt,
+                    response_format={
+                        "type": "image",
+                        "aspect_ratio": "9:16",
+                        "image_size": "1K",
+                    },
+                    store=False,
+                    timeout=18.0,
+                ),
+                timeout_sec=22.0,
             )
-            if interaction.output_image and interaction.output_image.data:
+            if interaction and interaction.output_image and interaction.output_image.data:
                 out_img.write_bytes(base64.b64decode(interaction.output_image.data))
                 return out_img
         except Exception as exc:
             logger.warning("Görsel üretim hatası (%s): %s", model_name, exc)
 
-    raise RuntimeError(f"Sahne görseli üretilemedi: {visual_prompt[:50]}")
+    _image_quota_exhausted = True
+    logger.info("AI görsel kotası dolu, kalan sahneler için benzersiz 2D vektör infografikler çiziliyor.")
+    return _generate_vector_infographic_fallback(scene_idx, out_img)
 
 
 def _ass_time(seconds: float) -> str:
@@ -357,29 +500,25 @@ def build_news_short(source_context: str, mode: str, work_dir: Path, out_mp4: Pa
     character_lock = str(script.get("character_lock") or "none")
     raw_scenes = script["scenes"][:9]
 
-    def _produce_one(idx: int, sc: dict) -> SceneAsset:
-        wav_path = work_dir / f"voice_{idx:02d}.wav"
-        img_path = work_dir / f"scene_{idx:02d}.png"
-        duration = synthesize_sentence_tts(sc["sentence"], wav_path)
-        generate_scene_image(sc["visual_prompt"], character_lock, img_path)
-        logger.info("Sahne %d/9 hazır (%.2fs): %s", idx + 1, duration, sc["card_title"])
-        return SceneAsset(
-            index=idx,
-            sentence=sc["sentence"],
-            card_title=sc["card_title"],
-            visual_prompt=sc["visual_prompt"],
-            audio_path=wav_path,
-            image_path=img_path,
-            duration_sec=duration,
-        )
-
     assets: list[SceneAsset] = []
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = [pool.submit(_produce_one, i, sc) for i, sc in enumerate(raw_scenes)]
-        for fut in as_completed(futures):
-            assets.append(fut.result())
-
-    assets.sort(key=lambda a: a.index)
+    for i, sc in enumerate(raw_scenes):
+        wav_path = work_dir / f"voice_{i:02d}.wav"
+        img_path = work_dir / f"scene_{i:02d}.png"
+        duration = synthesize_sentence_tts(sc["sentence"], wav_path)
+        generate_scene_image(sc["visual_prompt"], character_lock, i, img_path)
+        logger.info("Sahne %d/9 hazır (%.2fs): %s", i + 1, duration, sc["card_title"])
+        assets.append(
+            SceneAsset(
+                index=i,
+                sentence=sc["sentence"],
+                card_title=sc["card_title"],
+                visual_prompt=sc["visual_prompt"],
+                audio_path=wav_path,
+                image_path=img_path,
+                duration_sec=duration,
+            )
+        )
+        time.sleep(0.5)
     total_dur = render_short_video(assets, work_dir, out_mp4)
     logger.info("HABER.EXE Shorts videosu hazır! Süre: %.1f sn -> %s", total_dur, out_mp4)
 
