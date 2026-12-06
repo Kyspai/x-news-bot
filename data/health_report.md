@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 06.12.2026 18:29 TR | ✅ Yayınlandı | [gundem] Kocaeli'de okullara kar tatili. Eğitime bir gün ara verildi | [Tweet](https://x.com/i/web/status/2129599097812221995) |
 | 06.12.2026 16:57 TR | ✅ Yayınlandı | [ekonomi] Kabine yarın toplanıyor. Asgari ücret ve emekli aylıklarına planlanan zam ele alınacak | [Tweet](https://x.com/i/web/status/2129575944591425994) |
 | 06.12.2026 14:48 TR | ✅ Yayınlandı | [gundem] İstanbul'da beklenen kar yağışı başladı. Bu akşama dikkat, sıcaklık sıfırın altına düşecek | [Tweet](https://x.com/i/web/status/2129543496579117315) |
 | 06.12.2026 13:00 TR | ✅ Yayınlandı | [ekonomi] Hava yolu yolcu sayısı 234,7 milyona ulaştı | [Tweet](https://x.com/i/web/status/2129516421843497098) |
@@ -31,4 +32,3 @@
 | 03.12.2026 13:09 TR | ✅ Yayınlandı | [ekonomi] Memur ve memur emeklisinin 5 aylık zam oranı belli oldu | [Tweet](https://x.com/i/web/status/2128431403117261177) |
 | 03.12.2026 10:17 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128388255272083727) |
 | 02.12.2026 23:33 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128226025222054064) |
-| 02.12.2026 21:24 TR | ✅ Yayınlandı | [gundem] Ece Üner maaş ve telif tartışmalarına sözleşmesiyle yanıt verdi | [Tweet](https://x.com/i/web/status/2128193569059975543) |
