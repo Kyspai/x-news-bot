@@ -68,6 +68,27 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: python shorts_bot.py
 
+      - name: Instagram Reels olarak da yayınla (IG secrets tanımlıysa)
+        if: ${{ (github.event.inputs.dry_run || 'false') != 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$IG_USER_ID" ] || [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "IG_USER_ID / IG_ACCESS_TOKEN tanımlı değil, Instagram Reels atlandı."
+            exit 0
+          fi
+          MP4=$(ls output_shorts/*.mp4 2>/dev/null | head -n 1)
+          if [ -z "$MP4" ]; then
+            exit 0
+          fi
+          FNAME=$(basename "$MP4")
+          gh release view latest-short >/dev/null 2>&1 || gh release create latest-short --title "Latest HABER.EXE Short" --notes "Rolling public video asset for Instagram Reels Graph API"
+          gh release upload latest-short "$MP4" --clobber
+          PUBLIC_URL="https://github.com/${{ github.repository }}/releases/download/latest-short/${FNAME}"
+          python -c "import json, pathlib; from src.instagram_uploader import upload_instagram_reel; meta = json.loads(pathlib.Path('output_shorts/latest_meta.json').read_text(encoding='utf-8')); upload_instagram_reel('$PUBLIC_URL', meta['caption'])"
+
       - name: Üretilen örnek Shorts videosunu yükle
         if: always()
         uses: actions/upload-artifact@v4
