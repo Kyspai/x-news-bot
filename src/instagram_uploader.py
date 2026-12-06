@@ -21,7 +21,13 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-GRAPH_BASE = "https://graph.facebook.com/v22.0"
+GRAPH_FB_BASE = "https://graph.facebook.com/v22.0"
+GRAPH_IG_BASE = "https://graph.instagram.com/v22.0"
+
+
+def _graph_base(access_token: str) -> str:
+    """Instagram Login (IGAA...) tokenleri graph.instagram.com, Facebook (EAA...) tokenleri graph.facebook.com kullanır."""
+    return GRAPH_IG_BASE if access_token.startswith("IG") else GRAPH_FB_BASE
 
 
 def has_instagram_credentials() -> bool:
@@ -50,8 +56,10 @@ def upload_instagram_reel(
         logger.warning("Instagram Reels için geçerli public video_url bulunamadı; yükleme atlandı.")
         return None
 
+    base = _graph_base(access_token)
+
     # 1) Reels medya konteyneri oluştur
-    create_url = f"{GRAPH_BASE}/{ig_user_id}/media"
+    create_url = f"{base}/{ig_user_id}/media"
     payload = {
         "media_type": "REELS",
         "video_url": video_url,
@@ -71,7 +79,7 @@ def upload_instagram_reel(
     logger.info("Instagram Reels konteyneri oluşturuldu: %s (işleniyor...)", creation_id)
 
     # 2) Meta sunucularında video işlenene kadar bekle (max ~3 dk)
-    status_url = f"{GRAPH_BASE}/{creation_id}"
+    status_url = f"{base}/{creation_id}"
     for attempt in range(36):
         time.sleep(5)
         st_resp = requests.get(
@@ -95,7 +103,7 @@ def upload_instagram_reel(
         return None
 
     # 3) Reels'i yayınla
-    pub_url = f"{GRAPH_BASE}/{ig_user_id}/media_publish"
+    pub_url = f"{base}/{ig_user_id}/media_publish"
     pub_resp = requests.post(
         pub_url,
         data={"creation_id": creation_id, "access_token": access_token},
