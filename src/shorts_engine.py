@@ -439,14 +439,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ass_path.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
 
 
-def render_short_video(scenes: list[SceneAsset], work_dir: Path, out_mp4: Path) -> float:
-    """9 sahneyi yumuşak zoom hareketi, tek Sadaltager sesi ve ASS karaoke altyazıyla 1080x1920 MP4 yapar."""
+def render_short_video(scenes: list[SceneAsset], full_audio_wav: Path, work_dir: Path, out_mp4: Path) -> float:
+    """9 ayrı sahneyi tek parça Sadaltager sesi ve ASS yaylanan başlık + karaoke altyazıyla 1080x1920 MP4 yapar."""
     segment_paths: list[Path] = []
 
     for sc in scenes:
         seg_out = work_dir / f"seg_{sc.index:02d}.mp4"
         frames = max(30, int(round(sc.duration_sec * 30)))
-        # Her sahnede hafif sinematik Ken Burns yakınlaştırma + alt/üst okunurluk karartması
         vf = (
             "scale=1240:2204:force_original_aspect_ratio=increase,"
             "crop=1240:2204,"
@@ -457,46 +456,45 @@ def render_short_video(scenes: list[SceneAsset], work_dir: Path, out_mp4: Path) 
         cmd = [
             "ffmpeg", "-y", "-loglevel", "error",
             "-loop", "1", "-i", str(sc.image_path),
-            "-i", str(sc.audio_path),
             "-vf", vf,
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
             "-t", f"{sc.duration_sec:.3f}",
-            "-shortest",
+            "-an",
             str(seg_out),
         ]
         subprocess.run(cmd, check=True)
         segment_paths.append(seg_out)
 
-    # 9 sahneyi birleştir
+    # 9 sessiz video sahnesini birleştir
     concat_file = work_dir / "concat.txt"
     concat_file.write_text(
         "\n".join(f"file '{p.as_posix()}'" for p in segment_paths) + "\n",
         encoding="utf-8",
     )
-    raw_concat = work_dir / "raw_concat.mp4"
+    raw_video = work_dir / "raw_video.mp4"
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
             "-f", "concat", "-safe", "0", "-i", str(concat_file),
-            "-c", "copy", str(raw_concat),
+            "-c", "copy", str(raw_video),
         ],
         check=True,
     )
 
-    # Yaylanan pop-up başlık + karaoke serif altyazıyı yak
+    # Yaylanan pop-up başlık + karaoke serif altyazıyı yak ve tek parça Sadaltager sesini ekle
     ass_path = work_dir / "subtitles.ass"
     _build_ass_subtitles(scenes, ass_path)
 
-    # FFmpeg subtitles filtresi için yolu güvenle kaçışla
     ass_escaped = ass_path.as_posix().replace(":", "\\:")
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
-            "-i", str(raw_concat),
+            "-i", str(raw_video),
+            "-i", str(full_audio_wav),
             "-vf", f"ass='{ass_escaped}'",
             "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-            "-c:a", "copy",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+            "-shortest",
             "-movflags", "+faststart",
             str(out_mp4),
         ],
@@ -514,26 +512,32 @@ def build_news_short(source_context: str, mode: str, work_dir: Path, out_mp4: Pa
     character_lock = str(script.get("character_lock") or "none")
     raw_scenes = script["scenes"][:9]
 
+    # 1. Tek parça Sadaltager TTS (3 RPM kotasına takılmaz, %100 tek ses tutarlılığı)
+    full_wav = work_dir / "narration_full.wav"
+    total_audio_dur = synthesize_full_narration([sc["sentence"] for sc in raw_scenes], full_wav)
+
+    # Her cümleye konuşma ağırlığına (karakter + noktalama) göre hassas süre dağıt
+    weights = [max(10, len(sc["sentence"].strip()) + 6) for sc in raw_scenes]
+    total_w = float(sum(weights))
+
     assets: list[SceneAsset] = []
     for i, sc in enumerate(raw_scenes):
-        wav_path = work_dir / f"voice_{i:02d}.wav"
         img_path = work_dir / f"scene_{i:02d}.png"
-        duration = synthesize_sentence_tts(sc["sentence"], wav_path)
+        dur = total_audio_dur * (weights[i] / total_w)
         generate_scene_image(sc["visual_prompt"], character_lock, i, img_path)
-        logger.info("Sahne %d/9 hazır (%.2fs): %s", i + 1, duration, sc["card_title"])
+        logger.info("Sahne %d/9 hazır (%.2fs): %s", i + 1, dur, sc["card_title"])
         assets.append(
             SceneAsset(
                 index=i,
                 sentence=sc["sentence"],
                 card_title=sc["card_title"],
                 visual_prompt=sc["visual_prompt"],
-                audio_path=wav_path,
+                audio_path=full_wav,
                 image_path=img_path,
-                duration_sec=duration,
+                duration_sec=dur,
             )
         )
-        time.sleep(0.5)
-    total_dur = render_short_video(assets, work_dir, out_mp4)
+    total_dur = render_short_video(assets, full_wav, work_dir, out_mp4)
     logger.info("HABER.EXE Shorts videosu hazır! Süre: %.1f sn -> %s", total_dur, out_mp4)
 
     title = str(script.get("youtube_title") or "HABER.EXE Son Dakika #Shorts").strip()[:95]
