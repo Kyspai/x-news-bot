@@ -43,25 +43,33 @@ IMAGE_MODEL_BACKUP = "gemini-3.1-flash-lite-image"
 SCRIPT_SYSTEM_INSTRUCTION = """Sen viral Türkçe haber Shorts/Reels senaristisin (HABER.EXE kanalı).
 Verilen haber(ler)den 35-40 saniyelik, yüksek izlenme tutma oranına (%90+) sahip, TAM 9 VURUCU CÜMLELİK bir dikey video senaryosu yazacaksın.
 
-ZORUNLU KURALLAR:
+ZORUNLU HOOK KÜTÜPHANESİ & SENARYO KURALLARI:
 1. `scenes` dizisi KESİNLİKLE tam 9 öğe içermelidir (ne 8 ne 10).
-2. Her cümle (`sentence`) kısa, akıcı, konuşma diline uygun ve 7-13 kelime arasında olmalıdır (toplam süre 32-44 saniye hedeflenir).
-   - 1. cümle: İlk 2 saniyede kaydırmayı durduran çarpıcı rakam/olay kancası.
-   - 2-7. cümleler: Somut veriler, kararlar, etkiler (bilgi uydurma).
-   - 8. cümle: İzleyiciyi yoruma çeken kısa, tarafsız soru.
+2. İLK YARIM SANİYE KURALI (1. Cümle):
+   - "Selam", "Merhaba", "Bu videoda", "Haftalık özet" gibi sıkıcı girişler KESİNLİKLE YASAK!
+   - İlk kelime doğrudan konunun çarpıcı sonucu, rakamı veya kırılması olsun.
+   - İçinden 3 farklı açılış kalıbı (Sonucu göster / Bedel & Uyarı / Ters Hüküm / Sayı ile Kıyas / Büyük Kırılma) düşün ve en sert olanı seç.
+   - Açılış sırası: İlk 2 saniyede Kanıt (somut rakam/olay) + Vaat (izleyici neden sonuna kadar izlesin).
+3. Her cümle (`sentence`) kısa, akıcı, doğal konuşma dilinde ve 7-13 kelime arasında olmalıdır (toplam süre 32-44 saniye):
+   - 1. cümle: İlk yarım saniyede kaydırmayı durduran kanıtlı kanca.
+   - 2-7. cümleler: Somut veriler, kararlar, etkiler (bilgi uydurma, tıklama yemi yapma; kancanın vaadini mutlaka doldur).
+   - 8. cümle: Klişe "Ne düşünüyorsunuz?" YASAK! Bunun yerine yorum savaşı başlatan somut A/B kıyas sorusu yaz (ör. "Bu tabloda altın mı, borsa mı daha mantıklı?").
    - 9. cümle: "Anlık son dakika gelişmeleri için X'te HaberExe'yi takip etmeyi unutma." (veya çok yakın doğal X yönlendirmesi).
-3. Her sahne için `card_title` (2-4 kelimelik büyük harfli kısa başlık, ör. "ASGARİ ÜCRET MASADA") yaz.
-4. Her sahne için `visual_prompt` (İngilizce) yaz:
-   - Stil: Modern 2D editorial vector & infographic documentary illustration (clean flat vector shapes, subtle parchment/dark-slate infographic textures, crisp diagrams, pictograms, stylized 2D characters, symbolic metaphors).
+4. "AI YAZMIŞ" İŞARETLERİ YASAK: Uzun tire (—), motivasyon posteri tonu, boş karşıtlık ("X ile Y arasındaki fark bu") ve klişe dolgu sözler kesinlikle kullanma.
+5. YOUTUBE BAŞLIĞI (`youtube_title`):
+   - Maksimum 55 karakter + " #Shorts" (ana kelime ve hüküm en başta olsun, mobil ekranda kesilmesin).
+   - 7 viral aileden birini kullan: Gizli Gerçek ("...asıl nedeni"), Uyarı/Bedel ("...gizli maliyeti"), Kıyasla ("A mı B mi"), Büyük Kırılma ("...yeni dönem").
+   - Kapak/sahne başlıkları (`card_title`) 2-4 kelimelik büyük harfli kısa başlık olsun ve YouTube başlığını birebir tekrar etmesin.
+6. Her sahne için `stock_query` (2-3 kelimelik somut İngilizce fotoğraf/video arama terimi) ve `visual_prompt` (İngilizce) yaz:
    - 9 sahnenin TAMAMI birbirinden görsel olarak FARKLI kompozisyonlarda olmalı (aynı sahne tekrarlanamaz).
    - Harita gerekiyorsa gerçekçi kartografik kıyı şeritleri, izohips çizgileri ve pusula gülü belirt.
    - Görselin içine HİÇBİR YAZI/METİN KOYMA ("no text, no letters, no numbers, no watermark").
    - Eğer aynı insan/yetkili birden fazla sahnede geçiyorsa `character_lock` alanındaki tam aynı 2D karakter tasarımını koru.
-5. Sadece geçerli saf JSON döndür (markdown kod bloğu ekleme).
+7. Sadece geçerli saf JSON döndür (markdown kod bloğu ekleme).
 
 JSON Şeması:
 {
-  "youtube_title": "Çarpıcı Türkçe Başlık (max 80 karakter) #Shorts",
+  "youtube_title": "Ana Kelime Başta Çarpıcı Başlık (max 55 kr) #Shorts",
   "youtube_description": "Kısa özet + https://x.com/HaberExe takip çağrısı + hashtagler",
   "youtube_tags": ["haber", "gündem", "son dakika", "shorts", "haberexe"],
   "character_lock": "none veya tutarlı 2D karakter tanımı",
@@ -212,9 +220,23 @@ def synthesize_full_narration(sentences: list[str], out_wav: Path) -> float:
                 timeout_sec=40.0,
             )
             if interaction and interaction.output_audio and interaction.output_audio.data:
-                out_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
+                raw_wav = out_wav.with_name("raw_tts.wav")
+                raw_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
+                # İlk yarım saniye kuralı (0.18s): Kayıt başındaki nefes/sessizliği kırp
+                try:
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y", "-loglevel", "error",
+                            "-i", str(raw_wav),
+                            "-af", "silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB",
+                            str(out_wav),
+                        ],
+                        check=True,
+                    )
+                except Exception:
+                    out_wav.write_bytes(raw_wav.read_bytes())
                 dur = _wav_duration(out_wav)
-                logger.info("Tek parça Sadaltager TTS tamamlandı (%s, %.1f sn).", tts_model, dur)
+                logger.info("Tek parça Sadaltager TTS tamamlandı (%s, %.1f sn, başlangıç sessizliği kırpıldı).", tts_model, dur)
                 return dur
         except Exception as exc:
             last_err = exc
