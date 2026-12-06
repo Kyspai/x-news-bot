@@ -66,6 +66,7 @@ def run() -> int:
     past_shorts = _load_shorts_history()
     store = PostedNewsStore()
 
+    hero_photo_url = None
     if mode == "breaking":
         items = fetch_trending_news(limit_per_feed=8)
         chosen = None
@@ -76,6 +77,7 @@ def run() -> int:
         if not chosen:
             logger.info("Shorts için yeni haber bulunamadı.")
             return 0
+        hero_photo_url = chosen.image_url
         source_context = (
             f"Kategori: {chosen.category}\n"
             f"Kaynak: {chosen.source}\n"
@@ -100,7 +102,13 @@ def run() -> int:
         history_key = f"DIGEST-{tr_today}"
 
     out_mp4 = SHORTS_OUT_DIR / f"haber_exe_{mode}.mp4"
-    package = build_news_short(source_context, mode, SHORTS_WORK_DIR, out_mp4)
+    package = build_news_short(
+        source_context,
+        mode,
+        SHORTS_WORK_DIR,
+        out_mp4,
+        hero_photo_url=hero_photo_url,
+    )
 
     logger.info("=" * 60)
     logger.info("Başlık: %s", package.title)
