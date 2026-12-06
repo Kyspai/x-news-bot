@@ -6,3 +6,5 @@ tweepy>=4.15.0
 google-genai>=3.2.0
 python-dotenv>=1.0.1
 playwright>=1.49.0
+google-api-python-client>=2.150.0
+google-auth-oauthlib>=1.2.1
