@@ -163,41 +163,55 @@ def _wav_duration(path: Path) -> float:
         return wf.getnframes() / float(wf.getframerate())
 
 
-def synthesize_sentence_tts(sentence: str, out_wav: Path) -> float:
-    """Google Gemini TTS (Sadaltager) ile tek ses garantili WAV seslendirme üretir."""
+def synthesize_full_narration(sentences: list[str], out_wav: Path) -> float:
+    """
+    Tüm 9 cümleyi TEK BİR Google Gemini TTS (Sadaltager) isteğiyle seslendirir:
+    - Baştan sona %100 tek tutarlı ses ve doğal akış (Tek Ses Garantisi)
+    - 9 ayrı istek yerine 1 istek -> ücretsiz 3 RPM kotasına asla takılmaz!
+    """
+    full_text = " ".join(s.strip() for s in sentences if s.strip())
     client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
-    interaction = _run_with_timeout(
-        lambda: client.interactions.create(
-            model=TTS_MODEL,
-            input=[
-                {
-                    "type": "user_input",
-                    "content": [
+
+    last_err: Optional[Exception] = None
+    for tts_model in (TTS_MODEL, "gemini-3.8-flash-lite-tts"):
+        try:
+            interaction = _run_with_timeout(
+                lambda m=tts_model: client.interactions.create(
+                    model=m,
+                    input=[
                         {
-                            "type": "text",
-                            "text": sentence.strip(),
-                            "annotations": [
+                            "type": "user_input",
+                            "content": [
                                 {
-                                    "type": "speech_metadata",
-                                    "style": "authoritative, crisp, energetic Turkish documentary news anchor",
+                                    "type": "text",
+                                    "text": full_text,
+                                    "annotations": [
+                                        {
+                                            "type": "speech_metadata",
+                                            "style": "authoritative, crisp, energetic Turkish documentary news anchor, steady broadcast pacing",
+                                        }
+                                    ],
                                 }
                             ],
                         }
                     ],
-                }
-            ],
-            response_format={"type": "audio"},
-            generation_config={"speech_config": [{"voice": TTS_VOICE}]},
-            store=False,
-            timeout=25.0,
-        ),
-        timeout_sec=30.0,
-    )
-    if not interaction or not interaction.output_audio or not interaction.output_audio.data:
-        raise RuntimeError(f"TTS ses verisi boş döndü: {sentence[:40]}")
+                    response_format={"type": "audio"},
+                    generation_config={"speech_config": [{"voice": TTS_VOICE}]},
+                    store=False,
+                    timeout=35.0,
+                ),
+                timeout_sec=40.0,
+            )
+            if interaction and interaction.output_audio and interaction.output_audio.data:
+                out_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
+                dur = _wav_duration(out_wav)
+                logger.info("Tek parça Sadaltager TTS tamamlandı (%s, %.1f sn).", tts_model, dur)
+                return dur
+        except Exception as exc:
+            last_err = exc
+            logger.warning("TTS hatası (%s), yedeğe geçiliyor: %s", tts_model, exc)
 
-    out_wav.write_bytes(base64.b64decode(interaction.output_audio.data))
-    return _wav_duration(out_wav)
+    raise RuntimeError(f"Sadaltager TTS seslendirme başarısız: {last_err}")
 
 
 def _generate_vector_infographic_fallback(scene_idx: int, out_img: Path) -> Path:
