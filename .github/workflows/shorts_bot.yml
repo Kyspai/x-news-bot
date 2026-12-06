@@ -1,0 +1,90 @@
+name: HaberExe YouTube Shorts Otomasyonu
+
+on:
+  schedule:
+    # 1) Öğlen 13:30 TR -> Günün en bomba 1 haberi (35-40 sn Shorts)
+    - cron: "30 10 * * *"
+    # 2) Akşam 20:30 TR -> Günün 3 Kritik Gelişmesi özeti (35-40 sn Shorts)
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+    inputs:
+      short_mode:
+        description: "Video türü (auto / breaking / digest)"
+        required: false
+        default: "breaking"
+        type: choice
+        options:
+          - "breaking"
+          - "digest"
+          - "auto"
+      dry_run:
+        description: "Test modu (true = YouTube'a yüklemez, videoyu indirilebilir artifact yapar)"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haber-exe-shorts
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: FFmpeg ve Türkçe serif/sans fontlarını kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Python bağımlılıklarını kur
+        run: pip install -r requirements.txt
+
+      - name: HABER.EXE Shorts videosunu üret ve yayınla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.1-flash-lite"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SHORT_MODE: ${{ github.event.inputs.short_mode || 'auto' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python shorts_bot.py
+
+      - name: Üretilen örnek Shorts videosunu yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: haber-exe-short-video
+          path: output_shorts/
+          retention-days: 3
+
+      - name: Shorts geçmişini kaydet
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/posted_shorts.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "chore: shorts geçmişini güncelle [skip ci]"
+            git pull --rebase --autostash origin main || true
+            git push
+          fi
