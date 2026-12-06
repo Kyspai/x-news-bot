@@ -113,21 +113,22 @@ def _tr_lower(text: str) -> str:
 
 
 _CATEGORY_SIGNALS = {
-    "ekonomi": (
-        "tcmb", "merkez bankası", "borsa", "bist", "gram altın", "ons altın",
-        "çeyrek altın", "altın fiyat", "altın günü", "altında düşüş", "altında yükseliş",
-        "dolar", "euro", "faiz", "enflasyon", "zorunlu karşılık", "rezerv",
-        "kredi", "vergi", "asgari ücret", "emekli maaş", "bitcoin", "kripto",
-        "piyasa", "cari açık",
+    "teknoloji": (
+        "yapay zeka", "openai", "anthropic", "apple", "iphone", "google", "tesla",
+        "instagram", "whatsapp", "tiktok", "gta", "hacker", "siber", "kriptografik",
+        "uzay", "nasa",
     ),
     "spor": (
         "fenerbahçe", "galatasaray", "beşiktaş", "trabzonspor", "süper lig",
         "şampiyonlar ligi", "uefa", "milli takım", "derbi", "transfer",
         "basketbol", "voleybol", "maçı", "maçta", "pfdk",
     ),
-    "teknoloji": (
-        "yapay zeka", "openai", "anthropic", "apple", "iphone", "google", "tesla",
-        "instagram", "whatsapp", "tiktok", "gta", "hacker", "siber", "uzay", "nasa",
+    "ekonomi": (
+        "tcmb", "merkez bankası", "borsa", "bist", "gram altın", "ons altın",
+        "çeyrek altın", "altın fiyat", "altın günü", "altında düşüş", "altında yükseliş",
+        "dolar", "euro", "faiz", "enflasyon", "zorunlu karşılık", "rezerv",
+        "kredi", "vergi", "asgari ücret", "emekli maaş", "bitcoin", "kripto para",
+        "piyasa", "cari açık",
     ),
 }
 
