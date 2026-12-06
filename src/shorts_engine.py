@@ -27,7 +27,7 @@ from typing import Any, Callable, Optional
 
 import requests
 from google import genai
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 from config import GEMINI_API_KEY, GEMINI_MODEL, USER_AGENT
 
@@ -608,23 +608,43 @@ def _ass_escape(text: str) -> str:
     return text.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
 
 
+def _wrap_karaoke_words(words: list[str], max_chars_per_line: int = 24) -> list[list[str]]:
+    """Uzun cümleleri 1080px ekrana taşmadan, dengeli 2-3 satıra böler."""
+    lines: list[list[str]] = []
+    current: list[str] = []
+    cur_len = 0
+    for w in words:
+        add_len = len(w) + (1 if current else 0)
+        if current and cur_len + add_len > max_chars_per_line:
+            lines.append(current)
+            current = [w]
+            cur_len = len(w)
+        else:
+            current.append(w)
+            cur_len += add_len
+    if current:
+        lines.append(current)
+    return lines
+
+
 def _build_ass_subtitles(scenes: list[SceneAsset], ass_path: Path) -> None:
     """
     - Üst başlık kartı: yaylanan (spring overshoot) pop-up animasyonu
-    - Alt altyazı: kelime kelime parlayan karaoke serif (DejaVu Serif) sesle birebir senkron
+    - Alt altyazı: kelime kelime parlayan karaoke serif (DejaVu Serif) sesle birebir senkron,
+      ekrana tam sığan akıllı satır kırma (WrapStyle: 0 + dengeli \\N kırılımı)
     """
     header = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Brand,DejaVu Sans,34,&H00FFFFFF,&H00FFFFFF,&H004639E6,&H00000000,-1,0,0,0,100,100,3,0,3,14,0,8,60,60,95,1
-Style: CardTitle,DejaVu Serif,60,&H00FFFFFF,&H00FFFFFF,&H00120C08,&H90000000,-1,0,0,0,100,100,1,0,1,4,3,8,70,70,185,1
-Style: Karaoke,DejaVu Serif,64,&H001BBDF5,&H00FFFFFF,&H00100A06,&HA0000000,-1,0,0,0,100,100,0,0,1,5,3,2,75,75,260,1
+Style: Brand,DejaVu Sans,32,&H00FFFFFF,&H00FFFFFF,&H004639E6,&H00000000,-1,0,0,0,100,100,3,0,3,14,0,8,70,70,88,1
+Style: CardTitle,DejaVu Serif,50,&H00FFFFFF,&H00FFFFFF,&H00120C08,&H90000000,-1,0,0,0,100,100,1,0,1,4,3,8,85,85,175,1
+Style: Karaoke,DejaVu Serif,52,&H001BBDF5,&H00FFFFFF,&H00100A06,&HA0000000,-1,0,0,0,100,100,0,0,1,4,3,2,95,95,215,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -649,16 +669,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             f"Dialogue: 2,{_ass_time(start_t)},{_ass_time(end_t)},CardTitle,,0,0,0,,{spring_tag}{title_clean}"
         )
 
-        # 2. Kelime kelime parlayan karaoke serif altyazı (karakter ağırlıklı hassas senkron)
+        # 2. Kelime kelime parlayan karaoke serif altyazı (satır taşması engelli + karakter ağırlıklı senkron)
         words = sc.sentence.strip().split()
         if words:
             total_weight = sum(max(2, len(w)) for w in words)
             usable_cs = max(20, int(round((sc.duration_sec - 0.12) * 100)))
-            karaoke_parts = []
-            for w in words:
-                w_cs = max(8, int(round(usable_cs * (max(2, len(w)) / float(total_weight)))))
-                karaoke_parts.append(f"{{\\kf{w_cs}}}{_ass_escape(w)}")
-            karaoke_line = " ".join(karaoke_parts)
+            wrapped_lines = _wrap_karaoke_words(words, max_chars_per_line=24)
+            formatted_lines: list[str] = []
+            for line_words in wrapped_lines:
+                line_parts = []
+                for w in line_words:
+                    w_cs = max(8, int(round(usable_cs * (max(2, len(w)) / float(total_weight)))))
+                    line_parts.append(f"{{\\kf{w_cs}}}{_ass_escape(w)}")
+                formatted_lines.append(" ".join(line_parts))
+            karaoke_line = r"\N".join(formatted_lines)
             events.append(
                 f"Dialogue: 3,{_ass_time(start_t)},{_ass_time(end_t)},Karaoke,,0,0,0,,{karaoke_line}"
             )
@@ -666,6 +690,62 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         cursor = end_t
 
     ass_path.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+
+
+def _prepare_wide_editorial_frame(src_img: Path, out_img: Path) -> Path:
+    """
+    Fotoğrafları kesip tanınmaz hale getirmeden 9:16 (1620x2880 supersampled) editoryal
+    sahne çerçevesine yerleştirir:
+    - Yatay/kare fotoğraflar: Arkada koyu bulanık editoryal zemin, ortada fotoğrafın TAMAMI
+      (hiç kırpılmadan, geniş açıdan net görülecek şekilde) ince çerçeve ve gölgeyle.
+    - Dikey 9:16 illüstrasyonlar: Kenarları kaybetmeden tam kadraj.
+    """
+    cw, ch = 1620, 2880
+    im = Image.open(src_img).convert("RGB")
+    iw, ih = im.size
+    aspect = iw / float(max(1, ih))
+
+    if aspect >= 0.78:
+        # Yatay veya kare gerçek fotoğraf -> Koyu bulanık fon + ortada TAM geniş fotoğraf
+        scale_bg = max(cw / iw, ch / ih)
+        bg = im.resize((int(iw * scale_bg), int(ih * scale_bg)), Image.Resampling.LANCZOS)
+        left = (bg.width - cw) // 2
+        top = (bg.height - ch) // 2
+        bg = bg.crop((left, top, left + cw, top + ch))
+        bg = bg.filter(ImageFilter.GaussianBlur(radius=42))
+        bg = ImageEnhance.Brightness(bg).enhance(0.34)
+
+        # Ana fotoğrafı kenarlardan boşluk bırakarak TAMAMEN sığdır (hiç kırpma yok!)
+        max_fw = int(cw * 0.94)
+        max_fh = int(ch * 0.56)
+        fit_scale = min(max_fw / iw, max_fh / ih)
+        fw, fh = max(1, int(iw * fit_scale)), max(1, int(ih * fit_scale))
+        fg = im.resize((fw, fh), Image.Resampling.LANCZOS)
+
+        # Üst başlık ile alt altyazı arasındaki temiz orta alana yerleştir
+        px = (cw - fw) // 2
+        py = int(ch * 0.47) - fh // 2
+
+        # Hafif derinlik gölgesi + ince editoryal çerçeve
+        draw = ImageDraw.Draw(bg)
+        draw.rounded_rectangle(
+            [(px - 8, py - 8), (px + fw + 8, py + fh + 8)],
+            radius=18,
+            fill=(10, 14, 24),
+            outline=(255, 255, 255),
+            width=3,
+        )
+        bg.paste(fg, (px, py))
+        bg.save(out_img, format="PNG")
+    else:
+        # Zaten dikey 9:16 görsel (FLUX illüstrasyon / vektör) -> Hafif kırpmasız tam kadraj
+        scale = max(cw / iw, ch / ih)
+        rs = im.resize((int(iw * scale), int(ih * scale)), Image.Resampling.LANCZOS)
+        left = (rs.width - cw) // 2
+        top = (rs.height - ch) // 2
+        rs.crop((left, top, left + cw, top + ch)).save(out_img, format="PNG")
+
+    return out_img
 
 
 def render_short_video(scenes: list[SceneAsset], full_audio_wav: Path, work_dir: Path, out_mp4: Path) -> float:
@@ -679,8 +759,8 @@ def render_short_video(scenes: list[SceneAsset], full_audio_wav: Path, work_dir:
             vf = (
                 "scale=1080:1920:force_original_aspect_ratio=increase,"
                 "crop=1080:1920,fps=30,"
-                "drawbox=x=0:y=0:w=1080:h=340:color=black@0.48:t=fill,"
-                "drawbox=x=0:y=1420:w=1080:h=500:color=black@0.58:t=fill"
+                "drawbox=x=0:y=0:w=1080:h=320:color=black@0.48:t=fill,"
+                "drawbox=x=0:y=1450:w=1080:h=470:color=black@0.62:t=fill"
             )
             cmd = [
                 "ffmpeg", "-y", "-loglevel", "error",
@@ -692,16 +772,21 @@ def render_short_video(scenes: list[SceneAsset], full_audio_wav: Path, work_dir:
                 str(seg_out),
             ]
         else:
+            # 1) Geniş açılı editoryal 1620x2880 (1.5x) çerçeveye oturt (kırpma/bozulma yok)
+            framed_img = work_dir / f"framed_{sc.index:02d}.png"
+            _prepare_wide_editorial_frame(sc.media_path, framed_img)
+
+            # 2) Titremesiz (zero-shake) çok yumuşak, uzaktan başlayan yavaş zoom (1.00 -> 1.07)
+            # Not: -loop 1 KULLANILMAZ (zoompan tek kareden d={frames} adet pürüzsüz kare üretir).
             vf = (
-                "scale=1240:2204:force_original_aspect_ratio=increase,"
-                "crop=1240:2204,"
-                f"zoompan=z='min(zoom+0.0012,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,"
-                "drawbox=x=0:y=0:w=1080:h=340:color=black@0.48:t=fill,"
-                "drawbox=x=0:y=1420:w=1080:h=500:color=black@0.58:t=fill"
+                "scale=2160:3840:flags=lanczos,"
+                f"zoompan=z='1.0+0.07*(on/{frames})':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,"
+                "drawbox=x=0:y=0:w=1080:h=320:color=black@0.48:t=fill,"
+                "drawbox=x=0:y=1450:w=1080:h=470:color=black@0.62:t=fill"
             )
             cmd = [
                 "ffmpeg", "-y", "-loglevel", "error",
-                "-loop", "1", "-i", str(sc.media_path),
+                "-i", str(framed_img),
                 "-vf", vf,
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                 "-t", f"{sc.duration_sec:.3f}",
