@@ -106,7 +106,8 @@
     "https://www.aa.com.tr/tr/bilim-teknoloji/anthropic-ve-openai-internetin-kriptografik-guvenliginde-zayifliklar-tespit-ettiklerini-bildirdi/4149124",
     "https://www.haberturk.com/gundem/son-dakika-haberler-bugun-hava-nasil-olacak-sicakliklar-mevsim-normallerinin-altinda-seyrederken-bircok-il-beyaza-burunecek-kar-ve-firtina-geliyor-6-kasim-pazar-3932676",
     "https://www.ntv.com.tr/teknoloji/bes-ayda-hazirladilar-yapay-zeka-bes-saatte-asti-1753513",
-    "https://www.trthaber.com/haber/ekonomi/hava-yolu-yolcu-sayisi-2347-milyona-ulasti-965597.html"
+    "https://www.trthaber.com/haber/ekonomi/hava-yolu-yolcu-sayisi-2347-milyona-ulasti-965597.html",
+    "https://www.ntv.com.tr/turkiye/galeri-istanbulda-beklenen-kar-yagisi-basladi-bu-aksama-dikkat-sicaklik-sifirin-altina-dusecek-1754201"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -216,10 +217,10 @@
     "Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi",
     "Kar ve fırtına geliyor!",
     "Beş ayda hazırladılar, yapay zeka beş saatte aştı",
-    "Hava yolu yolcu sayısı 234,7 milyona ulaştı"
+    "Hava yolu yolcu sayısı 234,7 milyona ulaştı",
+    "İstanbul'da beklenen kar yağışı başladı. Bu akşama dikkat, sıcaklık sıfırın altına düşecek"
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "ekonomi",
@@ -228,6 +229,7 @@
     "ekonomi",
     "gundem",
     "teknoloji",
-    "ekonomi"
+    "ekonomi",
+    "gundem"
   ]
 }

@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 06.12.2026 14:48 TR | ✅ Yayınlandı | [gundem] İstanbul'da beklenen kar yağışı başladı. Bu akşama dikkat, sıcaklık sıfırın altına düşecek | [Tweet](https://x.com/i/web/status/2129543496579117315) |
 | 06.12.2026 13:00 TR | ✅ Yayınlandı | [ekonomi] Hava yolu yolcu sayısı 234,7 milyona ulaştı | [Tweet](https://x.com/i/web/status/2129516421843497098) |
 | 06.12.2026 11:11 TR | ✅ Yayınlandı | [teknoloji] Beş ayda hazırladılar, yapay zeka beş saatte aştı | [Tweet](https://x.com/i/web/status/2129488810379563202) |
 | 06.12.2026 08:51 TR | ✅ Yayınlandı | [gundem] Kar ve fırtına geliyor! | [Tweet](https://x.com/i/web/status/2129453748376252871) |
@@ -31,4 +32,3 @@
 | 02.12.2026 23:33 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128226025222054064) |
 | 02.12.2026 21:24 TR | ✅ Yayınlandı | [gundem] Ece Üner maaş ve telif tartışmalarına sözleşmesiyle yanıt verdi | [Tweet](https://x.com/i/web/status/2128193569059975543) |
 | 02.12.2026 19:18 TR | ✅ Yayınlandı | [ekonomi] Deprem konutlarında peşin ödeme indiriminin ayrıntıları belli oldu | [Tweet](https://x.com/i/web/status/2128161985305231541) |
-| 02.12.2026 17:00 TR | ✅ Yayınlandı | [gundem] Beyaz eşya ve elektrikli ev aletleri sektöründeki iki teşebbüse rekabet soruşturması | [Tweet](https://x.com/i/web/status/2128127278005829786) |
