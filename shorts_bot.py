@@ -117,6 +117,21 @@ def run() -> int:
     logger.info("Dosya: %s", package.video_path)
     logger.info("=" * 60)
 
+    # Instagram Reels / çapraz yayın için metadata kaydet
+    meta_path = SHORTS_OUT_DIR / "latest_meta.json"
+    meta_path.write_text(
+        json.dumps(
+            {
+                "title": package.title,
+                "caption": f"{package.title.replace('#Shorts', '').strip()}\n\n{package.description}\n\n#reels #haber #gündem #haberexe",
+                "video_file": package.video_path.name,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
     if not DRY_RUN and has_youtube_credentials():
         yt_url = upload_youtube_short(
             video_path=package.video_path,
