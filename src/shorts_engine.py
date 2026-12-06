@@ -61,7 +61,7 @@ ZORUNLU HOOK KÜTÜPHANESİ & SENARYO KURALLARI:
    - 7 viral aileden birini kullan: Gizli Gerçek ("...asıl nedeni"), Uyarı/Bedel ("...gizli maliyeti"), Kıyasla ("A mı B mi"), Büyük Kırılma ("...yeni dönem").
    - Kapak/sahne başlıkları (`card_title`) 2-4 kelimelik büyük harfli kısa başlık olsun ve YouTube başlığını birebir tekrar etmesin.
 6. Her sahne için `stock_query` (2-3 kelimelik SOMUT İngilizce gerçek fotoğraf arama terimi) ve `visual_prompt` (İngilizce) yaz:
-   - KRİTİK GÖRSEL ALAKA KURALI: Her sahnenin `stock_query` değeri MUTLAKA o anki aktif haberin gerçek konusuyla birebir alakalı somut bir nesne/mekan/kişi olmalı (ör. "Borsa Istanbul stock market", "gold bullion bars", "US dollar banknotes", "Istanbul snow traffic", "football stadium crowd"). ASLA soyut/alakasız terimler ("thoughtful person", "icon", "concept", "question mark", "social media button") YAZMA!
+   - KRİTİK GÖRSEL ALAKA KURALI: Her sahnenin `stock_query` değeri MUTLAKA o anki aktif haberin gerçek konusuyla birebir alakalı 2-3 kelimelik somut İngilizce nesne/mekan olmalı (ör. "gold bullion bars", "US dollar banknotes", "euro banknotes", "stock market chart", "Istanbul traffic snow", "central bank building"). ASLA "vs", "versus", "thoughtful person", "icon", "concept", "question mark", "social media button" gibi belirsiz veya alakasız kelimeler YAZMA!
    - 9 sahnenin TAMAMI birbirinden görsel olarak FARKLI kompozisyonlarda olmalı (aynı sahne tekrarlanamaz).
    - Harita gerekiyorsa gerçekçi kartografik kıyı şeritleri, izohips çizgileri ve pusula gülü belirt.
    - Görselin içine HİÇBİR YAZI/METİN KOYMA ("no text, no letters, no numbers, no watermark").
@@ -353,45 +353,80 @@ _image_quota_exhausted = False
 _last_pollinations_ts = 0.0
 
 
+_OFFTOPIC_NOISE_WORDS = {
+    "hockey", "ice hockey", "basketball", "baseball", "rugby", "cricket", "tennis",
+    "golf", "volleyball", "boxing", "wrestling", "swimming", "cycling", "marathon",
+    "selfie", "wedding", "bride", "groom", "birthday", "cosplay", "anime", "manga",
+    "concert", "festival", "tattoo", "graffiti", "kitten", "puppy", "cat", "dog",
+    "bird", "flower", "garden", "insect", "butterfly", "mushroom", "beach", "bikini",
+    "portrait of", "model", "fashion", "statue", "sculpture", "painting", "drawing",
+}
+
+
+def _is_photo_relevant(title: str, tags: list[str], query: str) -> bool:
+    """
+    Aday fotoğrafın başlık ve etiketlerinin sorguyla GERÇEKTEN alakalı olduğunu doğrular.
+    Alakasız Flickr/Openverse gürültüsünü (ör. ekonomi haberinde buz hokeyi) %100 eler.
+    """
+    q_words = [
+        w for w in re.findall(r"[a-z]{3,}", query.lower())
+        if w not in {"the", "and", "for", "with", "from", "versus", "photo", "image", "picture"}
+    ]
+    if not q_words:
+        return False
+
+    haystack = (title + " " + " ".join(tags)).lower()
+    # Sorguda geçmeyen alakasız gürültü kelimesi varsa anında reddet
+    q_lower = query.lower()
+    for bad in _OFFTOPIC_NOISE_WORDS:
+        if bad in haystack and bad not in q_lower:
+            return False
+
+    # Sorgudaki anahtar kelimelerden en az 2'si (veya 1 kelimelik sorguda 1'i) başlık/etikette geçmeli
+    needed = min(2, len(q_words))
+    hits = sum(1 for w in q_words if re.search(rf"\b{re.escape(w)}", haystack))
+    return hits >= needed
+
+
 def _fetch_openverse_photo(query: str, out_img: Path, used_urls: set[str]) -> Optional[Path]:
-    """Openverse API (sıfır API key, ücretsiz CC) üzerinden YALNIZCA gerçek HD fotoğraf çeker (ikon/clipart hariç)."""
+    """Openverse API üzerinden YALNIZCA başlık+etiket doğrulamasından geçen gerçek HD fotoğrafları çeker."""
     if not query:
         return None
-    # Önce tam sorgu, bulamazsa ilk 2 anahtar kelimeyle sadece gerçek fotoğraf ara
-    queries = [query]
-    parts = query.split()
-    if len(parts) > 2:
-        queries.append(" ".join(parts[:2]))
-    for q in queries:
-        try:
-            resp = requests.get(
-                "https://api.openverse.org/v1/images/",
-                headers={"User-Agent": "HaberExeBot/1.0 (https://github.com/Kyspai/x-news-bot)"},
-                params={"q": q, "category": "photograph", "extension": "jpg", "page_size": 10},
-                timeout=12,
-            )
-            if resp.status_code != 200:
+    try:
+        resp = requests.get(
+            "https://api.openverse.org/v1/images/",
+            headers={"User-Agent": "HaberExeBot/1.0 (https://github.com/Kyspai/x-news-bot)"},
+            params={"q": query, "category": "photograph", "extension": "jpg", "page_size": 15},
+            timeout=12,
+        )
+        if resp.status_code != 200:
+            return None
+        for item in resp.json().get("results", []):
+            img_url = item.get("url") or ""
+            if not img_url or img_url in used_urls:
                 continue
-            for item in resp.json().get("results", []):
-                img_url = item.get("url") or ""
-                if not img_url or img_url in used_urls:
-                    continue
-                w = int(item.get("width") or 0)
-                h = int(item.get("height") or 0)
-                if w and h and (w < 640 or h < 400):
-                    continue
-                try:
-                    dl = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=12)
-                    if dl.status_code == 200 and len(dl.content) > 35_000:
-                        im = Image.open(io.BytesIO(dl.content))
-                        if im.size[0] >= 640 and im.size[1] >= 400:
-                            im.convert("RGB").save(out_img, format="PNG")
-                            used_urls.add(img_url)
-                            return out_img
-                except Exception:
-                    continue
-        except Exception as exc:
-            logger.debug("Openverse fotoğrafı alınamadı (%s): %s", q, exc)
+            title = str(item.get("title") or "")
+            raw_tags = item.get("tags") or []
+            tags = [str(t.get("name") if isinstance(t, dict) else t) for t in raw_tags]
+            if not _is_photo_relevant(title, tags, query):
+                continue
+            w = int(item.get("width") or 0)
+            h = int(item.get("height") or 0)
+            if w and h and (w < 640 or h < 400):
+                continue
+            try:
+                dl = requests.get(img_url, headers={"User-Agent": USER_AGENT}, timeout=12)
+                if dl.status_code == 200 and len(dl.content) > 35_000:
+                    im = Image.open(io.BytesIO(dl.content))
+                    if im.size[0] >= 640 and im.size[1] >= 400:
+                        im.convert("RGB").save(out_img, format="PNG")
+                        used_urls.add(img_url)
+                        logger.info("Openverse doğrulandı (%s) -> '%s'", query, title[:60])
+                        return out_img
+            except Exception:
+                continue
+    except Exception as exc:
+        logger.debug("Openverse fotoğrafı alınamadı (%s): %s", query, exc)
     return None
 
 
@@ -458,6 +493,9 @@ def _fetch_wikimedia_photo(query: str, out_img: Path, used_urls: set[str]) -> Op
             return None
         pages = resp.json().get("query", {}).get("pages", {})
         for page in pages.values():
+            page_title = str(page.get("title") or "")
+            if not _is_photo_relevant(page_title, [], query):
+                continue
             infos = page.get("imageinfo") or []
             if not infos:
                 continue
