@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 06.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129667750742155331) |
 | 06.12.2026 21:12 TR | ✅ Yayınlandı | [spor] A Milli Futbol Takımımızın EURO 2028 elemelerinde rakipleri belli oldu | [Tweet](https://x.com/i/web/status/2129640071745950154) |
 | 06.12.2026 18:29 TR | ✅ Yayınlandı | [gundem] Kocaeli'de okullara kar tatili. Eğitime bir gün ara verildi | [Tweet](https://x.com/i/web/status/2129599097812221995) |
 | 06.12.2026 16:57 TR | ✅ Yayınlandı | [ekonomi] Kabine yarın toplanıyor. Asgari ücret ve emekli aylıklarına planlanan zam ele alınacak | [Tweet](https://x.com/i/web/status/2129575944591425994) |
@@ -31,4 +32,3 @@
 | 03.12.2026 17:56 TR | ✅ Yayınlandı | [spor] Trabzonspor taraftarı Kadıköy deplasmanında takımını yalnız bırakmayacak | [Tweet](https://x.com/i/web/status/2128503581863256488) |
 | 03.12.2026 15:29 TR | ✅ Yayınlandı | [gundem] SON DAKİKA: Çorum İskilip'te 5,5 büyüklüğünde deprem - Ankara ve çevre illerden de hissedildi | [Tweet](https://x.com/i/web/status/2128466598877180394) |
 | 03.12.2026 13:09 TR | ✅ Yayınlandı | [ekonomi] Memur ve memur emeklisinin 5 aylık zam oranı belli oldu | [Tweet](https://x.com/i/web/status/2128431403117261177) |
-| 03.12.2026 10:17 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128388255272083727) |
