@@ -4,5 +4,7 @@ __pycache__/
 .venv/
 venv/
 output_preview/
+output_shorts/
 tmp_media/
+tmp_shorts/
 *.log
