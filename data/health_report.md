@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 07.12.2026 17:04 TR | ✅ Yayınlandı | [ekonomi] Eurofighter Typhoon eğitimi alan Türk pilotu ilk yalnız uçuşunu gerçekleştirdi | [Tweet](https://x.com/i/web/status/2129940192463097973) |
 | 07.12.2026 15:41 TR | ✅ Yayınlandı | [teknoloji] Anthropic, toplu telif davası kapsamında Harry Potter yayıncısı Bloomsburyye ilk ödemesini yaptı | [Tweet](https://x.com/i/web/status/2129919277889126575) |
 | 07.12.2026 13:45 TR | ✅ Yayınlandı | [ekonomi] Bakan Şimşek: Harcama disiplinini devam ettireceğiz | [Tweet](https://x.com/i/web/status/2129890055221281218) |
 | 07.12.2026 10:47 TR | ✅ Yayınlandı | [teknoloji] Bitcoin, yapay zeka ve kuantum endişesiyle sarsılmasının ardından toparlanma arayışında | [Tweet](https://x.com/i/web/status/2129845292874731907) |
@@ -31,4 +32,3 @@
 | 04.12.2026 11:33 TR | ✅ Yayınlandı | [gundem] Hatay'da 4 büyüklüğünde deprem | [Tweet](https://x.com/i/web/status/2128769608618234204) |
 | 04.12.2026 08:53 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2128729334303412443) |
 | 03.12.2026 23:57 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128594516777000989) |
-| 03.12.2026 21:50 TR | ✅ Yayınlandı | [ekonomi] Togg hisselerinin TVF'ye devir süreci tamamlandı | [Tweet](https://x.com/i/web/status/2128562640406340090) |
