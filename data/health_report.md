@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 07.12.2026 10:47 TR | ✅ Yayınlandı | [teknoloji] Bitcoin, yapay zeka ve kuantum endişesiyle sarsılmasının ardından toparlanma arayışında | [Tweet](https://x.com/i/web/status/2129845292874731907) |
 | 07.12.2026 09:00 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2129818382300225837) |
 | 06.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129667750742155331) |
 | 06.12.2026 21:12 TR | ✅ Yayınlandı | [spor] A Milli Futbol Takımımızın EURO 2028 elemelerinde rakipleri belli oldu | [Tweet](https://x.com/i/web/status/2129640071745950154) |
@@ -31,4 +32,3 @@
 | 03.12.2026 21:50 TR | ✅ Yayınlandı | [ekonomi] Togg hisselerinin TVF'ye devir süreci tamamlandı | [Tweet](https://x.com/i/web/status/2128562640406340090) |
 | 03.12.2026 19:55 TR | ✅ Yayınlandı | [teknoloji] Çin'den "borca dayalı yapay zeka yatırımlarının küresel finansal risk oluşturabileceği" uyarısı | [Tweet](https://x.com/i/web/status/2128533479419974048) |
 | 03.12.2026 17:56 TR | ✅ Yayınlandı | [spor] Trabzonspor taraftarı Kadıköy deplasmanında takımını yalnız bırakmayacak | [Tweet](https://x.com/i/web/status/2128503581863256488) |
-| 03.12.2026 15:29 TR | ✅ Yayınlandı | [gundem] SON DAKİKA: Çorum İskilip'te 5,5 büyüklüğünde deprem - Ankara ve çevre illerden de hissedildi | [Tweet](https://x.com/i/web/status/2128466598877180394) |
