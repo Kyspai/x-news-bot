@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 08.12.2026 11:37 TR | ✅ Yayınlandı | [gundem] İBB davasında yeni dalga operasyon: 20 gözaltı | [Tweet](https://x.com/i/web/status/2130220194903855179) |
 | 08.12.2026 08:54 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130179181321527730) |
 | 08.12.2026 00:13 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130048140195889444) |
 | 07.12.2026 23:13 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130032973932089442) |
@@ -31,4 +32,3 @@
 | 04.12.2026 22:50 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128940046036472045) |
 | 04.12.2026 21:38 TR | ✅ Yayınlandı | [ekonomi] Tarımsal destek ödemesi bugün yapılacak | [Tweet](https://x.com/i/web/status/2128921973635838022) |
 | 04.12.2026 19:39 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan, AYM Başkanı Özkaya ile Cezayir Anayasa Mahkemesi Başkanı Aslaoui'yi kabul etti | [Tweet](https://x.com/i/web/status/2128891969887772935) |
-| 04.12.2026 17:29 TR | ✅ Yayınlandı | [ekonomi] Altının kilogram fiyatı 6 milyon 72 bin liraya düştü | [Tweet](https://x.com/i/web/status/2128859248767463858) |
