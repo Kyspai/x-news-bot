@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 08.12.2026 08:54 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130179181321527730) |
 | 08.12.2026 00:13 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130048140195889444) |
 | 07.12.2026 23:13 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130032973932089442) |
 | 07.12.2026 21:42 TR | ✅ Yayınlandı | [ekonomi] Alman Audi'den 12 bin 500 kişilik işten çıkarma ve yüzde 20 maaş kesintisi planı | [Tweet](https://x.com/i/web/status/2130010096969105523) |
@@ -31,4 +32,3 @@
 | 04.12.2026 21:38 TR | ✅ Yayınlandı | [ekonomi] Tarımsal destek ödemesi bugün yapılacak | [Tweet](https://x.com/i/web/status/2128921973635838022) |
 | 04.12.2026 19:39 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan, AYM Başkanı Özkaya ile Cezayir Anayasa Mahkemesi Başkanı Aslaoui'yi kabul etti | [Tweet](https://x.com/i/web/status/2128891969887772935) |
 | 04.12.2026 17:29 TR | ✅ Yayınlandı | [ekonomi] Altının kilogram fiyatı 6 milyon 72 bin liraya düştü | [Tweet](https://x.com/i/web/status/2128859248767463858) |
-| 04.12.2026 14:55 TR | ✅ Yayınlandı | [gundem] Danıştay, İBB'nin ulaşım ücretlerine ilişkin istinaf kararını bozdu | [Tweet](https://x.com/i/web/status/2128820445202030690) |
