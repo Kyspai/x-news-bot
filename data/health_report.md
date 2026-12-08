@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 08.12.2026 17:30 TR | ✅ Yayınlandı | [spor] Galatasaray, Atina deplasmanında AEK karşısında | [Tweet](https://x.com/i/web/status/2130309137477018045) |
 | 08.12.2026 13:53 TR | ✅ Yayınlandı | [teknoloji] WhatsApp'tan dolandırıcılık amaçlı mesajlara karşı yeni uyarı özelliği | [Tweet](https://x.com/i/web/status/2130254355525951963) |
 | 08.12.2026 11:37 TR | ✅ Yayınlandı | [gundem] İBB davasında yeni dalga operasyon: 20 gözaltı | [Tweet](https://x.com/i/web/status/2130220194903855179) |
 | 08.12.2026 08:54 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130179181321527730) |
@@ -31,4 +32,3 @@
 | 05.12.2026 11:14 TR | ✅ Yayınlandı | [ekonomi] Dış ticaret denetimlerinde 18,6 milyar lira ek tahakkuk ve ceza uygulandı | [Tweet](https://x.com/i/web/status/2129127310649438447) |
 | 05.12.2026 08:52 TR | ✅ Yayınlandı | [gundem] Bir adam eşini ve iki oğlunu benzin dökerek ateşe verdi. Gözaltına alındı | [Tweet](https://x.com/i/web/status/2129091589561565373) |
 | 04.12.2026 22:50 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2128940046036472045) |
-| 04.12.2026 21:38 TR | ✅ Yayınlandı | [ekonomi] Tarımsal destek ödemesi bugün yapılacak | [Tweet](https://x.com/i/web/status/2128921973635838022) |
