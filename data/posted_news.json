@@ -122,7 +122,8 @@
     "https://www.bbc.com/turkce/articles/cr62yxwp5jdyo",
     "https://www.trthaber.com/haber/ekonomi/iskur-11-ayda-14-milyona-yakin-ise-yerlestirmeye-aracilik-etti-965875.html",
     "https://www.haberturk.com/gundem/son-dakika-haberler-39-ilde-feto-operasyonu-gozaltina-alinan-118-supheliden-60-i-tutuklandi-3933530",
-    "https://www.trthaber.com/haber/bilim-teknoloji/rakip-yapay-zeka-asistanlarinin-whatsappa-erisimi-yeniden-acildi-965973.html"
+    "https://www.trthaber.com/haber/bilim-teknoloji/rakip-yapay-zeka-asistanlarinin-whatsappa-erisimi-yeniden-acildi-965973.html",
+    "https://www.bbc.com/turkce/articles/cvglrppw1jl3o"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -248,10 +249,10 @@
     "Galatasaray, Atina deplasmanında AEK karşısında",
     "İŞKUR, 11 ayda 1,4 milyona yakın işe yerleştirmeye aracılık etti",
     "39 ilde FETÖ operasyonu: 60 tutuklama",
-    "Rakip yapay zeka asistanlarının WhatsApp'a erişimi yeniden açıldı"
+    "Rakip yapay zeka asistanlarının WhatsApp'a erişimi yeniden açıldı",
+    "Onlar TV'ye soruşturma ve erişim engeli kararı"
   ],
   "last_categories": [
-    "teknoloji",
     "ekonomi",
     "teknoloji",
     "ekonomi",
@@ -260,6 +261,7 @@
     "spor",
     "ekonomi",
     "gundem",
-    "teknoloji"
+    "teknoloji",
+    "gundem"
   ]
 }
