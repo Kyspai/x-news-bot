@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 09.12.2026 19:05 TR | ✅ Yayınlandı | [teknoloji] Meta geri adım attı, WhatsApp'ta yeni dönem başladı | [Tweet](https://x.com/i/web/status/2130695442254176553) |
 | 09.12.2026 17:19 TR | ✅ Yayınlandı | [gundem] Onlar TV'ye soruşturma ve erişim engeli kararı | [Tweet](https://x.com/i/web/status/2130668769357844985) |
 | 09.12.2026 15:16 TR | ✅ Yayınlandı | [teknoloji] Rakip yapay zeka asistanlarının WhatsApp'a erişimi yeniden açıldı | [Tweet](https://x.com/i/web/status/2130637621940375817) |
 | 09.12.2026 11:48 TR | ✅ Yayınlandı | [gundem] 39 ilde FETÖ operasyonu: 60 tutuklama | [Tweet](https://x.com/i/web/status/2130585280495382691) |
@@ -31,4 +32,3 @@
 | 05.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129305466497093689) |
 | 05.12.2026 22:03 TR | ✅ Yayınlandı | [ekonomi] Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi | [Tweet](https://x.com/i/web/status/2129290647429390617) |
 | 05.12.2026 20:22 TR | ✅ Yayınlandı | [gundem] Balat'taki yangın faciasında büyük şüphe: Benzin döküp kaçtılar mı? | [Tweet](https://x.com/i/web/status/2129265119741747249) |
-| 05.12.2026 17:54 TR | ✅ Yayınlandı | [teknoloji] Yapay zekada rekabet kızışıyor. Amazon'dan Greenlight ve Ergo adımı | [Tweet](https://x.com/i/web/status/2129228031948468458) |
