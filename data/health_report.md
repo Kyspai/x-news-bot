@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 09.12.2026 11:48 TR | ✅ Yayınlandı | [gundem] 39 ilde FETÖ operasyonu: 60 tutuklama | [Tweet](https://x.com/i/web/status/2130585280495382691) |
 | 09.12.2026 09:32 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130551069919060396) |
 | 08.12.2026 20:41 TR | ✅ Yayınlandı | [ekonomi] İŞKUR, 11 ayda 1,4 milyona yakın işe yerleştirmeye aracılık etti | [Tweet](https://x.com/i/web/status/2130357211859685398) |
 | 08.12.2026 17:30 TR | ✅ Yayınlandı | [spor] Galatasaray, Atina deplasmanında AEK karşısında | [Tweet](https://x.com/i/web/status/2130309137477018045) |
@@ -31,4 +32,3 @@
 | 05.12.2026 17:54 TR | ✅ Yayınlandı | [teknoloji] Yapay zekada rekabet kızışıyor. Amazon'dan Greenlight ve Ergo adımı | [Tweet](https://x.com/i/web/status/2129228031948468458) |
 | 05.12.2026 15:58 TR | ✅ Yayınlandı | [ekonomi] Yılın son faiz kararı perşembe günü açıklanacak | [Tweet](https://x.com/i/web/status/2129198760161128922) |
 | 05.12.2026 13:03 TR | ✅ Yayınlandı | [gundem] Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması | [Tweet](https://x.com/i/web/status/2129154612347171066) |
-| 05.12.2026 11:14 TR | ✅ Yayınlandı | [ekonomi] Dış ticaret denetimlerinde 18,6 milyar lira ek tahakkuk ve ceza uygulandı | [Tweet](https://x.com/i/web/status/2129127310649438447) |
