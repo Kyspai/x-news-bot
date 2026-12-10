@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 10.12.2026 13:43 TR | ✅ Yayınlandı | [gundem] FETÖ'nün suikast timindeki Burkay Karatepe'nin cezası belli oldu | [Tweet](https://x.com/i/web/status/2130976767451996368) |
 | 10.12.2026 11:58 TR | ✅ Yayınlandı | [ekonomi] Merkez Bankası bugün faiz kararını açıklayacak: Beklentiler ne yönde? | [Tweet](https://x.com/i/web/status/2130950290043969753) |
 | 10.12.2026 09:40 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130915570749251660) |
 | 09.12.2026 22:55 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130753154895503823) |
@@ -31,4 +32,3 @@
 | 06.12.2026 16:57 TR | ✅ Yayınlandı | [ekonomi] Kabine yarın toplanıyor. Asgari ücret ve emekli aylıklarına planlanan zam ele alınacak | [Tweet](https://x.com/i/web/status/2129575944591425994) |
 | 06.12.2026 14:48 TR | ✅ Yayınlandı | [gundem] İstanbul'da beklenen kar yağışı başladı. Bu akşama dikkat, sıcaklık sıfırın altına düşecek | [Tweet](https://x.com/i/web/status/2129543496579117315) |
 | 06.12.2026 13:00 TR | ✅ Yayınlandı | [ekonomi] Hava yolu yolcu sayısı 234,7 milyona ulaştı | [Tweet](https://x.com/i/web/status/2129516421843497098) |
-| 06.12.2026 11:11 TR | ✅ Yayınlandı | [teknoloji] Beş ayda hazırladılar, yapay zeka beş saatte aştı | [Tweet](https://x.com/i/web/status/2129488810379563202) |
