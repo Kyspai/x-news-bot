@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 10.12.2026 22:06 TR | ✅ Yayınlandı | [gundem] Bakan Şimşek: 2027'de çok daha güçlü şekilde reel sektörü önceliklendireceğiz | [Tweet](https://x.com/i/web/status/2131103374837796947) |
 | 10.12.2026 20:47 TR | ✅ Yayınlandı | [ekonomi] Yeni nesil araç muayene dönemi Ağustos 2027'de başlıyor | [Tweet](https://x.com/i/web/status/2131083371056878056) |
 | 10.12.2026 17:26 TR | ✅ Yayınlandı | [gundem] Ahmet Türk göreve iade edildi | [Tweet](https://x.com/i/web/status/2131032813101056089) |
 | 10.12.2026 15:22 TR | ❌ X API Hatası | 403 Forbidden | - |
@@ -31,4 +32,3 @@
 | 07.12.2026 10:47 TR | ✅ Yayınlandı | [teknoloji] Bitcoin, yapay zeka ve kuantum endişesiyle sarsılmasının ardından toparlanma arayışında | [Tweet](https://x.com/i/web/status/2129845292874731907) |
 | 07.12.2026 09:00 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2129818382300225837) |
 | 06.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129667750742155331) |
-| 06.12.2026 21:12 TR | ✅ Yayınlandı | [spor] A Milli Futbol Takımımızın EURO 2028 elemelerinde rakipleri belli oldu | [Tweet](https://x.com/i/web/status/2129640071745950154) |
