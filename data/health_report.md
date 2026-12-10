@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 10.12.2026 20:47 TR | ✅ Yayınlandı | [ekonomi] Yeni nesil araç muayene dönemi Ağustos 2027'de başlıyor | [Tweet](https://x.com/i/web/status/2131083371056878056) |
 | 10.12.2026 17:26 TR | ✅ Yayınlandı | [gundem] Ahmet Türk göreve iade edildi | [Tweet](https://x.com/i/web/status/2131032813101056089) |
 | 10.12.2026 15:22 TR | ❌ X API Hatası | 403 Forbidden | - |
 | 10.12.2026 15:21 TR | ❌ X API Hatası | 403 Forbidden | - |
@@ -31,4 +32,3 @@
 | 07.12.2026 09:00 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2129818382300225837) |
 | 06.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129667750742155331) |
 | 06.12.2026 21:12 TR | ✅ Yayınlandı | [spor] A Milli Futbol Takımımızın EURO 2028 elemelerinde rakipleri belli oldu | [Tweet](https://x.com/i/web/status/2129640071745950154) |
-| 06.12.2026 18:29 TR | ✅ Yayınlandı | [gundem] Kocaeli'de okullara kar tatili. Eğitime bir gün ara verildi | [Tweet](https://x.com/i/web/status/2129599097812221995) |
