@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 10.12.2026 09:40 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130915570749251660) |
 | 09.12.2026 22:55 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130753154895503823) |
 | 09.12.2026 20:41 TR | ✅ Yayınlandı | [gundem] 18 yıl sigortasız çalıştırıldı. Yargıtay'ın kararı emeklilik yolunu açtı | [Tweet](https://x.com/i/web/status/2130719505525715017) |
 | 09.12.2026 19:05 TR | ✅ Yayınlandı | [teknoloji] Meta geri adım attı, WhatsApp'ta yeni dönem başladı | [Tweet](https://x.com/i/web/status/2130695442254176553) |
@@ -31,4 +32,3 @@
 | 06.12.2026 13:00 TR | ✅ Yayınlandı | [ekonomi] Hava yolu yolcu sayısı 234,7 milyona ulaştı | [Tweet](https://x.com/i/web/status/2129516421843497098) |
 | 06.12.2026 11:11 TR | ✅ Yayınlandı | [teknoloji] Beş ayda hazırladılar, yapay zeka beş saatte aştı | [Tweet](https://x.com/i/web/status/2129488810379563202) |
 | 06.12.2026 08:51 TR | ✅ Yayınlandı | [gundem] Kar ve fırtına geliyor! | [Tweet](https://x.com/i/web/status/2129453748376252871) |
-| 05.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129305466497093689) |
