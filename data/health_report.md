@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 10.12.2026 17:26 TR | ✅ Yayınlandı | [gundem] Ahmet Türk göreve iade edildi | [Tweet](https://x.com/i/web/status/2131032813101056089) |
 | 10.12.2026 15:22 TR | ❌ X API Hatası | 403 Forbidden | - |
 | 10.12.2026 15:21 TR | ❌ X API Hatası | 403 Forbidden | - |
 | 10.12.2026 13:43 TR | ✅ Yayınlandı | [gundem] FETÖ'nün suikast timindeki Burkay Karatepe'nin cezası belli oldu | [Tweet](https://x.com/i/web/status/2130976767451996368) |
@@ -31,4 +32,3 @@
 | 06.12.2026 23:02 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2129667750742155331) |
 | 06.12.2026 21:12 TR | ✅ Yayınlandı | [spor] A Milli Futbol Takımımızın EURO 2028 elemelerinde rakipleri belli oldu | [Tweet](https://x.com/i/web/status/2129640071745950154) |
 | 06.12.2026 18:29 TR | ✅ Yayınlandı | [gundem] Kocaeli'de okullara kar tatili. Eğitime bir gün ara verildi | [Tweet](https://x.com/i/web/status/2129599097812221995) |
-| 06.12.2026 16:57 TR | ✅ Yayınlandı | [ekonomi] Kabine yarın toplanıyor. Asgari ücret ve emekli aylıklarına planlanan zam ele alınacak | [Tweet](https://x.com/i/web/status/2129575944591425994) |
