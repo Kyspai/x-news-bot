@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 11.12.2026 14:49 TR | ✅ Yayınlandı | [gundem] Türk takımlarının Avrupa kupalarındaki geliri 96 milyon avroya ulaştı | [Tweet](https://x.com/i/web/status/2131355680409854148) |
 | 11.12.2026 13:14 TR | ✅ Yayınlandı | [teknoloji] Türkiye'nin yapay zekası "BİLGE" kullanıma sunuldu | [Tweet](https://x.com/i/web/status/2131331889596072148) |
 | 11.12.2026 11:29 TR | ✅ Yayınlandı | [ekonomi] Türkiye'nin su ürünleri ihracatı rekor tazeledi | [Tweet](https://x.com/i/web/status/2131305447701299551) |
 | 11.12.2026 09:29 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2131275052494852561) |
@@ -31,4 +32,3 @@
 | 07.12.2026 21:42 TR | ✅ Yayınlandı | [ekonomi] Alman Audi'den 12 bin 500 kişilik işten çıkarma ve yüzde 20 maaş kesintisi planı | [Tweet](https://x.com/i/web/status/2130010096969105523) |
 | 07.12.2026 19:33 TR | ✅ Yayınlandı | [teknoloji] Nvidia ve SpaceX, yapay zeka veri merkezlerini yörüngeye taşıyacak "Kyber Galaxy"yi tanıttı | [Tweet](https://x.com/i/web/status/2129977572725268661) |
 | 07.12.2026 17:04 TR | ✅ Yayınlandı | [ekonomi] Eurofighter Typhoon eğitimi alan Türk pilotu ilk yalnız uçuşunu gerçekleştirdi | [Tweet](https://x.com/i/web/status/2129940192463097973) |
-| 07.12.2026 15:41 TR | ✅ Yayınlandı | [teknoloji] Anthropic, toplu telif davası kapsamında Harry Potter yayıncısı Bloomsburyye ilk ödemesini yaptı | [Tweet](https://x.com/i/web/status/2129919277889126575) |
