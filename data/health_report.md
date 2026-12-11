@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 11.12.2026 11:29 TR | ✅ Yayınlandı | [ekonomi] Türkiye'nin su ürünleri ihracatı rekor tazeledi | [Tweet](https://x.com/i/web/status/2131305447701299551) |
 | 11.12.2026 09:29 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2131275052494852561) |
 | 10.12.2026 23:36 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2131125935642468556) |
 | 10.12.2026 22:06 TR | ✅ Yayınlandı | [gundem] Bakan Şimşek: 2027'de çok daha güçlü şekilde reel sektörü önceliklendireceğiz | [Tweet](https://x.com/i/web/status/2131103374837796947) |
@@ -31,4 +32,3 @@
 | 07.12.2026 17:04 TR | ✅ Yayınlandı | [ekonomi] Eurofighter Typhoon eğitimi alan Türk pilotu ilk yalnız uçuşunu gerçekleştirdi | [Tweet](https://x.com/i/web/status/2129940192463097973) |
 | 07.12.2026 15:41 TR | ✅ Yayınlandı | [teknoloji] Anthropic, toplu telif davası kapsamında Harry Potter yayıncısı Bloomsburyye ilk ödemesini yaptı | [Tweet](https://x.com/i/web/status/2129919277889126575) |
 | 07.12.2026 13:45 TR | ✅ Yayınlandı | [ekonomi] Bakan Şimşek: Harcama disiplinini devam ettireceğiz | [Tweet](https://x.com/i/web/status/2129890055221281218) |
-| 07.12.2026 10:47 TR | ✅ Yayınlandı | [teknoloji] Bitcoin, yapay zeka ve kuantum endişesiyle sarsılmasının ardından toparlanma arayışında | [Tweet](https://x.com/i/web/status/2129845292874731907) |
