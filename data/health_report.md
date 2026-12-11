@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 11.12.2026 19:41 TR | ✅ Yayınlandı | [gundem] Cumhurbaşkanı Erdoğan'dan Meryem ve Elif'e hediye | [Tweet](https://x.com/i/web/status/2131429202096169104) |
 | 11.12.2026 18:07 TR | ✅ Yayınlandı | [teknoloji] Microsoft yöneticisi uyardı: Yapay zeka kontrolden çıkıyor | [Tweet](https://x.com/i/web/status/2131405536151363927) |
 | 11.12.2026 16:15 TR | ✅ Yayınlandı | [ekonomi] Rekabet Kurulu'ndan 3 küresel müzik yapımcısı hakkında soruşturma | [Tweet](https://x.com/i/web/status/2131377374256103519) |
 | 11.12.2026 14:49 TR | ✅ Yayınlandı | [gundem] Türk takımlarının Avrupa kupalarındaki geliri 96 milyon avroya ulaştı | [Tweet](https://x.com/i/web/status/2131355680409854148) |
@@ -31,4 +32,3 @@
 | 08.12.2026 08:54 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2130179181321527730) |
 | 08.12.2026 00:13 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130048140195889444) |
 | 07.12.2026 23:13 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2130032973932089442) |
-| 07.12.2026 21:42 TR | ✅ Yayınlandı | [ekonomi] Alman Audi'den 12 bin 500 kişilik işten çıkarma ve yüzde 20 maaş kesintisi planı | [Tweet](https://x.com/i/web/status/2130010096969105523) |
