@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 11.12.2026 09:29 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2131275052494852561) |
 | 10.12.2026 23:36 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2131125935642468556) |
 | 10.12.2026 22:06 TR | ✅ Yayınlandı | [gundem] Bakan Şimşek: 2027'de çok daha güçlü şekilde reel sektörü önceliklendireceğiz | [Tweet](https://x.com/i/web/status/2131103374837796947) |
 | 10.12.2026 20:47 TR | ✅ Yayınlandı | [ekonomi] Yeni nesil araç muayene dönemi Ağustos 2027'de başlıyor | [Tweet](https://x.com/i/web/status/2131083371056878056) |
@@ -31,4 +32,3 @@
 | 07.12.2026 15:41 TR | ✅ Yayınlandı | [teknoloji] Anthropic, toplu telif davası kapsamında Harry Potter yayıncısı Bloomsburyye ilk ödemesini yaptı | [Tweet](https://x.com/i/web/status/2129919277889126575) |
 | 07.12.2026 13:45 TR | ✅ Yayınlandı | [ekonomi] Bakan Şimşek: Harcama disiplinini devam ettireceğiz | [Tweet](https://x.com/i/web/status/2129890055221281218) |
 | 07.12.2026 10:47 TR | ✅ Yayınlandı | [teknoloji] Bitcoin, yapay zeka ve kuantum endişesiyle sarsılmasının ardından toparlanma arayışında | [Tweet](https://x.com/i/web/status/2129845292874731907) |
-| 07.12.2026 09:00 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2129818382300225837) |
