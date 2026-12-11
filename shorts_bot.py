@@ -35,6 +35,44 @@ SHORTS_OUT_DIR = BASE_DIR / "output_shorts"
 SHORTS_WORK_DIR = BASE_DIR / "tmp_shorts"
 
 
+# Shorts / Reels izlenme tutma (retention) skorlaması:
+# 4 günlük canlı veriye göre Büyük 3'lü/Milli Takım spor, cebe dokunan ekonomi ve sıcak sokak gündemi
+# kuru kurumsal/teknik haberlere göre 20x-80x daha yüksek izlenme alıyor.
+_VIRAL_SPORTS_KW = (
+    "galatasaray", "fenerbahçe", "beşiktaş", "trabzonspor", "milli takım",
+    "şampiyonlar ligi", "avrupa ligi", "derbi", "transfer", "kadro", "euro 2028",
+    "arda güler", "kenan yıldız", "osimhen", "icardi", "okan buruk", "mourinho",
+)
+_VIRAL_POCKET_KW = (
+    "asgari ücret", "emekli", "maaş", "zam", "gram altın", "çeyrek altın", "altın",
+    "dolar", "benzin", "motorin", "akaryakıt", "kredi kartı", "vergi", "kira",
+    "enflasyon", "memur", "eyt", "ikramiye", "fatura", "indirim",
+)
+_VIRAL_STREET_KW = (
+    "kar tatili", "okullar tatil", "deprem", "kabine", "yasak", "ceza",
+    "rekor", "sınav", "yks", "kpss", "ehliyet", "trafik", "whatsapp", "instagram",
+)
+_LOW_RETENTION_KW = (
+    "su ürünleri", "protokol", "ziyaret etti", "sempozyum", "ödül töreni",
+    "fuar", "konferans", "yörüngede", "belediye meclisi", "iş birliği anlaşması",
+)
+
+
+def _shorts_viral_score(item) -> float:
+    """Haberin dikey video (Shorts/Reels) izlenme potansiyelini puanlar."""
+    text = f"{item.title} {item.summary}".lower()
+    score = float(getattr(item, "score", 0.0))
+    if any(k in text for k in _VIRAL_SPORTS_KW):
+        score += 18.0
+    if any(k in text for k in _VIRAL_POCKET_KW):
+        score += 15.0
+    if any(k in text for k in _VIRAL_STREET_KW):
+        score += 11.0
+    if any(k in text for k in _LOW_RETENTION_KW):
+        score -= 10.0
+    return score
+
+
 def _title_tokens(text: str) -> set[str]:
     stop = {"ve", "ile", "için", "bir", "bu", "da", "de", "son", "dakika", "haber", "yeni", "açıkladı"}
     return {w for w in re.findall(r"[a-zçğıöşü0-9]{4,}", text.lower()) if w not in stop}
@@ -91,12 +129,12 @@ def run() -> int:
 
     hero_photo_url = None
     if mode == "breaking":
-        items = fetch_trending_news(limit_per_feed=8)
-        chosen = None
-        for it in items:
-            if not _is_duplicate_topic(it.title, past_shorts):
-                chosen = enrich_news_item(it)
-                break
+        items = fetch_trending_news(limit_per_feed=10)
+        candidates = [it for it in items if not _is_duplicate_topic(it.title, past_shorts)]
+        candidates.sort(key=_shorts_viral_score, reverse=True)
+        chosen = enrich_news_item(candidates[0]) if candidates else None
+        if chosen:
+            logger.info("Viral Shorts puanı %.1f -> seçilen haber: %s", _shorts_viral_score(chosen), chosen.title)
         if not chosen:
             logger.info("Shorts için yeni haber bulunamadı.")
             return 0
