@@ -10,6 +10,7 @@ Her videonun sonunda izleyiciyi @HaberExe X sayfasına yönlendirir.
 import json
 import logging
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timedelta, timezone
@@ -32,6 +33,28 @@ logger = logging.getLogger("haber-exe-shorts")
 SHORTS_STATE_FILE = DATA_DIR / "posted_shorts.json"
 SHORTS_OUT_DIR = BASE_DIR / "output_shorts"
 SHORTS_WORK_DIR = BASE_DIR / "tmp_shorts"
+
+
+def _title_tokens(text: str) -> set[str]:
+    stop = {"ve", "ile", "için", "bir", "bu", "da", "de", "son", "dakika", "haber", "yeni", "açıkladı"}
+    return {w for w in re.findall(r"[a-zçğıöşü0-9]{4,}", text.lower()) if w not in stop}
+
+
+def _is_duplicate_topic(title: str, past_titles: list[str]) -> bool:
+    """Farklı RSS kaynaklarından gelen aynı konulu haberlerin Shorts'ta tekrarını engeller."""
+    if title in past_titles:
+        return True
+    cur = _title_tokens(title)
+    if not cur:
+        return False
+    for prev in past_titles[-40:]:
+        pt = _title_tokens(prev)
+        if not pt:
+            continue
+        overlap = len(cur & pt) / float(min(len(cur), len(pt)))
+        if overlap >= 0.45:
+            return True
+    return False
 
 
 def _load_shorts_history() -> list[str]:
@@ -71,7 +94,7 @@ def run() -> int:
         items = fetch_trending_news(limit_per_feed=8)
         chosen = None
         for it in items:
-            if it.title not in past_shorts:
+            if not _is_duplicate_topic(it.title, past_shorts):
                 chosen = enrich_news_item(it)
                 break
         if not chosen:
