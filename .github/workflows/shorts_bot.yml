@@ -2,10 +2,10 @@ name: HaberExe YouTube Shorts Otomasyonu
 
 on:
   schedule:
-    # 1) Öğlen 13:45 TR -> Günün en bomba 1 haberi (35-40 sn Shorts)
-    - cron: "45 10 * * *"
-    # 2) Akşam 20:45 TR -> Günün 3 Kritik Gelişmesi özeti (35-40 sn Shorts)
-    - cron: "45 17 * * *"
+    # 1) Öğlen 13:37 TR -> Günün en bomba 1 haberi (35-40 sn Shorts)
+    - cron: "37 10 * * *"
+    # 2) Akşam 20:37 TR -> Günün 3 Kritik Gelişmesi özeti (35-40 sn Shorts)
+    - cron: "37 17 * * *"
   workflow_dispatch:
     inputs:
       short_mode:
