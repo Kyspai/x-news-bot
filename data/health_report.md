@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 12.12.2026 12:36 TR | ✅ Yayınlandı | [ekonomi] Bakan Bayraktar: Gabar'dan ekonomiye 6,3 milyar dolarlık katkı sağlandı | [Tweet](https://x.com/i/web/status/2131684579211907301) |
 | 12.12.2026 11:12 TR | ✅ Yayınlandı | [gundem] Tek başına tatile gitmek boşanma sebebi! | [Tweet](https://x.com/i/web/status/2131663344645906796) |
 | 12.12.2026 09:21 TR | ✅ Yayınlandı | [ekonomi] Şehit yakınları ve gazilerin elektrik tarifesine ilişkin yeni düzenleme | [Tweet](https://x.com/i/web/status/2131635428985901239) |
 | 11.12.2026 23:51 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2131492109932761273) |
@@ -31,4 +32,3 @@
 | 08.12.2026 20:41 TR | ✅ Yayınlandı | [ekonomi] İŞKUR, 11 ayda 1,4 milyona yakın işe yerleştirmeye aracılık etti | [Tweet](https://x.com/i/web/status/2130357211859685398) |
 | 08.12.2026 17:30 TR | ✅ Yayınlandı | [spor] Galatasaray, Atina deplasmanında AEK karşısında | [Tweet](https://x.com/i/web/status/2130309137477018045) |
 | 08.12.2026 13:53 TR | ✅ Yayınlandı | [teknoloji] WhatsApp'tan dolandırıcılık amaçlı mesajlara karşı yeni uyarı özelliği | [Tweet](https://x.com/i/web/status/2130254355525951963) |
-| 08.12.2026 11:37 TR | ✅ Yayınlandı | [gundem] İBB davasında yeni dalga operasyon: 20 gözaltı | [Tweet](https://x.com/i/web/status/2130220194903855179) |
