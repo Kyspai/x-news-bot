@@ -137,7 +137,8 @@
     "https://www.trthaber.com/haber/ekonomi/rekabet-kurulundan-3-kuresel-muzik-yapimcisi-hakkinda-sorusturma-966260.html",
     "https://www.ntv.com.tr/teknoloji/microsoft-yoneticisi-uyardi-yapay-zeka-kontrolden-cikiyor-1754576",
     "https://www.ntv.com.tr/turkiye/galeri-cumhurbaskani-erdogandan-meryem-ve-elife-hediye-1755038",
-    "https://www.trthaber.com/haber/ekonomi/sehit-yakinlari-ve-gazilerin-elektrik-tarifesine-iliskin-yeni-duzenleme-966305.html"
+    "https://www.trthaber.com/haber/ekonomi/sehit-yakinlari-ve-gazilerin-elektrik-tarifesine-iliskin-yeni-duzenleme-966305.html",
+    "https://www.haberturk.com/gundem/son-dakika-haberi-yargitay-dan-karar-tek-basina-tatile-gitmek-bosanma-sebebi-3934393"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -278,10 +279,10 @@
     "Rekabet Kurulu'ndan 3 küresel müzik yapımcısı hakkında soruşturma",
     "Microsoft yöneticisi uyardı: Yapay zeka kontrolden çıkıyor",
     "Cumhurbaşkanı Erdoğan'dan Meryem ve Elif'e hediye",
-    "Şehit yakınları ve gazilerin elektrik tarifesine ilişkin yeni düzenleme"
+    "Şehit yakınları ve gazilerin elektrik tarifesine ilişkin yeni düzenleme",
+    "Tek başına tatile gitmek boşanma sebebi!"
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "ekonomi",
@@ -290,6 +291,7 @@
     "ekonomi",
     "teknoloji",
     "gundem",
-    "ekonomi"
+    "ekonomi",
+    "gundem"
   ]
 }
