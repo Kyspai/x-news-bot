@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 12.12.2026 19:42 TR | ✅ Yayınlandı | [ekonomi] Bakanlık'tan 'imar affı' iddialarına yalanlama | [Tweet](https://x.com/i/web/status/2131791934188364000) |
 | 12.12.2026 17:22 TR | ✅ Yayınlandı | [teknoloji] Makineler asırlık bilmeceleri tek tek çözüyor. Matematik dünyasında insan aklı devri kapanıyor mu? | [Tweet](https://x.com/i/web/status/2131756555980739034) |
 | 12.12.2026 14:50 TR | ✅ Yayınlandı | [gundem] İsrail'in yıkıma uğrattığı Gazze'de yeni yağışlı hava dalgası nedeniyle insani felaket uyarısı | [Tweet](https://x.com/i/web/status/2131718238174077237) |
 | 12.12.2026 12:36 TR | ✅ Yayınlandı | [ekonomi] Bakan Bayraktar: Gabar'dan ekonomiye 6,3 milyar dolarlık katkı sağlandı | [Tweet](https://x.com/i/web/status/2131684579211907301) |
