@@ -163,7 +163,23 @@ def _enforce_length(text: str, max_chars: int, category: str = "gundem") -> str:
     if len(joined) <= budget:
         return f"{joined}{tag_block}"
 
-    # 2) 3+ paragraf varsa (Manşet + Özet + Soru), soru yarım kalmasın diye önce son paragrafı çıkar
+    # 2) 3+ paragraf varsa (Manşet + Özet + Soru), 3. paragrafı (tartışma sorusunu) silmeden önce
+    # 2. paragrafı (özeti) hafifçe kısaltarak etkileşim sorusunu korumayı dene
+    if len(paragraphs) >= 3:
+        headline = paragraphs[0]
+        question = paragraphs[-1]
+        summary = " ".join(paragraphs[1:-1])
+        summary_budget = budget - len(headline) - len(question) - 4
+        if summary_budget >= 45:
+            trimmed_summary = _trim_to_complete_sentences(summary, summary_budget, allow_word_cut=False)
+            if not trimmed_summary:
+                trimmed_summary = _trim_to_complete_sentences(summary, summary_budget, allow_word_cut=True)
+            if trimmed_summary:
+                candidate = f"{headline}\n\n{trimmed_summary}\n\n{question}"
+                if len(candidate) <= budget:
+                    return f"{candidate}{tag_block}"
+
+    # Hâlâ sığmıyorsa soru yarım kalmasın diye son paragrafı çıkar
     while len(paragraphs) > 2 and len("\n\n".join(paragraphs)) > budget:
         paragraphs.pop()
 
@@ -188,7 +204,7 @@ def _enforce_length(text: str, max_chars: int, category: str = "gundem") -> str:
 
 def compose_tweet(item: NewsItem) -> str:
     """Gemini API ile haber metnini X formatına dönüştürür; API yoksa şablon kullanır."""
-    source_footer = f"\n— {item.source}"
+    source_footer = f"\n· {item.source}"
     if INCLUDE_SOURCE_LINK:
         max_body = MAX_BODY_CHARS_WITH_LINK
     else:
