@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 12.12.2026 14:50 TR | ✅ Yayınlandı | [gundem] İsrail'in yıkıma uğrattığı Gazze'de yeni yağışlı hava dalgası nedeniyle insani felaket uyarısı | [Tweet](https://x.com/i/web/status/2131718238174077237) |
 | 12.12.2026 12:36 TR | ✅ Yayınlandı | [ekonomi] Bakan Bayraktar: Gabar'dan ekonomiye 6,3 milyar dolarlık katkı sağlandı | [Tweet](https://x.com/i/web/status/2131684579211907301) |
 | 12.12.2026 11:12 TR | ✅ Yayınlandı | [gundem] Tek başına tatile gitmek boşanma sebebi! | [Tweet](https://x.com/i/web/status/2131663344645906796) |
 | 12.12.2026 09:21 TR | ✅ Yayınlandı | [ekonomi] Şehit yakınları ve gazilerin elektrik tarifesine ilişkin yeni düzenleme | [Tweet](https://x.com/i/web/status/2131635428985901239) |
