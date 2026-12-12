@@ -2,8 +2,8 @@
 HABER.EXE YouTube Shorts Otomasyonu (Trafik Köprüsü)
 
 Günde 2 kez otomatik çalışır:
-- Öğlen (13:30 TR) -> 'breaking': Günün en yüksek puanlı 1 bomba haberi (35-40 sn)
-- Akşam (20:30 TR) -> 'digest': Günün en kritik 3 gelişmesi özeti (35-40 sn)
+- Öğlen (13:45 TR) -> 'breaking': Günün en yüksek puanlı 1 bomba haberi (35-40 sn)
+- Akşam (20:45 TR) -> 'digest': Günün en kritik 3 gelişmesi özeti (35-40 sn)
 Her videonun sonunda izleyiciyi @HaberExe X sayfasına yönlendirir.
 """
 
@@ -61,7 +61,7 @@ _LOW_RETENTION_KW = (
 def _shorts_viral_score(item) -> float:
     """Haberin dikey video (Shorts/Reels) izlenme potansiyelini puanlar."""
     text = f"{item.title} {item.summary}".lower()
-    score = float(getattr(item, "score", 0.0))
+    score = float(getattr(item, "engagement_score", 0.0))
     if any(k in text for k in _VIRAL_SPORTS_KW):
         score += 18.0
     if any(k in text for k in _VIRAL_POCKET_KW):
