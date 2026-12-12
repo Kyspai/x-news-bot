@@ -59,7 +59,12 @@ jobs:
               exit 0
             fi
 
-            # Eğer telafi koşusu (workflow_dispatch) da başarısız olduysa GitHub Issue aç (bildirim düşer)
+            # Eğer telafi koşusu (workflow_dispatch) da başarısız olduysa açık issue yoksa GitHub Issue aç (spam önleme)
+            EXISTING_ISSUES=$(gh issue list --repo "$REPO" --state open --search "HaberExe" --json number --jq 'length' 2>/dev/null || echo "0")
+            if [ "${EXISTING_ISSUES:-0}" -gt 0 ]; then
+              echo "ℹ️ Zaten açık bir HaberExe hata kaydı var (adet=$EXISTING_ISSUES), yeni issue açılmıyor."
+              exit 0
+            fi
             TITLE="⚠️ HaberExe Bot Hatası (Koşu #$RUN_ID)"
             BODY="Otomatik telafi denemesi de başarısız oldu.\n\n- **Sonuç:** \`$RUN_CONCLUSION\`\n- **Koşu Linki:** $RUN_URL\n- **Öneri:** Loglarda \`402 Payment Required\` (X kredi bitmesi) veya API hatası olup olmadığını kontrol edin."
             gh issue create --repo "$REPO" --title "$TITLE" --body "$(printf '%b' "$BODY")" || true
