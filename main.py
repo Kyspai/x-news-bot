@@ -35,7 +35,7 @@ HEALTH_REPORT_FILE = DATA_DIR / "health_report.md"
 
 
 def _append_health_report(status: str, detail: str, tweet_url: str = "-") -> None:
-    """Son 30 koşunun durum özetini data/health_report.md ve GitHub Step Summary'ye yazar."""
+    """Son 200 koşunun durum özetini data/health_report.md ve GitHub Step Summary'ye yazar."""
     tr_now = datetime.now(timezone.utc) + timedelta(hours=3)
     ts = tr_now.strftime("%d.%m.%Y %H:%M TR")
     safe_detail = detail.replace("|", "-").replace("\n", " ")[:110]
@@ -54,7 +54,7 @@ def _append_health_report(status: str, detail: str, tweet_url: str = "-") -> Non
             if line.startswith("| ") and not line.startswith("| Tarih") and not line.startswith("|---"):
                 existing_rows.append(line)
 
-    rows = [new_row] + existing_rows[:29]
+    rows = [new_row] + existing_rows[:199]
     HEALTH_REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
     HEALTH_REPORT_FILE.write_text("\n".join(header + rows) + "\n", encoding="utf-8")
 
@@ -117,9 +117,9 @@ def _today_post_stats() -> tuple[int, float | None]:
 def _resolve_post_mode() -> str:
     """
     POST_MODE='auto' iken TR saatine göre otomatik mod seçer:
-    - Gece 00:30 - 08:30 TR -> 'sleep' (sessiz saatler, paylaşım yapma)
+    - Gece 23:55 - 08:30 TR -> 'sleep' (sessiz saatler, paylaşım yapma; 00:00 çifte özetini engeller)
     - Hafta içi 08:45 - 11:30 TR -> 'market' (Sabah Piyasa Açılışı, günde max 1 kez)
-    - Her gün 22:45 - 00:30 TR -> 'digest' (Akşam Günün Özeti, günde max 1 kez)
+    - Her gün 22:45 - 23:55 TR -> 'digest' (Akşam Günün Özeti, günde max 1 kez)
     - Diğer tüm saatler -> 'news' (15 dk akıllı son dakika taraması)
     """
     explicit = os.getenv("POST_MODE", "auto").strip().lower()
@@ -130,12 +130,12 @@ def _resolve_post_mode() -> str:
     minutes_of_day = tr_now.hour * 60 + tr_now.minute
     is_weekday = tr_now.weekday() < 5
 
-    if 30 < minutes_of_day < (8 * 60 + 30):
+    if minutes_of_day < (8 * 60 + 30) or minutes_of_day > (23 * 60 + 55):
         return "sleep"
     if is_weekday and (8 * 60 + 45) <= minutes_of_day <= (11 * 60 + 30):
         if not _already_posted_special_today("market"):
             return "market"
-    if minutes_of_day >= (22 * 60 + 45) or minutes_of_day <= 30:
+    if (22 * 60 + 45) <= minutes_of_day <= (23 * 60 + 55):
         if not _already_posted_special_today("digest"):
             return "digest"
         return "sleep"
