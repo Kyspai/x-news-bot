@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 13.12.2026 14:44 TR | ✅ Yayınlandı | [gundem] TBMM'de bütçe maratonu devam ediyor | [Tweet](https://x.com/i/web/status/2132079262274572412) |
 | 13.12.2026 13:19 TR | ✅ Yayınlandı | [teknoloji] Bursa'dan Roma'ya uzanan başarı: Yangın söndürme dronuna altın madalya | [Tweet](https://x.com/i/web/status/2132057723982197245) |
 | 13.12.2026 11:55 TR | ✅ Yayınlandı | [ekonomi] Motorlu bisikletlerde zorunlu trafik sigortası uygulaması başlıyor | [Tweet](https://x.com/i/web/status/2132036750977511816) |
 | 13.12.2026 09:57 TR | ✅ Yayınlandı | [gundem] Çamurlu ayakkabılarını çıkarıp markete çorapla girdi | [Tweet](https://x.com/i/web/status/2132006927685112087) |
