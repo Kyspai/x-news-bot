@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 13.12.2026 09:57 TR | ✅ Yayınlandı | [gundem] Çamurlu ayakkabılarını çıkarıp markete çorapla girdi | [Tweet](https://x.com/i/web/status/2132006927685112087) |
 | 12.12.2026 22:59 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2131841298235609510) |
 | 12.12.2026 21:37 TR | ✅ Yayınlandı | [teknoloji] T3 FPV Dron Akademisi Staj Programı için başvurular başladı | [Tweet](https://x.com/i/web/status/2131820801594737018) |
 | 12.12.2026 19:42 TR | ✅ Yayınlandı | [ekonomi] Bakanlık'tan 'imar affı' iddialarına yalanlama | [Tweet](https://x.com/i/web/status/2131791934188364000) |
