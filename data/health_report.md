@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 13.12.2026 18:39 TR | ✅ Yayınlandı | [ekonomi] Lisanslı depodaki 13 bin 100 tonluk buğday eksikliğine soruşturma | [Tweet](https://x.com/i/web/status/2132138397586337912) |
 | 13.12.2026 17:21 TR | ✅ Yayınlandı | [teknoloji] İlk 24 saatte 3,8 milyar dolar kazandıran GTA 6, yılın oyunu oldu | [Tweet](https://x.com/i/web/status/2132118751592001906) |
 | 13.12.2026 14:44 TR | ✅ Yayınlandı | [gundem] TBMM'de bütçe maratonu devam ediyor | [Tweet](https://x.com/i/web/status/2132079262274572412) |
 | 13.12.2026 13:19 TR | ✅ Yayınlandı | [teknoloji] Bursa'dan Roma'ya uzanan başarı: Yangın söndürme dronuna altın madalya | [Tweet](https://x.com/i/web/status/2132057723982197245) |
