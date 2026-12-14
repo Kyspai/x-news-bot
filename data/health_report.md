@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 14.12.2026 14:38 TR | ✅ Yayınlandı | [gundem] 29 ilde sahte içki operasyonu. 76 şüpheli hakkında adli işlem yapıldı | [Tweet](https://x.com/i/web/status/2132439967158706545) |
 | 14.12.2026 12:34 TR | ✅ Yayınlandı | [ekonomi] Serbest bölgelerden 11 ayda ihracat rekoru | [Tweet](https://x.com/i/web/status/2132408907024703561) |
 | 14.12.2026 09:58 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2132369626202022159) |
 | 13.12.2026 22:58 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2132203413773713875) |
