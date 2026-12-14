@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 14.12.2026 09:58 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2132369626202022159) |
 | 13.12.2026 22:58 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2132203413773713875) |
 | 13.12.2026 20:43 TR | ✅ Yayınlandı | [gundem] 4 faili meçhul dosya aydınlatıldı | [Tweet](https://x.com/i/web/status/2132169664478449905) |
 | 13.12.2026 18:39 TR | ✅ Yayınlandı | [ekonomi] Lisanslı depodaki 13 bin 100 tonluk buğday eksikliğine soruşturma | [Tweet](https://x.com/i/web/status/2132138397586337912) |
