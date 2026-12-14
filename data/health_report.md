@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 14.12.2026 20:06 TR | ✅ Yayınlandı | [teknoloji] Tarihin en büyüğü. Samsung'dan 14,5 milyar dolarlık veri merkezi adımı | [Tweet](https://x.com/i/web/status/2132522741333164315) |
 | 14.12.2026 18:26 TR | ✅ Yayınlandı | [ekonomi] Online alışverişte sahte yoruma erişim engeli | [Tweet](https://x.com/i/web/status/2132497548371701937) |
 | 14.12.2026 16:22 TR | ✅ Yayınlandı | [teknoloji] İngiltere'de iki şirkete daha siber saldırı yapıldı | [Tweet](https://x.com/i/web/status/2132466300190327016) |
 | 14.12.2026 14:38 TR | ✅ Yayınlandı | [gundem] 29 ilde sahte içki operasyonu. 76 şüpheli hakkında adli işlem yapıldı | [Tweet](https://x.com/i/web/status/2132439967158706545) |
