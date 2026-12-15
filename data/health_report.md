@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 15.12.2026 22:55 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2132927588213325957) |
 | 15.12.2026 19:59 TR | ✅ Yayınlandı | [teknoloji] Apple akıllı saatler için yapay zeka dinleme özelliklerini erteledi | [Tweet](https://x.com/i/web/status/2132883347298996293) |
 | 15.12.2026 18:19 TR | ✅ Yayınlandı | [spor] Endonezya: 'S-400'lerin transferi iddiası gerçeği yansıtmıyor' | [Tweet](https://x.com/i/web/status/2132858205521027342) |
 | 15.12.2026 16:35 TR | ✅ Yayınlandı | [gundem] İran'dan ABD'ye petrol yanıtı: Petrolümüz var, satıyoruz | [Tweet](https://x.com/i/web/status/2132831895117512980) |
