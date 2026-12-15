@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 15.12.2026 15:00 TR | ✅ Yayınlandı | [ekonomi] Aralık ayı SED ödemeleri hesaplara yatırıldı | [Tweet](https://x.com/i/web/status/2132807947478868258) |
 | 15.12.2026 13:23 TR | ✅ Yayınlandı | [gundem] Bakan Gürlek: Yasa dışı bahsin finansal damarlarını kesiyoruz | [Tweet](https://x.com/i/web/status/2132783718536527903) |
 | 15.12.2026 11:39 TR | ✅ Yayınlandı | [ekonomi] Asgari Ücret Tespit Komisyonu ikinci kez toplandı | [Tweet](https://x.com/i/web/status/2132757372456292768) |
 | 15.12.2026 09:29 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2132724793032036828) |
