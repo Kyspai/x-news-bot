@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 16.12.2026 11:34 TR | ✅ Yayınlandı | [teknoloji] Anthropic'ten 'teknolojik tekillik' uyarısı: Yapay zekanın hızına yetişemediğimiz dönem başladı mı | [Tweet](https://x.com/i/web/status/2133118660231204935) |
 | 16.12.2026 09:22 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2133085265686081747) |
 | 16.12.2026 08:32 TR | ✅ Yayınlandı | [ekonomi] Merkez Bankası'ndan kredi ve KMH limit büyümesi düzenlemesi | [Tweet](https://x.com/i/web/status/2133072805516427481) |
 | 15.12.2026 22:55 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2132927588213325957) |

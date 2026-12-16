@@ -162,7 +162,8 @@
     "https://www.trthaber.com/haber/dunya/irandan-abdye-petrol-yaniti-petrolumuz-var-satiyoruz-966656.html",
     "https://www.bbc.com/turkce/articles/c60qjx9kvnj1o",
     "https://www.ntv.com.tr/teknoloji/apple-dun-duyurdugu-ozelligi-bugun-cikardi-1755690",
-    "https://www.trthaber.com/haber/ekonomi/merkez-bankasindan-kredi-ve-kmh-limit-buyumesi-duzenlemesi-966719.html"
+    "https://www.trthaber.com/haber/ekonomi/merkez-bankasindan-kredi-ve-kmh-limit-buyumesi-duzenlemesi-966719.html",
+    "https://www.bbc.com/turkce/articles/cmregy1y7zpro"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -328,10 +329,10 @@
     "İran'dan ABD'ye petrol yanıtı: Petrolümüz var, satıyoruz",
     "Endonezya: 'S-400'lerin transferi iddiası gerçeği yansıtmıyor'",
     "Apple akıllı saatler için yapay zeka dinleme özelliklerini erteledi",
-    "Merkez Bankası'ndan kredi ve KMH limit büyümesi düzenlemesi"
+    "Merkez Bankası'ndan kredi ve KMH limit büyümesi düzenlemesi",
+    "Anthropic'ten 'teknolojik tekillik' uyarısı: Yapay zekanın hızına yetişemediğimiz dönem başladı mı?"
   ],
   "last_categories": [
-    "teknoloji",
     "ekonomi",
     "teknoloji",
     "ekonomi",
@@ -340,6 +341,7 @@
     "gundem",
     "spor",
     "teknoloji",
-    "ekonomi"
+    "ekonomi",
+    "teknoloji"
   ]
 }
