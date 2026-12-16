@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 16.12.2026 15:10 TR | ✅ Yayınlandı | [ekonomi] Esnafın dijital dönüşümü için yeni yol haritası çiziliyor | [Tweet](https://x.com/i/web/status/2133172801251020902) |
 | 16.12.2026 13:30 TR | ✅ Yayınlandı | [gundem] Antalya'ya gelen Rus uçağında bomba ihbarı asılsız çıktı | [Tweet](https://x.com/i/web/status/2133147741798703558) |
 | 16.12.2026 11:34 TR | ✅ Yayınlandı | [teknoloji] Anthropic'ten 'teknolojik tekillik' uyarısı: Yapay zekanın hızına yetişemediğimiz dönem başladı mı | [Tweet](https://x.com/i/web/status/2133118660231204935) |
 | 16.12.2026 09:22 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2133085265686081747) |
