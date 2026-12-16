@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 16.12.2026 08:32 TR | ✅ Yayınlandı | [ekonomi] Merkez Bankası'ndan kredi ve KMH limit büyümesi düzenlemesi | [Tweet](https://x.com/i/web/status/2133072805516427481) |
 | 15.12.2026 22:55 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2132927588213325957) |
 | 15.12.2026 19:59 TR | ✅ Yayınlandı | [teknoloji] Apple akıllı saatler için yapay zeka dinleme özelliklerini erteledi | [Tweet](https://x.com/i/web/status/2132883347298996293) |
 | 15.12.2026 18:19 TR | ✅ Yayınlandı | [spor] Endonezya: 'S-400'lerin transferi iddiası gerçeği yansıtmıyor' | [Tweet](https://x.com/i/web/status/2132858205521027342) |
