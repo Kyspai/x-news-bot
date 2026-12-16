@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 16.12.2026 18:37 TR | ✅ Yayınlandı | [teknoloji] Instagram, WhatsApp ve Facebook çöktü mü? 14 Aralık META erişim sorunu | [Tweet](https://x.com/i/web/status/2133224996310831576) |
 | 16.12.2026 17:03 TR | ✅ Yayınlandı | [gundem] Altın gün sonunda geriledi | [Tweet](https://x.com/i/web/status/2133201316805841331) |
 | 16.12.2026 15:10 TR | ✅ Yayınlandı | [ekonomi] Esnafın dijital dönüşümü için yeni yol haritası çiziliyor | [Tweet](https://x.com/i/web/status/2133172801251020902) |
 | 16.12.2026 13:30 TR | ✅ Yayınlandı | [gundem] Antalya'ya gelen Rus uçağında bomba ihbarı asılsız çıktı | [Tweet](https://x.com/i/web/status/2133147741798703558) |
