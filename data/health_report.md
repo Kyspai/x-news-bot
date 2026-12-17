@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 17.12.2026 09:24 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2133448167685308626) |
 | 17.12.2026 08:35 TR | ✅ Yayınlandı | [gundem] Meteoroloji'den kuvvetli yağış ve rüzgar uyarısı: Kar ve sağanak geliyor! | [Tweet](https://x.com/i/web/status/2133435808011178319) |
 | 16.12.2026 22:49 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2133288356263899168) |
 | 16.12.2026 18:37 TR | ✅ Yayınlandı | [teknoloji] Instagram, WhatsApp ve Facebook çöktü mü? 14 Aralık META erişim sorunu | [Tweet](https://x.com/i/web/status/2133224996310831576) |
