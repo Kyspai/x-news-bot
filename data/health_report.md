@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 17.12.2026 13:13 TR | ✅ Yayınlandı | [gundem] MSB'den S-400, CAATSA, F-35 ve F-16 açıklaması | [Tweet](https://x.com/i/web/status/2133505951655182469) |
 | 17.12.2026 11:30 TR | ✅ Yayınlandı | [teknoloji] Siber güvenlikte yapay zeka yarışı. Google, Gemini Titanium'u tanıttı | [Tweet](https://x.com/i/web/status/2133479916184453487) |
 | 17.12.2026 09:24 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2133448167685308626) |
 | 17.12.2026 08:35 TR | ✅ Yayınlandı | [gundem] Meteoroloji'den kuvvetli yağış ve rüzgar uyarısı: Kar ve sağanak geliyor! | [Tweet](https://x.com/i/web/status/2133435808011178319) |
