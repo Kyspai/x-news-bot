@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 17.12.2026 22:58 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2133653080944390621) |
 | 17.12.2026 18:24 TR | ✅ Yayınlandı | [gundem] Kırmızı bültenle aranan suç örgütü üyesi İtalya'dan Türkiye'ye getiriliyor | [Tweet](https://x.com/i/web/status/2133584172086415451) |
 | 17.12.2026 16:53 TR | ✅ Yayınlandı | [teknoloji] HAVELSAN, yerli teknolojileri ilkokul öğrencileriyle buluşturdu | [Tweet](https://x.com/i/web/status/2133561319315910688) |
 | 17.12.2026 15:06 TR | ✅ Yayınlandı | [ekonomi] Bankacılık sektörünün kredi hacmi 29 trilyon 803 milyar lira oldu | [Tweet](https://x.com/i/web/status/2133534189760979322) |
