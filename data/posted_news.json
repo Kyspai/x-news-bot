@@ -168,7 +168,8 @@
     "https://www.trthaber.com/haber/ekonomi/esnafin-dijital-donusumu-icin-yeni-yol-haritasi-ciziliyor-966791.html",
     "https://www.trthaber.com/haber/ekonomi/altin-gun-sonunda-geriledi-966812.html",
     "https://www.ntv.com.tr/teknoloji/sosyal-medyada-kuresel-kesinti-facebook-whatsapp-ve-instagramda-erisim-sorunlari-yasandi-1755394",
-    "https://www.haberturk.com/gundem/meteoroloji-den-kuvvetli-yagis-ve-ruzgar-uyarisi-3935572"
+    "https://www.haberturk.com/gundem/meteoroloji-den-kuvvetli-yagis-ve-ruzgar-uyarisi-3935572",
+    "https://www.ntv.com.tr/teknoloji/siber-guvenlikte-yapay-zeka-yarisi-google-gemini-titaniumu-tanitti-1755880"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -340,10 +341,10 @@
     "Esnafın dijital dönüşümü için yeni yol haritası çiziliyor",
     "Altın gün sonunda geriledi",
     "Instagram, WhatsApp ve Facebook çöktü mü? 14 Aralık META erişim sorunu",
-    "Meteoroloji'den kuvvetli yağış ve rüzgar uyarısı: Kar ve sağanak geliyor!"
+    "Meteoroloji'den kuvvetli yağış ve rüzgar uyarısı: Kar ve sağanak geliyor!",
+    "Siber güvenlikte yapay zeka yarışı. Google, Gemini Titanium'u tanıttı"
   ],
   "last_categories": [
-    "gundem",
     "spor",
     "teknoloji",
     "ekonomi",
@@ -352,6 +353,7 @@
     "ekonomi",
     "gundem",
     "teknoloji",
-    "gundem"
+    "gundem",
+    "teknoloji"
   ]
 }
