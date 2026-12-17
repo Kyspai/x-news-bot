@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 17.12.2026 16:53 TR | ✅ Yayınlandı | [teknoloji] HAVELSAN, yerli teknolojileri ilkokul öğrencileriyle buluşturdu | [Tweet](https://x.com/i/web/status/2133561319315910688) |
 | 17.12.2026 15:06 TR | ✅ Yayınlandı | [ekonomi] Bankacılık sektörünün kredi hacmi 29 trilyon 803 milyar lira oldu | [Tweet](https://x.com/i/web/status/2133534189760979322) |
 | 17.12.2026 13:13 TR | ✅ Yayınlandı | [gundem] MSB'den S-400, CAATSA, F-35 ve F-16 açıklaması | [Tweet](https://x.com/i/web/status/2133505951655182469) |
 | 17.12.2026 11:30 TR | ✅ Yayınlandı | [teknoloji] Siber güvenlikte yapay zeka yarışı. Google, Gemini Titanium'u tanıttı | [Tweet](https://x.com/i/web/status/2133479916184453487) |
