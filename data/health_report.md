@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 18.12.2026 15:08 TR | ✅ Yayınlandı | [teknoloji] 4 milyar dolarlık anlaşma. Netflix, Dünya Kupası'nın yayın haklarını satın aldı | [Tweet](https://x.com/i/web/status/2133897311633989833) |
 | 18.12.2026 13:52 TR | ✅ Yayınlandı | [gundem] DOA ile 1 milyar 200 milyon ambalaj geri dönüşüme kazandırıldı | [Tweet](https://x.com/i/web/status/2133878080167153675) |
 | 18.12.2026 12:18 TR | ✅ Yayınlandı | [ekonomi] Gayrimenkul sektöründe istihdam 10 yılda yüzde 108 arttı | [Tweet](https://x.com/i/web/status/2133854511508947150) |
 | 18.12.2026 10:37 TR | ✅ Yayınlandı | [gundem] Sunucu Okan Karacan gözaltına alındı | [Tweet](https://x.com/i/web/status/2133829089920159746) |
