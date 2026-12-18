@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 18.12.2026 23:05 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2134017252508750132) |
 | 18.12.2026 16:51 TR | ✅ Yayınlandı | [gundem] İzmir Koordinasyon Toplantısı'na katıldı | [Tweet](https://x.com/i/web/status/2133923089591447656) |
 | 18.12.2026 15:08 TR | ✅ Yayınlandı | [teknoloji] 4 milyar dolarlık anlaşma. Netflix, Dünya Kupası'nın yayın haklarını satın aldı | [Tweet](https://x.com/i/web/status/2133897311633989833) |
 | 18.12.2026 13:52 TR | ✅ Yayınlandı | [gundem] DOA ile 1 milyar 200 milyon ambalaj geri dönüşüme kazandırıldı | [Tweet](https://x.com/i/web/status/2133878080167153675) |
