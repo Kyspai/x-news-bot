@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 18.12.2026 12:18 TR | ✅ Yayınlandı | [ekonomi] Gayrimenkul sektöründe istihdam 10 yılda yüzde 108 arttı | [Tweet](https://x.com/i/web/status/2133854511508947150) |
 | 18.12.2026 10:37 TR | ✅ Yayınlandı | [gundem] Sunucu Okan Karacan gözaltına alındı | [Tweet](https://x.com/i/web/status/2133829089920159746) |
 | 18.12.2026 09:19 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2133809315710673027) |
 | 18.12.2026 08:32 TR | ✅ Yayınlandı | [ekonomi] Japonya merkez bankası politika faizini 31 yılın en yüksek seviyesine çıkardı | [Tweet](https://x.com/i/web/status/2133797563203461286) |
