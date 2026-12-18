@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 18.12.2026 08:32 TR | ✅ Yayınlandı | [ekonomi] Japonya merkez bankası politika faizini 31 yılın en yüksek seviyesine çıkardı | [Tweet](https://x.com/i/web/status/2133797563203461286) |
 | 17.12.2026 22:58 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2133653080944390621) |
 | 17.12.2026 18:24 TR | ✅ Yayınlandı | [gundem] Kırmızı bültenle aranan suç örgütü üyesi İtalya'dan Türkiye'ye getiriliyor | [Tweet](https://x.com/i/web/status/2133584172086415451) |
 | 17.12.2026 16:53 TR | ✅ Yayınlandı | [teknoloji] HAVELSAN, yerli teknolojileri ilkokul öğrencileriyle buluşturdu | [Tweet](https://x.com/i/web/status/2133561319315910688) |
