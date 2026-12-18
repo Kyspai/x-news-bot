@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 18.12.2026 10:37 TR | ✅ Yayınlandı | [gundem] Sunucu Okan Karacan gözaltına alındı | [Tweet](https://x.com/i/web/status/2133829089920159746) |
 | 18.12.2026 09:19 TR | ✅ Yayınlandı | [piyasa] Sabah Piyasa Açılışı | [Tweet](https://x.com/i/web/status/2133809315710673027) |
 | 18.12.2026 08:32 TR | ✅ Yayınlandı | [ekonomi] Japonya merkez bankası politika faizini 31 yılın en yüksek seviyesine çıkardı | [Tweet](https://x.com/i/web/status/2133797563203461286) |
 | 17.12.2026 22:58 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2133653080944390621) |
