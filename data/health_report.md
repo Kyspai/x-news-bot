@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 19.12.2026 14:22 TR | ✅ Yayınlandı | [teknoloji] OpenAI'dan itiraf: "Kendi yapay zekamızı kontrol edemiyoruz" | [Tweet](https://x.com/i/web/status/2134248118526894356) |
 | 19.12.2026 12:44 TR | ✅ Yayınlandı | [ekonomi] EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi | [Tweet](https://x.com/i/web/status/2134223350784295271) |
 | 19.12.2026 11:21 TR | ✅ Yayınlandı | [teknoloji] BİK'ten gazete ve haber sitelerine yapay zeka yasağı | [Tweet](https://x.com/i/web/status/2134202334662271256) |
 | 19.12.2026 08:59 TR | ✅ Yayınlandı | [ekonomi] Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme | [Tweet](https://x.com/i/web/status/2134166784823484824) |

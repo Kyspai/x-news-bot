@@ -182,7 +182,8 @@
     "https://www.haberturk.com/gundem/cumhurbaskani-erdogan-izmir-koordinasyon-toplantisi-na-katildi-3936066",
     "https://www.trthaber.com/haber/ekonomi/arac-takip-ve-kamera-sistemi-zorunluluguna-kademeli-erteleme-967136.html",
     "https://www.trthaber.com/haber/ekonomi/bikten-gazete-ve-haber-sitelerine-yapay-zeka-yasagi-967144.html",
-    "https://www.trthaber.com/haber/ekonomi/epdk-konutlarda-dogal-gaz-serbest-tuketici-limitini-degistirmedi-967158.html"
+    "https://www.trthaber.com/haber/ekonomi/epdk-konutlarda-dogal-gaz-serbest-tuketici-limitini-degistirmedi-967158.html",
+    "https://www.ntv.com.tr/teknoloji/openaidan-itiraf-kendi-yapay-zekamizi-kontrol-edemiyoruz-1756268"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -368,10 +369,10 @@
     "İzmir Koordinasyon Toplantısı'na katıldı",
     "Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme",
     "BİK'ten gazete ve haber sitelerine yapay zeka yasağı",
-    "EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi"
+    "EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi",
+    "OpenAI'dan itiraf: \"Kendi yapay zekamızı kontrol edemiyoruz\""
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "ekonomi",
@@ -380,6 +381,7 @@
     "gundem",
     "ekonomi",
     "teknoloji",
-    "ekonomi"
+    "ekonomi",
+    "teknoloji"
   ]
 }
