@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 19.12.2026 17:58 TR | ✅ Yayınlandı | [ekonomi] Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu | [Tweet](https://x.com/i/web/status/2134302424185598427) |
 | 19.12.2026 16:24 TR | ✅ Yayınlandı | [gundem] 'Karakulak'a acımayana parmak ısırtan ceza! | [Tweet](https://x.com/i/web/status/2134278606222492113) |
 | 19.12.2026 14:22 TR | ✅ Yayınlandı | [teknoloji] OpenAI'dan itiraf: "Kendi yapay zekamızı kontrol edemiyoruz" | [Tweet](https://x.com/i/web/status/2134248118526894356) |
 | 19.12.2026 12:44 TR | ✅ Yayınlandı | [ekonomi] EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi | [Tweet](https://x.com/i/web/status/2134223350784295271) |
