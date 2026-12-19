@@ -181,7 +181,8 @@
     "https://www.ntv.com.tr/teknoloji/4-milyar-dolarlik-anlasma-netflix-dunya-kupasinin-yayin-haklarini-satin-aldi-1755161",
     "https://www.haberturk.com/gundem/cumhurbaskani-erdogan-izmir-koordinasyon-toplantisi-na-katildi-3936066",
     "https://www.trthaber.com/haber/ekonomi/arac-takip-ve-kamera-sistemi-zorunluluguna-kademeli-erteleme-967136.html",
-    "https://www.trthaber.com/haber/ekonomi/bikten-gazete-ve-haber-sitelerine-yapay-zeka-yasagi-967144.html"
+    "https://www.trthaber.com/haber/ekonomi/bikten-gazete-ve-haber-sitelerine-yapay-zeka-yasagi-967144.html",
+    "https://www.trthaber.com/haber/ekonomi/epdk-konutlarda-dogal-gaz-serbest-tuketici-limitini-degistirmedi-967158.html"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -366,10 +367,10 @@
     "4 milyar dolarlık anlaşma. Netflix, Dünya Kupası'nın yayın haklarını satın aldı",
     "İzmir Koordinasyon Toplantısı'na katıldı",
     "Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme",
-    "BİK'ten gazete ve haber sitelerine yapay zeka yasağı"
+    "BİK'ten gazete ve haber sitelerine yapay zeka yasağı",
+    "EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi"
   ],
   "last_categories": [
-    "teknoloji",
     "gundem",
     "ekonomi",
     "gundem",
@@ -378,6 +379,7 @@
     "teknoloji",
     "gundem",
     "ekonomi",
-    "teknoloji"
+    "teknoloji",
+    "ekonomi"
   ]
 }
