@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 19.12.2026 11:21 TR | ✅ Yayınlandı | [teknoloji] BİK'ten gazete ve haber sitelerine yapay zeka yasağı | [Tweet](https://x.com/i/web/status/2134202334662271256) |
 | 19.12.2026 08:59 TR | ✅ Yayınlandı | [ekonomi] Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme | [Tweet](https://x.com/i/web/status/2134166784823484824) |
 | 18.12.2026 23:05 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2134017252508750132) |
 | 18.12.2026 16:51 TR | ✅ Yayınlandı | [gundem] İzmir Koordinasyon Toplantısı'na katıldı | [Tweet](https://x.com/i/web/status/2133923089591447656) |

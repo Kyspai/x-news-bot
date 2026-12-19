@@ -180,7 +180,8 @@
     "https://www.trthaber.com/haber/ekonomi/doa-ile-1-milyar-200-milyon-ambalaj-geri-donusume-kazandirildi-967073.html",
     "https://www.ntv.com.tr/teknoloji/4-milyar-dolarlik-anlasma-netflix-dunya-kupasinin-yayin-haklarini-satin-aldi-1755161",
     "https://www.haberturk.com/gundem/cumhurbaskani-erdogan-izmir-koordinasyon-toplantisi-na-katildi-3936066",
-    "https://www.trthaber.com/haber/ekonomi/arac-takip-ve-kamera-sistemi-zorunluluguna-kademeli-erteleme-967136.html"
+    "https://www.trthaber.com/haber/ekonomi/arac-takip-ve-kamera-sistemi-zorunluluguna-kademeli-erteleme-967136.html",
+    "https://www.trthaber.com/haber/ekonomi/bikten-gazete-ve-haber-sitelerine-yapay-zeka-yasagi-967144.html"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -364,10 +365,10 @@
     "DOA ile 1 milyar 200 milyon ambalaj geri dönüşüme kazandırıldı",
     "4 milyar dolarlık anlaşma. Netflix, Dünya Kupası'nın yayın haklarını satın aldı",
     "İzmir Koordinasyon Toplantısı'na katıldı",
-    "Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme"
+    "Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme",
+    "BİK'ten gazete ve haber sitelerine yapay zeka yasağı"
   ],
   "last_categories": [
-    "ekonomi",
     "teknoloji",
     "gundem",
     "ekonomi",
@@ -376,6 +377,7 @@
     "gundem",
     "teknoloji",
     "gundem",
-    "ekonomi"
+    "ekonomi",
+    "teknoloji"
   ]
 }
