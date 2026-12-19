@@ -183,7 +183,8 @@
     "https://www.trthaber.com/haber/ekonomi/arac-takip-ve-kamera-sistemi-zorunluluguna-kademeli-erteleme-967136.html",
     "https://www.trthaber.com/haber/ekonomi/bikten-gazete-ve-haber-sitelerine-yapay-zeka-yasagi-967144.html",
     "https://www.trthaber.com/haber/ekonomi/epdk-konutlarda-dogal-gaz-serbest-tuketici-limitini-degistirmedi-967158.html",
-    "https://www.ntv.com.tr/teknoloji/openaidan-itiraf-kendi-yapay-zekamizi-kontrol-edemiyoruz-1756268"
+    "https://www.ntv.com.tr/teknoloji/openaidan-itiraf-kendi-yapay-zekamizi-kontrol-edemiyoruz-1756268",
+    "https://www.haberturk.com/gundem/son-dakika-haber-karakulak-a-acimayana-parmak-isirtan-ceza-aydin-haberleri-3936184"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -370,10 +371,10 @@
     "Araç takip ve kamera sistemi zorunluluğuna kademeli erteleme",
     "BİK'ten gazete ve haber sitelerine yapay zeka yasağı",
     "EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi",
-    "OpenAI'dan itiraf: \"Kendi yapay zekamızı kontrol edemiyoruz\""
+    "OpenAI'dan itiraf: \"Kendi yapay zekamızı kontrol edemiyoruz\"",
+    "'Karakulak'a acımayana parmak ısırtan ceza!"
   ],
   "last_categories": [
-    "ekonomi",
     "gundem",
     "ekonomi",
     "gundem",
@@ -382,6 +383,7 @@
     "ekonomi",
     "teknoloji",
     "ekonomi",
-    "teknoloji"
+    "teknoloji",
+    "gundem"
   ]
 }
