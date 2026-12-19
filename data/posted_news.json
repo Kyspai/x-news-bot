@@ -185,7 +185,8 @@
     "https://www.trthaber.com/haber/ekonomi/epdk-konutlarda-dogal-gaz-serbest-tuketici-limitini-degistirmedi-967158.html",
     "https://www.ntv.com.tr/teknoloji/openaidan-itiraf-kendi-yapay-zekamizi-kontrol-edemiyoruz-1756268",
     "https://www.haberturk.com/gundem/son-dakika-haber-karakulak-a-acimayana-parmak-isirtan-ceza-aydin-haberleri-3936184",
-    "https://www.trthaber.com/haber/ekonomi/enerji-verimliligi-desteklerinde-2027-yili-ust-limitleri-belli-oldu-967179.html"
+    "https://www.trthaber.com/haber/ekonomi/enerji-verimliligi-desteklerinde-2027-yili-ust-limitleri-belli-oldu-967179.html",
+    "https://www.ntv.com.tr/teknoloji/openai-yeni-yapay-zeka-modeli-gpt-63-astrayi-tanitti-1755073"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -374,10 +375,10 @@
     "EPDK, konutlarda doğal gaz serbest tüketici limitini değiştirmedi",
     "OpenAI'dan itiraf: \"Kendi yapay zekamızı kontrol edemiyoruz\"",
     "'Karakulak'a acımayana parmak ısırtan ceza!",
-    "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu"
+    "Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu",
+    "OpenAI yeni yapay zeka modeli GPT-6.3 Astra'yı tanıttı"
   ],
   "last_categories": [
-    "ekonomi",
     "gundem",
     "teknoloji",
     "gundem",
@@ -386,6 +387,7 @@
     "ekonomi",
     "teknoloji",
     "gundem",
-    "ekonomi"
+    "ekonomi",
+    "teknoloji"
   ]
 }
