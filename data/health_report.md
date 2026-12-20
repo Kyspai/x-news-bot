@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 20.12.2026 20:30 TR | ✅ Yayınlandı | [gundem] Van'da meydana gelen 5,7 büyüklüğündeki depremde son durum | [Tweet](https://x.com/i/web/status/2134702973225759159) |
 | 20.12.2026 15:34 TR | ✅ Yayınlandı | [ekonomi] Yılın son kabine toplantısı yarın. Emekli maaşlarına ve asgari ücrete yapılacak zam masada | [Tweet](https://x.com/i/web/status/2134628615602253877) |
 | 20.12.2026 13:49 TR | ✅ Yayınlandı | [gundem] Van'daki deprem bu yıl kaydedilen en büyük deprem oldu | [Tweet](https://x.com/i/web/status/2134602059836264473) |
 | 20.12.2026 12:03 TR | ✅ Yayınlandı | [ekonomi] Avrasya Tüneli'nden ülke ekonomisine 3,1 milyar dolarlık katkı | [Tweet](https://x.com/i/web/status/2134575492623724574) |
