@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 20.12.2026 12:03 TR | ✅ Yayınlandı | [ekonomi] Avrasya Tüneli'nden ülke ekonomisine 3,1 milyar dolarlık katkı | [Tweet](https://x.com/i/web/status/2134575492623724574) |
 | 20.12.2026 10:42 TR | ✅ Yayınlandı | [teknoloji] Kanada'nın Alberta eyaletindeki siber saldırıdan yaklaşık 350 bin kişinin etkilendiği tahmin edili | [Tweet](https://x.com/i/web/status/2134555078384136333) |
 | 20.12.2026 08:59 TR | ✅ Yayınlandı | [gundem] Van'da 5,7 büyüklüğünde deprem: 5 kişi yaralandı | [Tweet](https://x.com/i/web/status/2134529138488754650) |
 | 19.12.2026 22:57 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2134377593977860209) |
