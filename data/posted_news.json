@@ -189,7 +189,8 @@
     "https://www.ntv.com.tr/teknoloji/openai-yeni-yapay-zeka-modeli-gpt-63-astrayi-tanitti-1755073",
     "https://www.trthaber.com/haber/turkiye/vanda-57-buyuklugunde-deprem-5-kisi-yaralandi-967203.html",
     "https://www.aa.com.tr/tr/dunya/kanadanin-alberta-eyaletindeki-siber-saldiridan-yaklasik-350-bin-kisinin-etkilendigi-tahmin-ediliyor/4164912",
-    "https://www.trthaber.com/haber/ekonomi/avrasya-tunelinden-ulke-ekonomisine-31-milyar-dolarlik-katki-967221.html"
+    "https://www.trthaber.com/haber/ekonomi/avrasya-tunelinden-ulke-ekonomisine-31-milyar-dolarlik-katki-967221.html",
+    "https://www.trthaber.com/haber/turkiye/vandaki-deprem-bu-yil-kaydedilen-en-buyuk-deprem-oldu-967227.html"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -382,10 +383,10 @@
     "OpenAI yeni yapay zeka modeli GPT-6.3 Astra'yı tanıttı",
     "Van'da 5,7 büyüklüğünde deprem: 5 kişi yaralandı",
     "Kanada'nın Alberta eyaletindeki siber saldırıdan yaklaşık 350 bin kişinin etkilendiği tahmin ediliyor",
-    "Avrasya Tüneli'nden ülke ekonomisine 3,1 milyar dolarlık katkı"
+    "Avrasya Tüneli'nden ülke ekonomisine 3,1 milyar dolarlık katkı",
+    "Van'daki deprem bu yıl kaydedilen en büyük deprem oldu"
   ],
   "last_categories": [
-    "ekonomi",
     "teknoloji",
     "ekonomi",
     "teknoloji",
@@ -394,6 +395,7 @@
     "teknoloji",
     "gundem",
     "teknoloji",
-    "ekonomi"
+    "ekonomi",
+    "gundem"
   ]
 }
