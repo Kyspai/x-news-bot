@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 20.12.2026 08:59 TR | ✅ Yayınlandı | [gundem] Van'da 5,7 büyüklüğünde deprem: 5 kişi yaralandı | [Tweet](https://x.com/i/web/status/2134529138488754650) |
 | 19.12.2026 22:57 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2134377593977860209) |
 | 19.12.2026 19:30 TR | ✅ Yayınlandı | [teknoloji] OpenAI yeni yapay zeka modeli GPT-6.3 Astra'yı tanıttı | [Tweet](https://x.com/i/web/status/2134325444178534623) |
 | 19.12.2026 17:58 TR | ✅ Yayınlandı | [ekonomi] Enerji verimliliği desteklerinde 2027 yılı üst limitleri belli oldu | [Tweet](https://x.com/i/web/status/2134302424185598427) |
