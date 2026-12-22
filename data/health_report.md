@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 22.12.2026 15:23 TR | ✅ Yayınlandı | [ekonomi] Bakan Şimşek: 2027'de dezenflasyon hızlanacak, finansal koşullar daha destekleyici hale gelecek | [Tweet](https://x.com/i/web/status/2135350578003746856) |
 | 21.12.2026 15:34 TR | ✅ Yayınlandı | [spor] Trabzonspor'da Ernest Muçi, Kocaelispor maçı kadrosunda yer almayacak | [Tweet](https://x.com/i/web/status/2134990866397991349) |
 | 20.12.2026 23:40 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2134750732108575199) |
 | 20.12.2026 20:30 TR | ✅ Yayınlandı | [gundem] Van'da meydana gelen 5,7 büyüklüğündeki depremde son durum | [Tweet](https://x.com/i/web/status/2134702973225759159) |
