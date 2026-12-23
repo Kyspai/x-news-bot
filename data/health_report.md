@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 23.12.2026 14:58 TR | ✅ Yayınlandı | [gundem] Bakan Gürlek'ten Tayfun Kahraman açıklaması | [Tweet](https://x.com/i/web/status/2135706642113069536) |
 | 22.12.2026 22:33 TR | ✅ Yayınlandı | [spor] Fenerbahçe Tarfin, deplasmanda Beşiktaş Fuzul'ü 90-71 yendi | [Tweet](https://x.com/i/web/status/2135458640291095010) |
 | 22.12.2026 15:23 TR | ✅ Yayınlandı | [ekonomi] Bakan Şimşek: 2027'de dezenflasyon hızlanacak, finansal koşullar daha destekleyici hale gelecek | [Tweet](https://x.com/i/web/status/2135350578003746856) |
 | 21.12.2026 15:34 TR | ✅ Yayınlandı | [spor] Trabzonspor'da Ernest Muçi, Kocaelispor maçı kadrosunda yer almayacak | [Tweet](https://x.com/i/web/status/2134990866397991349) |
