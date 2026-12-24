@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 24.12.2026 21:43 TR | ✅ Yayınlandı | [ekonomi] Ticaret Bakanlığı: Made in EU konusunda ortak çalışmalarımızı sürdürüyoruz | [Tweet](https://x.com/i/web/status/2136170910134538672) |
 | 24.12.2026 15:06 TR | ✅ Yayınlandı | [gundem] 11 canın gittiği katliam gibi kazada karar çıktı! | [Tweet](https://x.com/i/web/status/2136070956460179908) |
 | 23.12.2026 21:49 TR | ✅ Yayınlandı | [ekonomi] Asgari ücret: Alım gücü, enflasyon ve gelir dağılımı açısından ne anlama geliyor? | [Tweet](https://x.com/i/web/status/2135810101608861794) |
 | 23.12.2026 14:58 TR | ✅ Yayınlandı | [gundem] Bakan Gürlek'ten Tayfun Kahraman açıklaması | [Tweet](https://x.com/i/web/status/2135706642113069536) |
