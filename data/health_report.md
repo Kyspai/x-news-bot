@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 24.12.2026 15:06 TR | ✅ Yayınlandı | [gundem] 11 canın gittiği katliam gibi kazada karar çıktı! | [Tweet](https://x.com/i/web/status/2136070956460179908) |
 | 23.12.2026 21:49 TR | ✅ Yayınlandı | [ekonomi] Asgari ücret: Alım gücü, enflasyon ve gelir dağılımı açısından ne anlama geliyor? | [Tweet](https://x.com/i/web/status/2135810101608861794) |
 | 23.12.2026 14:58 TR | ✅ Yayınlandı | [gundem] Bakan Gürlek'ten Tayfun Kahraman açıklaması | [Tweet](https://x.com/i/web/status/2135706642113069536) |
 | 22.12.2026 22:33 TR | ✅ Yayınlandı | [spor] Fenerbahçe Tarfin, deplasmanda Beşiktaş Fuzul'ü 90-71 yendi | [Tweet](https://x.com/i/web/status/2135458640291095010) |
