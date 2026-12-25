@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 25.12.2026 14:55 TR | ✅ Yayınlandı | [gundem] İmamoğlu'nun kişisel verileri hukuka aykırı olarak yaymak suçundan yargılanmasına başlandı | [Tweet](https://x.com/i/web/status/2136430634750947746) |
 | 24.12.2026 21:43 TR | ✅ Yayınlandı | [ekonomi] Ticaret Bakanlığı: Made in EU konusunda ortak çalışmalarımızı sürdürüyoruz | [Tweet](https://x.com/i/web/status/2136170910134538672) |
 | 24.12.2026 15:06 TR | ✅ Yayınlandı | [gundem] 11 canın gittiği katliam gibi kazada karar çıktı! | [Tweet](https://x.com/i/web/status/2136070956460179908) |
 | 23.12.2026 21:49 TR | ✅ Yayınlandı | [ekonomi] Asgari ücret: Alım gücü, enflasyon ve gelir dağılımı açısından ne anlama geliyor? | [Tweet](https://x.com/i/web/status/2135810101608861794) |
