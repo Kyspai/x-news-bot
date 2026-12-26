@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 26.12.2026 19:56 TR | ✅ Yayınlandı | [ekonomi] Yasa dışı ödeme hizmeti sunan 18 internet sitesi devre dışı bırakıldı | [Tweet](https://x.com/i/web/status/2136868822653009964) |
 | 26.12.2026 14:25 TR | ✅ Yayınlandı | [gundem] Uludağ'da 64 kişi telesiyejde mahsur kaldı! 48 kişi kurtarıldı | [Tweet](https://x.com/i/web/status/2136785513013002693) |
 | 25.12.2026 21:16 TR | ✅ Yayınlandı | [spor] Bahçeşehir Koleji, Trabzonspor'u 101-79 mağlup etti | [Tweet](https://x.com/i/web/status/2136526394070823211) |
 | 25.12.2026 14:55 TR | ✅ Yayınlandı | [gundem] İmamoğlu'nun kişisel verileri hukuka aykırı olarak yaymak suçundan yargılanmasına başlandı | [Tweet](https://x.com/i/web/status/2136430634750947746) |
