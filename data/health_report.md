@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 27.12.2026 20:30 TR | ✅ Yayınlandı | [ekonomi] Türkşeker 259 sürekli işçi alacak | [Tweet](https://x.com/i/web/status/2137239833395314808) |
 | 27.12.2026 14:35 TR | ✅ Yayınlandı | [gundem] Van depremleri: Muradiye 'afet bölgesi' ilan edildi | [Tweet](https://x.com/i/web/status/2137150285894263079) |
 | 26.12.2026 23:39 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2136924943417856455) |
 | 26.12.2026 19:56 TR | ✅ Yayınlandı | [ekonomi] Yasa dışı ödeme hizmeti sunan 18 internet sitesi devre dışı bırakıldı | [Tweet](https://x.com/i/web/status/2136868822653009964) |
