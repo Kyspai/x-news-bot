@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 30.12.2026 15:31 TR | ✅ Yayınlandı | [teknoloji] Google'dan yapay zekaya kriptografi kısıtlaması | [Tweet](https://x.com/i/web/status/2138251639349739725) |
 | 29.12.2026 16:17 TR | ✅ Yayınlandı | [gundem] Nilperi Şahinkaya’nın uyuşturucu testiyle ilgili açıklama: "Sehven hata yapıldı" | [Tweet](https://x.com/i/web/status/2137900702022476180) |
 | 28.12.2026 16:52 TR | ✅ Yayınlandı | [teknoloji] Yapay zekanın babasından korkutan senaryo: ''Kontrolü tamamen ele geçirebilir'' | [Tweet](https://x.com/i/web/status/2137547318039806234) |
 | 27.12.2026 20:30 TR | ✅ Yayınlandı | [ekonomi] Türkşeker 259 sürekli işçi alacak | [Tweet](https://x.com/i/web/status/2137239833395314808) |

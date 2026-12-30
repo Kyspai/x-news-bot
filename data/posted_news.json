@@ -207,7 +207,8 @@
     "https://www.bbc.com/turkce/articles/cmgqq2257qq9o",
     "https://www.trthaber.com/haber/ekonomi/turkseker-259-surekli-isci-alacak-968051.html",
     "https://www.ntv.com.tr/teknoloji/yapay-zekanin-babasindan-korkutan-senaryo-insanligin-kontrolunu-ele-gecirebilir-1757528",
-    "https://www.ntv.com.tr/turkiye/galeri-nilperi-sahinkayanin-uyusturucu-testiyle-ilgili-aciklama-sehven-hata-yapildi-1757826"
+    "https://www.ntv.com.tr/turkiye/galeri-nilperi-sahinkayanin-uyusturucu-testiyle-ilgili-aciklama-sehven-hata-yapildi-1757826",
+    "https://www.ntv.com.tr/teknoloji/googledan-yapay-zekaya-kriptografi-kisitlamasi-1757550"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -418,10 +419,10 @@
     "Van depremleri: Muradiye 'afet bölgesi' ilan edildi",
     "Türkşeker 259 sürekli işçi alacak",
     "Yapay zekanın babasından korkutan senaryo: ''Kontrolü tamamen ele geçirebilir''",
-    "Nilperi Şahinkaya’nın uyuşturucu testiyle ilgili açıklama: \"Sehven hata yapıldı\""
+    "Nilperi Şahinkaya’nın uyuşturucu testiyle ilgili açıklama: \"Sehven hata yapıldı\"",
+    "Google'dan yapay zekaya kriptografi kısıtlaması"
   ],
   "last_categories": [
-    "gundem",
     "ekonomi",
     "gundem",
     "spor",
@@ -430,6 +431,7 @@
     "gundem",
     "ekonomi",
     "teknoloji",
-    "gundem"
+    "gundem",
+    "teknoloji"
   ]
 }
