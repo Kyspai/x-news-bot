@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 31.12.2026 15:52 TR | ✅ Yayınlandı | [gundem] MHP lideri Bahçeli'den yeni yıl mesajı | [Tweet](https://x.com/i/web/status/2138619179708162410) |
 | 30.12.2026 22:55 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2138363251549413454) |
 | 30.12.2026 15:31 TR | ✅ Yayınlandı | [teknoloji] Google'dan yapay zekaya kriptografi kısıtlaması | [Tweet](https://x.com/i/web/status/2138251639349739725) |
 | 29.12.2026 16:17 TR | ✅ Yayınlandı | [gundem] Nilperi Şahinkaya’nın uyuşturucu testiyle ilgili açıklama: "Sehven hata yapıldı" | [Tweet](https://x.com/i/web/status/2137900702022476180) |
