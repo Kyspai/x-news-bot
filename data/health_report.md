@@ -2,6 +2,7 @@
 
 | Tarih (TR) | Durum | Haber / Detay | Link |
 |---|---|---|---|
+| 02.01.2027 20:53 TR | ✅ Yayınlandı | [gundem] Bakan Fidan: Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile görüştü | [Tweet](https://x.com/i/web/status/2139419819266945105) |
 | 02.01.2027 14:56 TR | ✅ Yayınlandı | [teknoloji] Google'a siber saldırı. Gemini modellerinin kodları ele geçirildi | [Tweet](https://x.com/i/web/status/2139329945746939907) |
 | 01.01.2027 16:24 TR | ✅ Yayınlandı | [ekonomi] Mehmet Şimşek: Emeklilerin alım gücünü iyileştireceğiz, kazanımlar refaha yansıyacak | [Tweet](https://x.com/i/web/status/2138989699217625088) |
 | 31.12.2026 23:23 TR | ✅ Yayınlandı | [ozet] Akşam Günün Özeti | [Tweet](https://x.com/i/web/status/2138732828573782378) |
