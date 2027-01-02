@@ -210,7 +210,8 @@
     "https://www.ntv.com.tr/turkiye/galeri-nilperi-sahinkayanin-uyusturucu-testiyle-ilgili-aciklama-sehven-hata-yapildi-1757826",
     "https://www.ntv.com.tr/teknoloji/googledan-yapay-zekaya-kriptografi-kisitlamasi-1757550",
     "https://www.haberturk.com/gundem/son-dakika-mhp-lideri-bahceliden-terorsuz-turkiye-aciklamasi-3939218",
-    "https://www.trthaber.com/haber/ekonomi/mehmet-simsek-emeklilerin-alim-gucunu-iyilestirecegiz-kazanimlar-refaha-yansiyacak-968791.html"
+    "https://www.trthaber.com/haber/ekonomi/mehmet-simsek-emeklilerin-alim-gucunu-iyilestirecegiz-kazanimlar-refaha-yansiyacak-968791.html",
+    "https://www.ntv.com.tr/teknoloji/googlea-siber-saldiri-gemini-modellerinin-kodlari-ele-gecirildi-1757843"
   ],
   "posted_titles": [
     "Yatırım araçlarının haftalık performansı nasıl oldu?",
@@ -424,10 +425,10 @@
     "Nilperi Şahinkaya’nın uyuşturucu testiyle ilgili açıklama: \"Sehven hata yapıldı\"",
     "Google'dan yapay zekaya kriptografi kısıtlaması",
     "MHP lideri Bahçeli'den yeni yıl mesajı",
-    "Mehmet Şimşek: Emeklilerin alım gücünü iyileştireceğiz, kazanımlar refaha yansıyacak"
+    "Mehmet Şimşek: Emeklilerin alım gücünü iyileştireceğiz, kazanımlar refaha yansıyacak",
+    "Google'a siber saldırı. Gemini modellerinin kodları ele geçirildi"
   ],
   "last_categories": [
-    "spor",
     "gundem",
     "ekonomi",
     "gundem",
@@ -436,6 +437,7 @@
     "gundem",
     "teknoloji",
     "gundem",
-    "ekonomi"
+    "ekonomi",
+    "teknoloji"
   ]
 }
